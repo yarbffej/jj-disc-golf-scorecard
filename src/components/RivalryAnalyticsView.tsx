@@ -128,6 +128,172 @@ const LOADOUT_PRESETS: Record<
   }
 };
 
+const ScoringArcGauge: React.FC<{
+  playerName: string;
+  holesPlayed: number;
+  birdies: number;
+  pars: number;
+  bogeys: number;
+  doubleOrWorse: number;
+  accentColor: string;
+  compact?: boolean;
+}> = ({
+  playerName,
+  holesPlayed,
+  birdies,
+  pars,
+  bogeys,
+  doubleOrWorse,
+  accentColor,
+  compact = false
+}) => {
+  const total = Math.max(1, holesPlayed);
+  const birdiePct = Math.round((birdies / total) * 100);
+  const parPct = Math.round((pars / total) * 100);
+  const bogeyPct = Math.round((bogeys / total) * 100);
+  const dblPct = Math.max(0, 100 - birdiePct - parPct - bogeyPct);
+  const parOrBetterPct = birdiePct + parPct;
+
+  const r = 52;
+  const cx = 70;
+  const cy = 68;
+  const circ = 2 * Math.PI * r;
+  const sweepDeg = 250;
+  const arcLen = circ * (sweepDeg / 360);
+  const startRotate = 145; // Leaves symmetric 110deg opening at bottom
+
+  const rawSegments = [
+    { key: 'birdie', value: birdies, stroke: 'var(--dg-accent-lime-text, #39FF14)' },
+    { key: 'par', value: pars, stroke: 'var(--dg-accent-cyan-text, #00F0FF)' },
+    { key: 'bogey', value: bogeys, stroke: 'var(--dg-accent-yellow-text, #FACC15)' },
+    { key: 'dbl', value: doubleOrWorse, stroke: 'var(--dg-accent-pink-text, #FF2E93)' }
+  ].filter((s) => s.value > 0);
+
+  let cumulative = 0;
+  const segments = rawSegments.map((seg) => {
+    const segLen = Math.max(4, (seg.value / total) * arcLen);
+    const offset = -cumulative;
+    cumulative += segLen;
+    return { ...seg, segLen: Math.max(2, segLen - 2), offset };
+  });
+
+  return (
+    <div className="space-y-3 min-w-0">
+      <div className="flex flex-col sm:flex-row items-center gap-4 min-w-0">
+        {/* SVG 250-deg Telemetry Arc Gauge */}
+        <div className={`relative shrink-0 ${compact ? 'w-32 h-28' : 'w-40 h-36'}`}>
+          <svg viewBox="0 0 140 128" className="w-full h-full overflow-visible">
+            {/* Base Arc Track */}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={r}
+              fill="none"
+              strokeWidth={compact ? 11 : 12}
+              strokeDasharray={`${arcLen} ${circ}`}
+              strokeLinecap="round"
+              transform={`rotate(${startRotate} ${cx} ${cy})`}
+              className="hud-svg-grid"
+              style={{ strokeOpacity: 0.7 }}
+            />
+            {/* Multi-Segment Score Arcs */}
+            {segments.map((seg) => (
+              <circle
+                key={seg.key}
+                cx={cx}
+                cy={cy}
+                r={r}
+                fill="none"
+                stroke={seg.stroke}
+                strokeWidth={compact ? 11 : 12}
+                strokeDasharray={`${seg.segLen} ${circ}`}
+                strokeDashoffset={seg.offset}
+                strokeLinecap="butt"
+                transform={`rotate(${startRotate} ${cx} ${cy})`}
+              />
+            ))}
+            {/* Center Readout */}
+            <text
+              x={cx}
+              y={cy - 2}
+              textAnchor="middle"
+              className="hud-svg-ink font-mono-tabular"
+              fontSize={compact ? '22' : '25'}
+              fontWeight="900"
+            >
+              {parOrBetterPct}%
+            </text>
+            <text
+              x={cx}
+              y={cy + 14}
+              textAnchor="middle"
+              className="hud-svg-axis font-mono-tabular"
+              fontSize="8.5"
+              fontWeight="800"
+              letterSpacing="0.08em"
+            >
+              PAR OR BETTER
+            </text>
+            <text
+              x={cx}
+              y={cy + 36}
+              textAnchor="middle"
+              fill={accentColor}
+              fontSize="10"
+              fontWeight="800"
+            >
+              {playerName.toUpperCase()} · {holesPlayed}H
+            </text>
+          </svg>
+        </div>
+
+        {/* Unboxed Horizontal Telemetry Breakdown (Zero Boxed Sub-Tiles) */}
+        <div className="flex-1 w-full min-w-0 grid grid-cols-2 gap-x-4 gap-y-2.5 font-mono-tabular">
+          <div className="border-l-2 border-[#39FF14] pl-2.5 min-w-0">
+            <div className="text-[10px] font-sans uppercase tracking-wider opacity-75">
+              Birdies
+            </div>
+            <div className="text-sm sm:text-base font-black text-[#39FF14]">
+              {birdies}{' '}
+              <span className="text-[11px] font-bold opacity-80">({birdiePct}%)</span>
+            </div>
+          </div>
+
+          <div className="border-l-2 border-[#00F0FF] pl-2.5 min-w-0">
+            <div className="text-[10px] font-sans uppercase tracking-wider opacity-75">
+              Pars
+            </div>
+            <div className="text-sm sm:text-base font-black text-[#00F0FF]">
+              {pars}{' '}
+              <span className="text-[11px] font-bold opacity-80">({parPct}%)</span>
+            </div>
+          </div>
+
+          <div className="border-l-2 border-[#FACC15] pl-2.5 min-w-0">
+            <div className="text-[10px] font-sans uppercase tracking-wider opacity-75">
+              Bogeys
+            </div>
+            <div className="text-sm sm:text-base font-black text-[#FACC15]">
+              {bogeys}{' '}
+              <span className="text-[11px] font-bold opacity-80">({bogeyPct}%)</span>
+            </div>
+          </div>
+
+          <div className="border-l-2 border-[#FF2E93] pl-2.5 min-w-0">
+            <div className="text-[10px] font-sans uppercase tracking-wider opacity-75">
+              Double+
+            </div>
+            <div className="text-sm sm:text-base font-black text-[#FF2E93]">
+              {doubleOrWorse}{' '}
+              <span className="text-[11px] font-bold opacity-80">({dblPct}%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
   history,
   roster,
@@ -582,80 +748,80 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
   const focusProfile = isSoloJack ? p2Profile : p1Profile;
 
   return (
-    <div className="space-y-6">
-      {/* Top Header, Player Scope Toggle, Course Filter & Integrated Master Sub-Tabs */}
-      <div className="neon-card border-2 border-[#FF2E93]/50 rounded-2xl p-4 sm:p-5 space-y-4 neon-border-pink">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="min-w-0">
+    <div className="space-y-7 min-w-0">
+      {/* OPEN-CANVAS BROADCAST HEADER, PLAYER SCOPE, COURSE FILTER & SUB-TABS (NO HEAVY OUTER BOX) */}
+      <header className="space-y-4 pb-4 border-b hud-hairline min-w-0">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-lg bg-[#39FF14]/20 border border-[#39FF14] text-[#39FF14] text-xs font-mono-tabular font-extrabold">
+              <span className="hud-diagonal-ribbon text-[10px] sm:text-[11px]">
                 {isSoloJeffery
-                  ? `${p1.name} Solo View · ${p1Profile.roundsPlayed} Rounds`
+                  ? `${p1.name} SOLO · ${p1Profile.roundsPlayed} RDS`
                   : isSoloJack
-                  ? `${p2.name} Solo View · ${p2Profile.roundsPlayed} Rounds`
-                  : `Duo Telemetry · ${filteredHistory.length} Rounds`}
+                  ? `${p2.name} SOLO · ${p2Profile.roundsPlayed} RDS`
+                  : `DUO TELEMETRY · ${filteredHistory.length} RDS`}
               </span>
-              <span className="text-xs font-mono-tabular text-[#00F0FF] font-bold">
+              <span className="text-[11px] font-mono-tabular text-[#00F0FF] font-extrabold uppercase tracking-wider">
                 {focusProfile.holesPlayed} Holes Logged · {activeDiscs.length} Active Discs
               </span>
             </div>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold uppercase text-white mt-1 break-words">
+            <h2 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight leading-none pt-1 break-words">
               {isSoloJeffery ? (
                 <>
-                  <span className="text-[#FF2E93]">{p1.name}</span> — Personal &amp; Course Stats
+                  <span className="text-[#FF2E93]">{p1.name}</span> // Telemetry &amp; Trends
                 </>
               ) : isSoloJack ? (
                 <>
-                  <span className="text-[#00F0FF]">{p2.name}</span> — Personal &amp; Course Stats
+                  <span className="text-[#00F0FF]">{p2.name}</span> // Telemetry &amp; Trends
                 </>
               ) : (
                 <>
                   <span className="text-[#FF2E93]">{p1.name}</span> &amp;{' '}
-                  <span className="text-[#00F0FF]">{p2.name}</span> — Personal &amp; Course Stats
+                  <span className="text-[#00F0FF]">{p2.name}</span> // Broadcast Stats
                 </>
               )}
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {/* Player Scope Toggle: Just Jeffery vs Just Jack vs Jeffery & Jack */}
-            <div className="flex items-center p-1 rounded-xl bg-[#080B14] border border-slate-800">
+            <div className="inline-flex items-center p-0.5 rounded-full border hud-hairline">
               <button
                 type="button"
                 onClick={() => handleSetPlayerScope('jeffery')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-full text-xs font-extrabold transition-all whitespace-nowrap ${
                   isSoloJeffery
-                    ? 'bg-[#FF2E93] text-white shadow-xs'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#FF2E93] text-white'
+                    : 'opacity-75 hover:opacity-100'
                 }`}
               >
-                👤 Just {p1.name}
+                👤 {p1.name}
               </button>
               <button
                 type="button"
                 onClick={() => handleSetPlayerScope('jack')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-full text-xs font-extrabold transition-all whitespace-nowrap ${
                   isSoloJack
-                    ? 'bg-[#39FF14] text-slate-950 shadow-xs'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#39FF14] text-slate-950'
+                    : 'opacity-75 hover:opacity-100'
                 }`}
               >
-                👤 Just {p2.name}
+                👤 {p2.name}
               </button>
               <button
                 type="button"
                 onClick={() => handleSetPlayerScope('both')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-full text-xs font-extrabold transition-all whitespace-nowrap ${
                   statsPlayerScope === 'both'
-                    ? 'bg-[#00F0FF] text-slate-950 shadow-xs'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#00F0FF] text-slate-950'
+                    : 'opacity-75 hover:opacity-100'
                 }`}
               >
-                👥 {p1.name} &amp; {p2.name}
+                👥 Both
               </button>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 min-w-0 max-w-full">
               <label
                 htmlFor="analytics-course-filter"
                 className="text-xs font-bold text-[#00F0FF] sr-only sm:not-sr-only"
@@ -666,7 +832,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                 id="analytics-course-filter"
                 value={courseFilter}
                 onChange={(e) => setCourseFilter(e.target.value)}
-                className="h-9 px-3 rounded-xl border border-[#00F0FF]/50 bg-[#080B14] text-xs font-bold text-white"
+                className="h-8 py-0 px-3 rounded-full text-xs font-bold max-w-[220px] sm:max-w-none leading-none"
               >
                 <option value="ALL">All Courses ({history.length} Rounds)</option>
                 {uniqueCourseNames.map((cName) => (
@@ -679,28 +845,28 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
           </div>
         </div>
 
-        {/* Sub-Navigation Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800">
+        {/* Open-Canvas Sub-Navigation Strip */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t hud-hairline">
           {(
             [
               {
                 id: 'overview',
-                label: '📊 Overview & Graphs',
+                label: 'Overview & Trends',
                 icon: BarChart3
               },
               {
                 id: 'courses',
-                label: '⛳ Course Hole-by-Hole & Leaks',
+                label: 'Holes & Leaks',
                 icon: Compass
               },
               {
                 id: 'rivalry',
-                label: `⚔️ H2H Rivalry & Skins (${h2hTelemetry.sharedMatches.length})`,
+                label: `H2H & Skins (${h2hTelemetry.sharedMatches.length})`,
                 icon: Swords
               },
               {
                 id: 'bag_form',
-                label: '🥏 Disc Stats, Favorites & Loadout',
+                label: 'Disc Stats & Matrix',
                 icon: Disc
               }
             ] as const
@@ -712,447 +878,512 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setSubTab(tab.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap ${
+                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#39FF14] text-slate-950 shadow-sm neon-border-lime'
-                    : 'bg-[#080B14] text-slate-300 border border-slate-800 hover:border-[#00F0FF] hover:text-white'
+                    ? 'bg-[#39FF14] text-slate-950 zine-pill-btn'
+                    : 'border hud-hairline opacity-80 hover:opacity-100'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{tab.label}</span>
               </button>
             );
           })}
         </div>
-      </div>
+      </header>
 
-      {/* 6-Card Master KPI Strip (Adapts to Solo Jeffery vs Solo Jack vs Duo View) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#39FF14]">
-          <div className="text-[11px] font-bold text-slate-400 uppercase">
-            {focusPlayer.name} Rounds / Holes
+      {/* Compact Canvas Stat Ribbon on Secondary Sub-Tabs (Overview anchors oversized floating stats directly beside the Trend Graph!) */}
+      {subTab !== 'overview' && (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-5 border-b hud-hairline font-mono-tabular">
+          <div className="border-l-2 border-[#39FF14] pl-3 min-w-0">
+            <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+              {focusPlayer.name} Rounds
+            </div>
+            <div className="text-xl sm:text-2xl font-black">
+              {focusProfile.roundsPlayed}{' '}
+              <span className="text-xs font-bold opacity-70">/ {focusProfile.holesPlayed}H</span>
+            </div>
           </div>
-          <div className="mt-1 text-xl sm:text-2xl font-extrabold text-white font-mono-tabular">
-            {focusProfile.roundsPlayed}{' '}
-            <span className="text-xs font-normal text-slate-400">
-              / {focusProfile.holesPlayed}H
-            </span>
+          <div className="border-l-2 border-[#FF2E93] pl-3 min-w-0">
+            <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+              {focusPlayer.name} 9H Avg
+            </div>
+            <div
+              className={`text-xl sm:text-2xl font-black ${
+                isSoloJack ? 'text-[#00F0FF]' : 'text-[#FF2E93]'
+              }`}
+            >
+              {formatRelativePar(focusProfile.avgRelParPer9)}
+            </div>
           </div>
-          <div className="mt-1 text-[11px] text-[#39FF14] font-mono-tabular font-semibold">
-            {focusProfile.totalStrokes} Throws (
-            {formatRelativePar(focusProfile.totalStrokes - focusProfile.totalPar)})
+          <div className="border-l-2 border-[#FACC15] pl-3 min-w-0">
+            <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+              Career PB
+            </div>
+            <div className="text-xl sm:text-2xl font-black text-[#FACC15] truncate">
+              {focusProfile.bestRoundRelPar
+                ? `${focusProfile.bestRoundRelPar.score} (${formatRelativePar(
+                    focusProfile.bestRoundRelPar.diff
+                  )})`
+                : '—'}
+            </div>
+          </div>
+          <div className="border-l-2 border-[#00F0FF] pl-3 min-w-0">
+            <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+              H2H Record
+            </div>
+            <div className="text-xl sm:text-2xl font-black text-[#39FF14]">
+              {h2hTelemetry.p1Wins}-{h2hTelemetry.p2Wins}-{h2hTelemetry.ties}
+            </div>
           </div>
         </div>
-
-        <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#00F0FF]">
-          <div className="text-[11px] font-bold text-slate-400 uppercase">
-            {focusPlayer.name} 9-Hole Avg
-          </div>
-          <div
-            className={`mt-1 text-xl sm:text-2xl font-extrabold font-mono-tabular ${
-              isSoloJack ? 'text-[#00F0FF]' : 'text-[#FF2E93]'
-            }`}
-          >
-            {formatRelativePar(focusProfile.avgRelParPer9)}
-          </div>
-          <div className="mt-1 text-[11px] text-[#00F0FF] font-mono-tabular font-semibold">
-            {focusProfile.holesPlayed > 0
-              ? `${Math.round(((focusProfile.birdies + focusProfile.pars) / focusProfile.holesPlayed) * 100)}% Par or Better`
-              : '—'}
-          </div>
-        </div>
-
-        <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#FACC15]">
-          <div className="text-[11px] font-bold text-slate-400 uppercase">
-            {focusPlayer.name} Career PB
-          </div>
-          <div className="mt-1 text-xl sm:text-2xl font-extrabold text-[#FACC15] font-mono-tabular">
-            {focusProfile.bestRoundRelPar
-              ? `${focusProfile.bestRoundRelPar.score} (${formatRelativePar(focusProfile.bestRoundRelPar.diff)})`
-              : '—'}
-          </div>
-          <div className="mt-1 text-[11px] text-slate-300 truncate">
-            {focusProfile.bestRoundRelPar
-              ? `${focusProfile.bestRoundRelPar.courseName} (${focusProfile.bestRoundRelPar.date.slice(5)})`
-              : '—'}
-          </div>
-        </div>
-
-        {isSoloJeffery || isSoloJack ? (
-          <>
-            <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#39FF14]">
-              <div className="text-[11px] font-bold text-slate-400 uppercase">
-                {focusPlayer.name} Birdies
-              </div>
-              <div className="mt-1 text-xl sm:text-2xl font-extrabold text-[#39FF14] font-mono-tabular">
-                {focusProfile.birdies}
-              </div>
-              <div className="mt-1 text-[11px] text-slate-300 font-mono-tabular">
-                {focusProfile.holesPlayed > 0
-                  ? `${Math.round((focusProfile.birdies / focusProfile.holesPlayed) * 100)}% Birdie Rate`
-                  : '—'}
-              </div>
-            </div>
-
-            <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#00F0FF]">
-              <div className="text-[11px] font-bold text-slate-400 uppercase">
-                Short Holes (&lt;185ft)
-              </div>
-              <div className="mt-1 text-xl sm:text-2xl font-extrabold text-[#00F0FF] font-mono-tabular">
-                {formatRelativePar(focusProfile.distanceBrackets[0]?.avgRelPar || 0)}
-              </div>
-              <div className="mt-1 text-[11px] text-slate-300 font-mono-tabular">
-                {focusProfile.distanceBrackets[0]?.holesCount || 0} Short Holes Played
-              </div>
-            </div>
-
-            <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#FF2E93]">
-              <div className="text-[11px] font-bold text-slate-400 uppercase">
-                {isSoloJack ? 'Career Pars & Skins' : 'Career Pars / Saves'}
-              </div>
-              <div className="mt-1 text-xl sm:text-2xl font-extrabold text-white font-mono-tabular">
-                {focusProfile.pars}
-                {isSoloJack && (
-                  <span className="text-xs text-[#00F0FF] ml-1.5">
-                    · {h2hTelemetry.p2Skins} Skins
-                  </span>
-                )}
-              </div>
-              <div className="mt-1 text-[11px] text-slate-300 font-mono-tabular">
-                {focusProfile.bogeys} Bogeys · {focusProfile.doubleOrWorse} Dbl+
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#00F0FF]">
-              <div className="text-[11px] font-bold text-slate-400 uppercase">
-                {p2.name} 9-Hole Avg
-              </div>
-              <div className="mt-1 text-xl sm:text-2xl font-extrabold text-[#00F0FF] font-mono-tabular">
-                {formatRelativePar(p2Profile.avgRelParPer9)}
-              </div>
-              <div className="mt-1 text-[11px] text-slate-300 truncate font-mono-tabular">
-                {p2Profile.bestRoundRelPar
-                  ? `PB: ${p2Profile.bestRoundRelPar.score} (${formatRelativePar(p2Profile.bestRoundRelPar.diff)})`
-                  : '—'}
-              </div>
-            </div>
-
-            <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#39FF14]">
-              <div className="text-[11px] font-bold text-slate-400 uppercase">
-                H2H Match Record
-              </div>
-              <div className="mt-1 text-xl sm:text-2xl font-extrabold text-[#39FF14] font-mono-tabular">
-                {h2hTelemetry.p1Wins} - {h2hTelemetry.p2Wins} - {h2hTelemetry.ties}
-              </div>
-              <div className="mt-1 text-[11px] text-slate-300 font-mono-tabular">
-                {h2hTelemetry.p1SharedStrokes} vs {h2hTelemetry.p2SharedStrokes} (
-                {formatRelativePar(h2hTelemetry.strokeDiff)})
-              </div>
-            </div>
-
-            <div className="neon-card rounded-2xl p-3.5 border-l-4 border-l-[#FF2E93]">
-              <div className="text-[11px] font-bold text-slate-400 uppercase">
-                Shared Skins ({h2hTelemetry.totalSharedHoles}H)
-              </div>
-              <div className="mt-1 text-xl sm:text-2xl font-extrabold text-white font-mono-tabular">
-                <span className="text-[#39FF14]">{h2hTelemetry.p1Skins}</span>
-                <span className="text-xs text-slate-400 mx-1">vs</span>
-                <span className="text-[#00F0FF]">{h2hTelemetry.p2Skins}</span>
-              </div>
-              <div className="mt-1 text-[11px] text-slate-300 font-mono-tabular">
-                {h2hTelemetry.pushedSkins} Pushed (
-                {h2hTelemetry.totalSharedHoles > 0
-                  ? Math.round(
-                      (h2hTelemetry.pushedSkins / h2hTelemetry.totalSharedHoles) * 100
-                    )
-                  : 0}
-                %)
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+      )}
 
       {/* =================================================================== */}
-      {/* SUB-TAB 1: OVERVIEW & GRAPHS                                        */}
+      {/* SUB-TAB 1: CANVAS-FIRST OVERVIEW & GRAPHS                           */}
       {/* =================================================================== */}
       {subTab === 'overview' && (
-        <div className="space-y-6">
-          {/* GRAPH 1: Chronological Score Relative to Par Trajectory (All Recorded Rounds) */}
-          <div className="neon-card border border-[#39FF14]/50 rounded-2xl p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-[#39FF14]" />
-                  <span>
-                    Career Score Trajectory Relative to Par (All {trajectoryPoints.length}{' '}
-                    Rounds)
+        <div className="space-y-9 min-w-0">
+          {/* SECTION 1: UNBOXED NORMALIZED SCORE TREND + OVERSIZED FLOATING SUMMARY STATS */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pb-7 border-b hud-hairline min-w-0">
+            {/* LEFT ANCHOR (4 COLS): OVERSIZED FLOATING SUMMARY STATS DIRECTLY ON CANVAS */}
+            <div className="lg:col-span-4 space-y-5 min-w-0">
+              {/* Primary Oversized Floating Hero Stat */}
+              <div className="space-y-1">
+                <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#00F0FF]">
+                  {focusPlayer.name} // 9-HOLE NORMALIZED AVG
+                </div>
+                <div className="flex items-baseline gap-3">
+                  <span
+                    className={`hud-giant-score text-[3.5rem] sm:text-[4.25rem] ${
+                      isSoloJack ? 'text-[#00F0FF]' : 'text-[#FF2E93]'
+                    }`}
+                  >
+                    {formatRelativePar(focusProfile.avgRelParPer9)}
                   </span>
-                </h3>
-                <p className="text-xs text-slate-400">
-                  Normalized to 9-hole score relative to par across every recorded round
-                  (including 11/01 Cedar Ridge &amp; Black Hoof). Lower is better; below
-                  the dashed 0 line is under par!
-                </p>
+                  <div className="font-mono-tabular text-xs space-y-0.5">
+                    <div className="font-extrabold text-[#39FF14]">
+                      {focusProfile.holesPlayed > 0
+                        ? `${Math.round(
+                            ((focusProfile.birdies + focusProfile.pars) /
+                              focusProfile.holesPlayed) *
+                              100
+                          )}% PAR+`
+                        : '—'}
+                    </div>
+                    <div className="opacity-75">
+                      {focusProfile.roundsPlayed} RDS · {focusProfile.holesPlayed}H
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-4 text-xs font-extrabold shrink-0">
-                {showJeffery && (
-                  <span className="inline-flex items-center gap-1.5 text-[#39FF14]">
-                    <span className="w-3 h-3 rounded-full bg-[#39FF14]" />
-                    {p1.name}
-                  </span>
-                )}
-                {showJack && (
-                  <span className="inline-flex items-center gap-1.5 text-[#00F0FF]">
-                    <span className="w-3 h-3 rounded-full bg-[#00F0FF]" />
-                    {p2.name}
-                  </span>
+
+              {/* Floating Secondary Telemetry Stats Separated by 1px Hairlines */}
+              <div className="grid grid-cols-2 gap-x-5 gap-y-4 pt-4 border-t hud-hairline font-mono-tabular">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+                    Career PB
+                  </div>
+                  <div className="text-xl sm:text-2xl font-black text-[#FACC15] leading-tight mt-0.5">
+                    {focusProfile.bestRoundRelPar
+                      ? `${focusProfile.bestRoundRelPar.score} (${formatRelativePar(
+                          focusProfile.bestRoundRelPar.diff
+                        )})`
+                      : '—'}
+                  </div>
+                  <div className="text-[10.5px] font-sans opacity-75 truncate mt-0.5">
+                    {focusProfile.bestRoundRelPar
+                      ? `${focusProfile.bestRoundRelPar.courseName.replace(' Flying Disc', '')} · ${focusProfile.bestRoundRelPar.date.slice(5)}`
+                      : '—'}
+                  </div>
+                </div>
+
+                {isSoloJeffery || isSoloJack ? (
+                  <>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+                        Career Birdies
+                      </div>
+                      <div className="text-xl sm:text-2xl font-black text-[#39FF14] leading-tight mt-0.5">
+                        {focusProfile.birdies} ★
+                      </div>
+                      <div className="text-[10.5px] opacity-75 mt-0.5">
+                        {focusProfile.holesPlayed > 0
+                          ? `${Math.round((focusProfile.birdies / focusProfile.holesPlayed) * 100)}% Rate`
+                          : '—'}
+                      </div>
+                    </div>
+
+                    <div className="min-w-0 pt-3 border-t hud-hairline">
+                      <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+                        Short (&lt;185ft)
+                      </div>
+                      <div className="text-lg sm:text-xl font-black text-[#00F0FF] leading-tight mt-0.5">
+                        {formatRelativePar(focusProfile.distanceBrackets[0]?.avgRelPar || 0)}
+                      </div>
+                      <div className="text-[10.5px] opacity-75 mt-0.5">
+                        {focusProfile.distanceBrackets[0]?.holesCount || 0} Holes
+                      </div>
+                    </div>
+
+                    <div className="min-w-0 pt-3 border-t hud-hairline">
+                      <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+                        {isSoloJack ? 'Pars & Skins' : 'Career Pars'}
+                      </div>
+                      <div className="text-lg sm:text-xl font-black leading-tight mt-0.5">
+                        {focusProfile.pars}
+                        {isSoloJack && (
+                          <span className="text-xs text-[#00F0FF] ml-1">
+                            · {h2hTelemetry.p2Skins}S
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[10.5px] opacity-75 mt-0.5">
+                        {focusProfile.bogeys} Bog · {focusProfile.doubleOrWorse} Dbl+
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+                        {p2.name} 9H Avg
+                      </div>
+                      <div className="text-xl sm:text-2xl font-black text-[#00F0FF] leading-tight mt-0.5">
+                        {formatRelativePar(p2Profile.avgRelParPer9)}
+                      </div>
+                      <div className="text-[10.5px] opacity-75 truncate mt-0.5">
+                        {p2Profile.bestRoundRelPar
+                          ? `PB ${p2Profile.bestRoundRelPar.score} (${formatRelativePar(
+                              p2Profile.bestRoundRelPar.diff
+                            )})`
+                          : '—'}
+                      </div>
+                    </div>
+
+                    <div className="min-w-0 pt-3 border-t hud-hairline">
+                      <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+                        H2H Record
+                      </div>
+                      <div className="text-lg sm:text-xl font-black text-[#39FF14] leading-tight mt-0.5">
+                        {h2hTelemetry.p1Wins}-{h2hTelemetry.p2Wins}-{h2hTelemetry.ties}
+                      </div>
+                      <div className="text-[10.5px] opacity-75 mt-0.5">
+                        Diff {formatRelativePar(h2hTelemetry.strokeDiff)}
+                      </div>
+                    </div>
+
+                    <div className="min-w-0 pt-3 border-t hud-hairline">
+                      <div className="text-[10px] font-sans font-extrabold uppercase tracking-wider opacity-70">
+                        Shared Skins
+                      </div>
+                      <div className="text-lg sm:text-xl font-black leading-tight mt-0.5">
+                        <span className="text-[#39FF14]">{h2hTelemetry.p1Skins}</span>
+                        <span className="text-xs opacity-60 mx-1">–</span>
+                        <span className="text-[#00F0FF]">{h2hTelemetry.p2Skins}</span>
+                      </div>
+                      <div className="text-[10.5px] opacity-75 mt-0.5">
+                        {h2hTelemetry.pushedSkins} Pushed
+                      </div>
+                    </div>
+                  </>
                 )}
               </div>
             </div>
 
-            {trajectoryPoints.length > 0 && (() => {
-              const svgW = Math.max(760, trajectoryPoints.length * 34);
-              const svgH = 250;
-              const padL = 44;
-              const padR = 24;
-              const padT = 24;
-              const padB = 52;
-              const plotW = svgW - padL - padR;
-              const plotH = svgH - padT - padB;
+            {/* RIGHT (8 COLS): UNBOXED NORMALIZED SCORE TREND GRAPH FLOATING DIRECTLY ON CANVAS */}
+            <div className="lg:col-span-8 space-y-3 min-w-0 lg:border-l lg:pl-7 hud-hairline">
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#39FF14]">
+                    TELEMETRY // {trajectoryPoints.length} RECORDED ROUNDS
+                  </div>
+                  <h3 className="font-display text-lg sm:text-xl font-black uppercase tracking-tight flex items-center gap-2 mt-0.5">
+                    <TrendingUp className="w-4 h-4 text-[#39FF14] shrink-0" />
+                    <span>Normalized Score Trend (vs. Par)</span>
+                  </h3>
+                </div>
+                <div className="flex items-center gap-4 text-xs font-mono-tabular font-extrabold shrink-0">
+                  {showJeffery && (
+                    <span className="inline-flex items-center gap-1.5 text-[#39FF14]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#39FF14]" />
+                      {p1.name}
+                    </span>
+                  )}
+                  {showJack && (
+                    <span className="inline-flex items-center gap-1.5 text-[#00F0FF]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#00F0FF]" />
+                      {p2.name}
+                    </span>
+                  )}
+                </div>
+              </div>
 
-              const minY = -8;
-              const maxY = 22;
-              const yRange = maxY - minY;
+              {trajectoryPoints.length > 0 && (() => {
+                const svgW = Math.max(660, trajectoryPoints.length * 36);
+                const svgH = 256;
+                const padL = 44;
+                const padR = 24;
+                const padT = 34;
+                const padB = 50;
+                const plotW = svgW - padL - padR;
+                const plotH = svgH - padT - padB;
 
-              const getX = (i: number) =>
-                trajectoryPoints.length <= 1
-                  ? padL + plotW / 2
-                  : padL + (i / (trajectoryPoints.length - 1)) * plotW;
-              const getY = (val: number) => {
-                const clamped = Math.max(minY, Math.min(maxY, val));
-                return padT + ((clamped - minY) / yRange) * plotH;
-              };
+                const minY = -8;
+                const maxY = 22;
+                const yRange = maxY - minY;
 
-              const yTicks = [-6, 0, 6, 12, 18];
+                const getX = (i: number) =>
+                  trajectoryPoints.length <= 1
+                    ? padL + plotW / 2
+                    : padL + (i / (trajectoryPoints.length - 1)) * plotW;
+                const getY = (val: number) => {
+                  const clamped = Math.max(minY, Math.min(maxY, val));
+                  return padT + ((clamped - minY) / yRange) * plotH;
+                };
 
-              const p1Coords = trajectoryPoints
-                .map((pt, idx) =>
-                  pt.p1Norm9 !== null
-                    ? { x: getX(idx), y: getY(pt.p1Norm9), pt }
-                    : null
-                )
-                .filter(Boolean) as Array<{
-                x: number;
-                y: number;
-                pt: (typeof trajectoryPoints)[0];
-              }>;
+                const yTicks = [-6, 0, 6, 12, 18];
 
-              const p2Coords = trajectoryPoints
-                .map((pt, idx) =>
-                  pt.p2Norm9 !== null
-                    ? { x: getX(idx), y: getY(pt.p2Norm9), pt }
-                    : null
-                )
-                .filter(Boolean) as Array<{
-                x: number;
-                y: number;
-                pt: (typeof trajectoryPoints)[0];
-              }>;
+                const p1Coords = trajectoryPoints
+                  .map((pt, idx) =>
+                    pt.p1Norm9 !== null
+                      ? { x: getX(idx), y: getY(pt.p1Norm9), pt }
+                      : null
+                  )
+                  .filter(Boolean) as Array<{
+                  x: number;
+                  y: number;
+                  pt: (typeof trajectoryPoints)[0];
+                }>;
 
-              const p1Path = p1Coords
-                .map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
-                .join(' ');
-              const p2Path = p2Coords
-                .map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
-                .join(' ');
+                const p2Coords = trajectoryPoints
+                  .map((pt, idx) =>
+                    pt.p2Norm9 !== null
+                      ? { x: getX(idx), y: getY(pt.p2Norm9), pt }
+                      : null
+                  )
+                  .filter(Boolean) as Array<{
+                  x: number;
+                  y: number;
+                  pt: (typeof trajectoryPoints)[0];
+                }>;
 
-              return (
-                <div className="overflow-x-auto rounded-xl bg-[#080B14] border border-slate-800 p-3">
-                  <svg
-                    viewBox={`0 0 ${svgW} ${svgH}`}
-                    className="w-full min-w-[680px] h-64 overflow-visible"
-                  >
-                    {yTicks.map((tick) => {
-                      const y = getY(tick);
-                      const isPar = tick === 0;
-                      return (
-                        <g key={tick}>
-                          <line
-                            x1={padL}
-                            y1={y}
-                            x2={svgW - padR}
-                            y2={y}
-                            stroke={isPar ? '#FACC15' : '#1E293B'}
-                            strokeWidth={isPar ? 1.8 : 1}
-                            strokeDasharray={isPar ? '6 4' : '3 3'}
-                          />
-                          <text
-                            x={padL - 8}
-                            y={y + 4}
-                            textAnchor="end"
-                            fill={isPar ? '#FACC15' : '#94A3B8'}
-                            fontSize="11"
-                            fontWeight="700"
-                            fontFamily="JetBrains Mono, monospace"
-                          >
-                            {tick === 0 ? 'E (0)' : tick > 0 ? `+${tick}` : `${tick}`}
-                          </text>
-                        </g>
-                      );
-                    })}
+                const p1Path = p1Coords
+                  .map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
+                  .join(' ');
+                const p2Path = p2Coords
+                  .map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
+                  .join(' ');
 
-                    {/* Jack Line */}
-                    {showJack && p2Path && (
-                      <path
-                        d={p2Path}
-                        fill="none"
-                        stroke="#00F0FF"
-                        strokeWidth={isSoloJack ? 3.2 : 2.5}
-                        strokeDasharray={isSoloJack ? undefined : '4 3'}
-                      />
-                    )}
-
-                    {/* Jeffery Line */}
-                    {showJeffery && p1Path && (
-                      <path
-                        d={p1Path}
-                        fill="none"
-                        stroke="#39FF14"
-                        strokeWidth={3.2}
-                      />
-                    )}
-
-                    {/* Jack Points */}
-                    {showJack &&
-                      p2Coords.map(({ x, y, pt }) => {
-                        const isSubPar = (pt.p2Norm9 || 0) < 0;
+                return (
+                  <div className="overflow-x-auto max-w-full pb-1">
+                    <svg
+                      viewBox={`0 0 ${svgW} ${svgH}`}
+                      style={{ width: `${svgW}px`, minWidth: '100%', height: '236px' }}
+                      className="block overflow-visible"
+                    >
+                      {yTicks.map((tick) => {
+                        const y = getY(tick);
+                        const isPar = tick === 0;
                         return (
-                          <g key={`p2-${pt.id}`}>
-                            <circle
-                              cx={x}
-                              cy={y}
-                              r={isSoloJack ? (isSubPar ? 5.5 : 4.5) : 4}
-                              fill={isSubPar ? '#FACC15' : '#00F0FF'}
-                              stroke="#080B14"
-                              strokeWidth={1.5}
-                            >
-                              <title>
-                                {pt.fullDate} · {pt.courseName}: {p2.name} {pt.p2Total} (
-                                {formatRelativePar(pt.p2RawRel || 0)})
-                              </title>
-                            </circle>
-                            {isSoloJack && (
-                              <text
-                                x={x}
-                                y={y - 8}
-                                textAnchor="middle"
-                                fill={isSubPar ? '#FACC15' : '#00F0FF'}
-                                fontSize="9.5"
-                                fontWeight="800"
-                                fontFamily="JetBrains Mono, monospace"
-                              >
-                                {formatRelativePar(pt.p2Norm9 || 0)}
-                              </text>
-                            )}
-                          </g>
-                        );
-                      })}
-
-                    {/* Jeffery Points & Labels */}
-                    {showJeffery &&
-                      p1Coords.map(({ x, y, pt }) => {
-                        const isSubPar = (pt.p1Norm9 || 0) < 0;
-                        return (
-                          <g key={`p1-${pt.id}`}>
-                            <circle
-                              cx={x}
-                              cy={y}
-                              r={isSubPar ? 5.5 : 4.5}
-                              fill={isSubPar ? '#FACC15' : '#39FF14'}
-                              stroke="#080B14"
-                              strokeWidth={1.5}
-                            >
-                              <title>
-                                {pt.fullDate} · {pt.courseName}: {p1.name} {pt.p1Total} (
-                                {formatRelativePar(pt.p1RawRel || 0)})
-                              </title>
-                            </circle>
+                          <g key={tick}>
+                            <line
+                              x1={padL}
+                              y1={y}
+                              x2={svgW - padR}
+                              y2={y}
+                              className={isPar ? 'hud-svg-par' : 'hud-svg-grid'}
+                              strokeWidth={isPar ? 1.8 : 1}
+                              strokeDasharray={isPar ? '6 4' : '2 4'}
+                            />
                             <text
-                              x={x}
-                              y={y - 8}
-                              textAnchor="middle"
-                              fill={isSubPar ? '#FACC15' : '#39FF14'}
-                              fontSize="9.5"
+                              x={padL - 8}
+                              y={y + 4}
+                              textAnchor="end"
+                              className={isPar ? 'hud-svg-subpar-fill' : 'hud-svg-axis'}
+                              fontSize="10.5"
                               fontWeight="800"
                               fontFamily="JetBrains Mono, monospace"
                             >
-                              {formatRelativePar(pt.p1Norm9 || 0)}
+                              {tick === 0 ? 'E (0)' : tick > 0 ? `+${tick}` : `${tick}`}
                             </text>
                           </g>
                         );
                       })}
 
-                    {/* X-Axis Date & Course Labels */}
-                    {trajectoryPoints.map((pt, idx) => {
-                      const x = getX(idx);
-                      return (
-                        <g key={`lbl-${pt.id}`} transform={`translate(${x}, ${svgH - 28})`}>
-                          <text
-                            x={0}
-                            y={0}
-                            textAnchor="middle"
-                            fill="#CBD5E1"
-                            fontSize="9"
-                            fontWeight="700"
-                            fontFamily="JetBrains Mono, monospace"
-                          >
-                            {pt.date}
-                          </text>
-                          <text
-                            x={0}
-                            y={12}
-                            textAnchor="middle"
-                            fill="#64748B"
-                            fontSize="8.5"
-                            fontWeight="700"
-                          >
-                            {pt.shortCourse.slice(0, 7)}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
-              );
-            })()}
-          </div>
+                      {/* Jack Line */}
+                      {showJack && p2Path && (
+                        <path
+                          d={p2Path}
+                          fill="none"
+                          className="hud-svg-p2-line"
+                          strokeWidth={isSoloJack ? 3.2 : 2.4}
+                          strokeDasharray={isSoloJack ? undefined : '5 3'}
+                          strokeLinecap="round"
+                        />
+                      )}
 
-          {/* GRAPH 2 & GRAPH 3: Distance Bracket Bar Chart + Scoring Distribution */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Distance Bracket Efficiency Bar Graph */}
-            <div className="lg:col-span-7 neon-card border border-[#00F0FF]/50 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-                    <span>📐</span>
-                    <span>Scoring Efficiency by Hole Distance Bracket (vs. Par)</span>
+                      {/* Jeffery Line */}
+                      {showJeffery && p1Path && (
+                        <path
+                          d={p1Path}
+                          fill="none"
+                          className="hud-svg-p1-line"
+                          strokeWidth={3.2}
+                          strokeLinecap="round"
+                        />
+                      )}
+
+                      {/* Jack Points */}
+                      {showJack &&
+                        p2Coords.map(({ x, y, pt }, idx) => {
+                          const isSubPar = (pt.p2Norm9 || 0) < 0;
+                          const prevY = p2Coords[idx - 1]?.y ?? y;
+                          const nextY = p2Coords[idx + 1]?.y ?? y;
+                          const isLocalLow = y > prevY + 4 && y > nextY + 4;
+                          const labelY = isLocalLow && y < svgH - padB - 14 ? y + 17 : y - 13;
+                          return (
+                            <g key={`p2-${pt.id}`}>
+                              <circle
+                                cx={x}
+                                cy={y}
+                                r={isSoloJack ? (isSubPar ? 5.5 : 4.5) : 4}
+                                className={`${
+                                  isSubPar ? 'hud-svg-subpar-fill' : 'hud-svg-p2-fill'
+                                } hud-svg-dot-ring`}
+                                strokeWidth={1.6}
+                              >
+                                <title>
+                                  {pt.fullDate} · {pt.courseName}: {p2.name} {pt.p2Total} (
+                                  {formatRelativePar(pt.p2RawRel || 0)})
+                                </title>
+                              </circle>
+                              {isSoloJack && (
+                                <text
+                                  x={x}
+                                  y={labelY}
+                                  textAnchor="middle"
+                                  className={
+                                    isSubPar ? 'hud-svg-subpar-fill' : 'hud-svg-p2-fill'
+                                  }
+                                  stroke="var(--dg-paper, #0F051D)"
+                                  strokeWidth="4"
+                                  strokeLinejoin="round"
+                                  paintOrder="stroke"
+                                  fontSize="9.5"
+                                  fontWeight="800"
+                                  fontFamily="JetBrains Mono, monospace"
+                                >
+                                  {formatRelativePar(pt.p2Norm9 || 0)}
+                                </text>
+                              )}
+                            </g>
+                          );
+                        })}
+
+                      {/* Jeffery Points & Labels */}
+                      {showJeffery &&
+                        p1Coords.map(({ x, y, pt }, idx) => {
+                          const isSubPar = (pt.p1Norm9 || 0) < 0;
+                          const prevY = p1Coords[idx - 1]?.y ?? y;
+                          const nextY = p1Coords[idx + 1]?.y ?? y;
+                          const isLocalLow = y > prevY + 4 && y > nextY + 4;
+                          const labelY = isLocalLow && y < svgH - padB - 14 ? y + 17 : y - 13;
+                          return (
+                            <g key={`p1-${pt.id}`}>
+                              <circle
+                                cx={x}
+                                cy={y}
+                                r={isSubPar ? 5.5 : 4.5}
+                                className={`${
+                                  isSubPar ? 'hud-svg-subpar-fill' : 'hud-svg-p1-fill'
+                                } hud-svg-dot-ring`}
+                                strokeWidth={1.6}
+                              >
+                                <title>
+                                  {pt.fullDate} · {pt.courseName}: {p1.name} {pt.p1Total} (
+                                  {formatRelativePar(pt.p1RawRel || 0)})
+                                </title>
+                              </circle>
+                              <text
+                                x={x}
+                                y={labelY}
+                                textAnchor="middle"
+                                className={
+                                  isSubPar ? 'hud-svg-subpar-fill' : 'hud-svg-p1-fill'
+                                }
+                                stroke="var(--dg-paper, #0F051D)"
+                                strokeWidth="4"
+                                strokeLinejoin="round"
+                                paintOrder="stroke"
+                                fontSize="9.5"
+                                fontWeight="800"
+                                fontFamily="JetBrains Mono, monospace"
+                              >
+                                {formatRelativePar(pt.p1Norm9 || 0)}
+                              </text>
+                            </g>
+                          );
+                        })}
+
+                      {/* X-Axis Date & Course Labels */}
+                      {trajectoryPoints.map((pt, idx) => {
+                        const x = getX(idx);
+                        return (
+                          <g key={`lbl-${pt.id}`} transform={`translate(${x}, ${svgH - 24})`}>
+                            <text
+                              x={0}
+                              y={0}
+                              textAnchor="middle"
+                              className="hud-svg-ink"
+                              fontSize="9"
+                              fontWeight="700"
+                              fontFamily="JetBrains Mono, monospace"
+                            >
+                              {pt.date}
+                            </text>
+                            <text
+                              x={0}
+                              y={12}
+                              textAnchor="middle"
+                              className="hud-svg-axis"
+                              fontSize="8.5"
+                              fontWeight="700"
+                            >
+                              {pt.shortCourse.slice(0, 7)}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  </div>
+                );
+              })()}
+              <p className="text-[11px] font-mono-tabular opacity-75">
+                Normalized to 9-hole score vs. Par · Lower is better; above dashed E (0) line is under par.
+              </p>
+            </div>
+          </section>
+
+          {/* SECTION 2: SLEEK HORIZONTAL TELEMETRY BARS (DISTANCE) + RADIAL ARC GAUGES (DISTRIBUTION) */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-7 border-b hud-hairline min-w-0">
+            {/* LEFT (7 COLS): SCORING EFFICIENCY BY DISTANCE — OPEN HORIZONTAL TELEMETRY BARS */}
+            <div className="lg:col-span-7 space-y-4 min-w-0">
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#00F0FF]">
+                    DISTANCE SPLITS // STROKES VS. PAR
+                  </div>
+                  <h3 className="font-display text-lg font-black uppercase tracking-tight mt-0.5">
+                    Scoring Efficiency by Distance
                   </h3>
-                  <span className="text-[11px] font-mono-tabular font-bold text-[#39FF14] bg-[#39FF14]/15 border border-[#39FF14]/40 px-2 py-0.5 rounded-lg">
-                    &lt;185ft = {formatRelativePar(focusProfile.distanceBrackets[0]?.avgRelPar || 0)}/hole
-                  </span>
                 </div>
-                <p className="text-xs text-slate-400">
-                  {isSoloJeffery || isSoloJack
-                    ? `${focusPlayer.name}'s average strokes relative to par across all 4 speed/yardage brackets.`
-                    : `Side-by-side average strokes relative to par for ${p1.name} vs. ${p2.name} across all 4 speed/yardage brackets.`}
-                </p>
+                <span className="hud-angle-badge bg-[#39FF14]/15 text-[#39FF14] text-[11px] shrink-0">
+                  &lt;185ft: {formatRelativePar(focusProfile.distanceBrackets[0]?.avgRelPar || 0)}/H
+                </span>
               </div>
 
-              {/* Visual Bar Chart */}
-              <div className="space-y-3 bg-[#080B14] border border-slate-800 rounded-xl p-4">
+              <div className="divide-y hud-hairline">
                 {p1Profile.distanceBrackets.map((b1, idx) => {
                   const b2 = p2Profile.distanceBrackets[idx];
                   const v1 = b1.avgRelPar;
@@ -1161,41 +1392,42 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                   const w2 = Math.min(100, Math.max(8, ((v2 + 0.5) / 2.5) * 100));
 
                   return (
-                    <div key={b1.label} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-white">
-                          {b1.label}{' '}
-                          <span className="text-[#00F0FF] font-mono-tabular">
-                            ({b1.rangeText})
+                    <div key={b1.label} className="py-3.5 first:pt-1 space-y-2 min-w-0">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                        <div className="flex items-baseline gap-2 min-w-0">
+                          <span className="font-display font-black uppercase tracking-tight text-sm">
+                            {b1.label}
                           </span>
-                        </span>
-                        <span className="font-mono-tabular text-[11px] text-slate-400">
+                          <span className="text-[#00F0FF] font-mono-tabular font-bold text-[11px]">
+                            {b1.rangeText}
+                          </span>
+                        </div>
+                        <span className="font-mono-tabular text-[11px] opacity-70 shrink-0">
                           {isSoloJeffery
                             ? `${b1.holesCount} Holes`
                             : isSoloJack
                             ? `${b2?.holesCount || 0} Holes`
-                            : `${p1.name}: ${b1.holesCount}H · ${p2.name}: ${b2?.holesCount || 0}H`}
+                            : `${p1.name} ${b1.holesCount}H · ${p2.name} ${b2?.holesCount || 0}H`}
                         </span>
                       </div>
 
-                      <div className="space-y-1">
-                        {/* Jeffery Bar */}
+                      <div className="space-y-1.5">
                         {showJeffery && (
-                          <div className="flex items-center gap-2">
-                            <span className="w-14 text-[11px] font-bold text-[#39FF14] shrink-0">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-14 text-[11px] font-mono-tabular font-extrabold uppercase text-[#39FF14] shrink-0 truncate">
                               {p1.name}
                             </span>
-                            <div className="flex-1 h-4 bg-[#111629] rounded-md overflow-hidden">
+                            <div className="flex-1 h-2.5 rounded-full hud-telemetry-track overflow-hidden min-w-0">
                               <div
                                 style={{ width: `${w1}%` }}
-                                className={`h-full rounded-md ${
+                                className={`h-full rounded-full transition-all ${
                                   v1 <= 0 ? 'bg-[#39FF14]' : 'bg-[#FF2E93]'
                                 }`}
                               />
                             </div>
                             <span
-                              className={`w-16 text-right font-mono-tabular text-xs font-extrabold ${
-                                v1 <= 0 ? 'text-[#39FF14]' : 'text-white'
+                              className={`w-14 text-right font-mono-tabular text-xs sm:text-sm font-black shrink-0 ${
+                                v1 <= 0 ? 'text-[#39FF14]' : 'text-[#FF2E93]'
                               }`}
                             >
                               {v1 > 0 ? `+${v1}` : v1}
@@ -1203,21 +1435,20 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                           </div>
                         )}
 
-                        {/* Jack Bar */}
                         {showJack && (
-                          <div className="flex items-center gap-2">
-                            <span className="w-14 text-[11px] font-bold text-[#00F0FF] shrink-0">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-14 text-[11px] font-mono-tabular font-extrabold uppercase text-[#00F0FF] shrink-0 truncate">
                               {p2.name}
                             </span>
-                            <div className="flex-1 h-4 bg-[#111629] rounded-md overflow-hidden">
+                            <div className="flex-1 h-2.5 rounded-full hud-telemetry-track overflow-hidden min-w-0">
                               <div
                                 style={{ width: `${w2}%` }}
-                                className={`h-full rounded-md ${
+                                className={`h-full rounded-full transition-all ${
                                   v2 <= 0 ? 'bg-[#39FF14]' : 'bg-[#00F0FF]'
                                 }`}
                               />
                             </div>
-                            <span className="w-16 text-right font-mono-tabular text-xs font-extrabold text-[#00F0FF]">
+                            <span className="w-14 text-right font-mono-tabular text-xs sm:text-sm font-black text-[#00F0FF] shrink-0">
                               {v2 > 0 ? `+${v2}` : v2}
                             </span>
                           </div>
@@ -1227,197 +1458,108 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                   );
                 })}
               </div>
+            </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono-tabular">
-                {focusProfile.distanceBrackets.map((b) => (
-                  <div
-                    key={b.label}
-                    className="p-2 rounded-xl bg-[#080B14] border border-slate-800"
-                  >
-                    <div className="text-[10px] text-slate-400 truncate">{b.rangeText}</div>
-                    <div
-                      className={`text-sm font-extrabold ${
-                        b.avgRelPar <= 0
-                          ? 'text-[#39FF14]'
-                          : b.avgRelPar <= 0.6
-                          ? 'text-[#00F0FF]'
-                          : 'text-[#FF9E00]'
-                      }`}
-                    >
-                      {b.avgRelPar > 0 ? `+${b.avgRelPar}` : b.avgRelPar} / hole
-                    </div>
-                    <div className="text-[10px] text-slate-400">{b.holesCount} holes</div>
+            {/* RIGHT (5 COLS): CAREER SCORING DISTRIBUTION — RADIAL ARC GAUGES (NO BOXED SUB-TILES) */}
+            <div className="lg:col-span-5 space-y-5 min-w-0 lg:border-l lg:pl-7 hud-hairline">
+              <div>
+                <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#FF2E93]">
+                  HOLE BREAKDOWN // RADIAL GAUGE
+                </div>
+                <h3 className="font-display text-lg font-black uppercase tracking-tight flex items-center gap-2 mt-0.5">
+                  <Target className="w-4 h-4 text-[#FF2E93] shrink-0" />
+                  <span>Career Scoring Distribution</span>
+                </h3>
+              </div>
+
+              <div className="space-y-6 divide-y hud-hairline">
+                {(isSoloJeffery
+                  ? [{ player: p1, profile: p1Profile, accent: 'var(--dg-accent-pink-text, #FF2E93)' }]
+                  : isSoloJack
+                  ? [{ player: p2, profile: p2Profile, accent: 'var(--dg-accent-cyan-text, #00F0FF)' }]
+                  : [
+                      { player: p1, profile: p1Profile, accent: 'var(--dg-accent-pink-text, #FF2E93)' },
+                      { player: p2, profile: p2Profile, accent: 'var(--dg-accent-cyan-text, #00F0FF)' }
+                    ]
+                ).map(({ player, profile, accent }, idx) => (
+                  <div key={player.id} className={idx > 0 ? 'pt-5' : ''}>
+                    <ScoringArcGauge
+                      playerName={player.name}
+                      holesPlayed={profile.holesPlayed}
+                      birdies={profile.birdies}
+                      pars={profile.pars}
+                      bogeys={profile.bogeys}
+                      doubleOrWorse={profile.doubleOrWorse}
+                      accentColor={accent}
+                      compact={statsPlayerScope === 'both'}
+                    />
                   </div>
                 ))}
               </div>
-            </div>
 
-            {/* Career Scoring Distribution */}
-            <div className="lg:col-span-5 neon-card border border-[#FF2E93]/50 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-              <div>
-                <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-                  <Target className="w-4 h-4 text-[#FF2E93]" />
-                  <span>Career Scoring Distribution</span>
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Birdie, Par, Bogey, and Double+ breakdown across all logged holes.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                {(isSoloJeffery
-                  ? [{ player: p1, profile: p1Profile, accent: '#FF2E93' }]
-                  : isSoloJack
-                  ? [{ player: p2, profile: p2Profile, accent: '#00F0FF' }]
-                  : [
-                      { player: p1, profile: p1Profile, accent: '#FF2E93' },
-                      { player: p2, profile: p2Profile, accent: '#00F0FF' }
-                    ]
-                ).map(({ player, profile, accent }) => {
-                  const totalH = Math.max(1, profile.holesPlayed);
-                  const birdiePct = Math.round((profile.birdies / totalH) * 100);
-                  const parPct = Math.round((profile.pars / totalH) * 100);
-                  const bogeyPct = Math.round((profile.bogeys / totalH) * 100);
-                  const dblPct = Math.max(0, 100 - birdiePct - parPct - bogeyPct);
-
-                  return (
-                    <div
-                      key={player.id}
-                      className="p-3.5 rounded-xl bg-[#080B14] border border-slate-800 space-y-2.5"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span
-                          className="text-sm font-extrabold"
-                          style={{ color: accent }}
-                        >
-                          {player.name} ({profile.holesPlayed} Holes)
-                        </span>
-                        <span className="font-mono-tabular text-xs font-bold text-slate-300">
-                          {birdiePct + parPct}% Par/Better
-                        </span>
-                      </div>
-
-                      <div className="w-full h-4 rounded-lg overflow-hidden flex bg-[#111629] border border-slate-800">
-                        {profile.birdies > 0 && (
-                          <div
-                            style={{ width: `${Math.max(4, birdiePct)}%` }}
-                            className="bg-[#39FF14] h-full"
-                          />
-                        )}
-                        {profile.pars > 0 && (
-                          <div
-                            style={{ width: `${parPct}%` }}
-                            className="bg-[#00F0FF] h-full"
-                          />
-                        )}
-                        {profile.bogeys > 0 && (
-                          <div
-                            style={{ width: `${bogeyPct}%` }}
-                            className="bg-[#FF9E00] h-full"
-                          />
-                        )}
-                        {profile.doubleOrWorse > 0 && (
-                          <div
-                            style={{ width: `${dblPct}%` }}
-                            className="bg-[#FF2E93] h-full"
-                          />
-                        )}
-                      </div>
-
-                      <div className="grid grid-cols-4 gap-1.5 text-center font-mono-tabular text-xs">
-                        <div className="p-1.5 rounded-lg bg-[#111629] border border-[#39FF14]/40">
-                          <div className="font-extrabold text-[#39FF14]">
-                            {profile.birdies} ({birdiePct}%)
-                          </div>
-                          <div className="text-[10px] text-slate-400">Birdies</div>
-                        </div>
-                        <div className="p-1.5 rounded-lg bg-[#111629] border border-[#00F0FF]/40">
-                          <div className="font-extrabold text-[#00F0FF]">
-                            {profile.pars} ({parPct}%)
-                          </div>
-                          <div className="text-[10px] text-slate-400">Pars</div>
-                        </div>
-                        <div className="p-1.5 rounded-lg bg-[#111629] border border-[#FF9E00]/40">
-                          <div className="font-extrabold text-[#FF9E00]">
-                            {profile.bogeys} ({bogeyPct}%)
-                          </div>
-                          <div className="text-[10px] text-slate-400">Bogeys</div>
-                        </div>
-                        <div className="p-1.5 rounded-lg bg-[#111629] border border-[#FF2E93]/40">
-                          <div className="font-extrabold text-[#FF2E93]">
-                            {profile.doubleOrWorse} ({dblPct}%)
-                          </div>
-                          <div className="text-[10px] text-slate-400">Double+</div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-                {(isSoloJeffery || isSoloJack) && (
-                  <div className="p-3.5 rounded-xl bg-[#080B14] border border-slate-800 space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-[#39FF14]">
-                        Recent 5-Round Form ({focusPlayer.name})
-                      </span>
-                      <span className="font-mono-tabular text-slate-400">
-                        Latest Recorded Rounds
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-5 gap-1.5 text-center font-mono-tabular">
-                      {trajectoryPoints
-                        .filter((pt) =>
-                          isSoloJack ? pt.p2Total !== null : pt.p1Total !== null
-                        )
-                        .slice(-5)
-                        .map((pt) => {
-                          const tot = isSoloJack ? pt.p2Total : pt.p1Total;
-                          const rawRel = isSoloJack ? pt.p2RawRel : pt.p1RawRel;
-                          return (
-                            <div
-                              key={pt.id}
-                              className="p-1.5 rounded-lg bg-[#111629] border border-slate-800"
-                            >
-                              <div className="text-[9.5px] text-slate-400 truncate">
-                                {pt.shortCourse.slice(0, 6)}
-                              </div>
-                              <div
-                                className={`text-xs font-extrabold ${
-                                  (rawRel || 0) <= 0
-                                    ? 'text-[#39FF14]'
-                                    : 'text-white'
-                                }`}
-                              >
-                                {tot} ({formatRelativePar(rawRel || 0)})
-                              </div>
-                              <div className="text-[9px] text-slate-500">{pt.date}</div>
-                            </div>
-                          );
-                        })}
-                    </div>
+              {/* Sleek Unboxed Recent 5-Round Form Strip */}
+              {(isSoloJeffery || isSoloJack) && (
+                <div className="pt-4 border-t hud-hairline space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-mono-tabular">
+                    <span className="font-extrabold uppercase tracking-wider text-[#39FF14]">
+                      Recent 5-Round Form
+                    </span>
+                    <span className="opacity-70">{focusPlayer.name}</span>
                   </div>
-                )}
-              </div>
+                  <div className="grid grid-cols-5 divide-x hud-hairline text-center font-mono-tabular">
+                    {trajectoryPoints
+                      .filter((pt) =>
+                        isSoloJack ? pt.p2Total !== null : pt.p1Total !== null
+                      )
+                      .slice(-5)
+                      .map((pt) => {
+                        const tot = isSoloJack ? pt.p2Total : pt.p1Total;
+                        const rawRel = isSoloJack ? pt.p2RawRel : pt.p1RawRel;
+                        return (
+                          <div key={pt.id} className="px-1.5 py-0.5 min-w-0">
+                            <div
+                              title={pt.courseName}
+                              className="text-[9.5px] opacity-70 truncate block w-full"
+                            >
+                              {pt.shortCourse}
+                            </div>
+                            <div
+                              className={`text-xs sm:text-sm font-black ${
+                                (rawRel || 0) <= 0 ? 'text-[#39FF14]' : ''
+                              }`}
+                            >
+                              {tot}
+                            </div>
+                            <div className="text-[9.5px] font-bold text-[#00F0FF]">
+                              {formatRelativePar(rawRel || 0)}
+                            </div>
+                          </div>
+                        );
+                      })}
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
+          </section>
 
-          {/* DISC STATS SNAPSHOT ON OVERVIEW: FAVORITES, MOST USED, LEAST THROWN & WORST FAVORITES */}
-          <div className="neon-card border-2 border-[#39FF14]/50 rounded-2xl p-5 space-y-4">
-            <div className="flex flex-col gap-3 border-b border-slate-800 pb-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <span className="text-[11px] font-mono-tabular uppercase text-[#39FF14] font-extrabold">
-                    Scoped to Collector Card Grouping · {filteredHistory.length} Rounds
-                  </span>
-                  <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">
-                    🥏 Disc Stats: My Favorites, Most Used, Least Thrown &amp; Worst Favorites
+          {/* SECTION 3: OPEN-CANVAS DISC STATS SNAPSHOT (PRESERVES ALL 5 BAG GROUPING FILTERS) */}
+          <section className="space-y-4 pb-7 border-b hud-hairline min-w-0">
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#39FF14]">
+                    BAG TELEMETRY // {filteredHistory.length} ROUNDS
+                  </div>
+                  <h3 className="font-display text-lg font-black uppercase tracking-tight mt-0.5">
+                    🥏 Disc Superlatives Snapshot
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSubTab('bag_form')}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#39FF14] text-slate-950 text-xs font-extrabold hover:bg-[#39FF14]/90 transition-colors self-start sm:self-auto"
+                  className="px-3.5 py-1.5 rounded-full bg-[#39FF14] text-slate-950 text-xs font-extrabold zine-pill-btn self-start sm:self-auto shrink-0"
                 >
-                  Open Full Disc Leaderboard &amp; Flight Matrix →
+                  Full Leaderboard &amp; Flight Matrix →
                 </button>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -1434,10 +1576,10 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                     key={grp.id}
                     type="button"
                     onClick={() => setAnalyticsBagGroup(grp.id)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition-all ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition-all ${
                       analyticsBagGroup === grp.id
                         ? 'bg-[#39FF14] text-slate-950 border-[#39FF14]'
-                        : 'bg-[#080B14] text-slate-300 border-slate-700 hover:border-white/40 hover:text-white'
+                        : 'hud-hairline opacity-80 hover:opacity-100'
                     }`}
                   >
                     {grp.label}
@@ -1446,227 +1588,235 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pt-1">
               {/* Favorites */}
-              <div className="p-3.5 rounded-xl bg-[#080B14] border border-[#39FF14]/50 space-y-2">
-                <div className="text-xs font-extrabold text-[#39FF14] uppercase">
-                  🏆 My Favorites (Best Scoring)
+              <div className="space-y-2 min-w-0 border-t-2 border-[#39FF14] pt-2.5">
+                <div className="font-mono-tabular text-[11px] font-extrabold text-[#39FF14] uppercase tracking-wider">
+                  🏆 Favorites (Best Scoring)
                 </div>
-                <div className="space-y-1.5">
+                <div className="divide-y hud-hairline">
                   {discTelemetry.favorites.slice(0, 5).map((row, idx) => (
-                    <div
+                    <button
                       key={row.disc.id}
+                      type="button"
                       onClick={() =>
                         onOpenBagGuide &&
                         onOpenBagGuide(
                           row.disc.id,
-                          row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                          row.disc.archived ? undefined : row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
                         )
                       }
-                      className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#39FF14] cursor-pointer flex items-center justify-between text-xs"
+                      className="w-full py-2 text-left flex items-center justify-between gap-2 text-xs hover:opacity-100 opacity-90 transition-opacity"
                     >
-                      <span className="font-bold text-white truncate">
-                        <span className="text-[#39FF14] font-mono-tabular mr-1">
-                          #{idx + 1}
+                      <span className="font-bold truncate">
+                        <span className="text-[#39FF14] font-mono-tabular mr-1.5">
+                          {idx + 1}.
                         </span>
                         {row.disc.name}
                       </span>
-                      <span className="font-mono-tabular text-[#39FF14] font-bold shrink-0">
+                      <span className="font-mono-tabular text-[#39FF14] font-extrabold shrink-0">
                         {row.birdies}★ ({row.birdieRate}%)
                       </span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
 
               {/* Most Used */}
-              <div className="p-3.5 rounded-xl bg-[#080B14] border border-[#00F0FF]/50 space-y-2">
-                <div className="text-xs font-extrabold text-[#00F0FF] uppercase">
+              <div className="space-y-2 min-w-0 border-t-2 border-[#00F0FF] pt-2.5">
+                <div className="font-mono-tabular text-[11px] font-extrabold text-[#00F0FF] uppercase tracking-wider">
                   🔥 Most Used Workhorses
                 </div>
-                <div className="space-y-1.5">
+                <div className="divide-y hud-hairline">
                   {discTelemetry.mostUsed.slice(0, 5).map((row, idx) => (
-                    <div
+                    <button
                       key={row.disc.id}
+                      type="button"
                       onClick={() =>
                         onOpenBagGuide &&
                         onOpenBagGuide(
                           row.disc.id,
-                          row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                          row.disc.archived ? undefined : row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
                         )
                       }
-                      className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#00F0FF] cursor-pointer flex items-center justify-between text-xs"
+                      className="w-full py-2 text-left flex items-center justify-between gap-2 text-xs hover:opacity-100 opacity-90 transition-opacity"
                     >
-                      <span className="font-bold text-white truncate">
-                        <span className="text-[#00F0FF] font-mono-tabular mr-1">
-                          #{idx + 1}
+                      <span className="font-bold truncate">
+                        <span className="text-[#00F0FF] font-mono-tabular mr-1.5">
+                          {idx + 1}.
                         </span>
                         {row.disc.name}
                       </span>
-                      <span className="font-mono-tabular text-[#00F0FF] font-bold shrink-0">
-                        {row.totalHolesUsed} Holes
+                      <span className="font-mono-tabular text-[#00F0FF] font-extrabold shrink-0">
+                        {row.totalHolesUsed}H
                       </span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
 
               {/* Least Thrown */}
-              <div className="p-3.5 rounded-xl bg-[#080B14] border border-[#FACC15]/50 space-y-2">
-                <div className="text-xs font-extrabold text-[#FACC15] uppercase">
+              <div className="space-y-2 min-w-0 border-t-2 border-[#FACC15] pt-2.5">
+                <div className="font-mono-tabular text-[11px] font-extrabold text-[#FACC15] uppercase tracking-wider">
                   🆕 Least Thrown (Newest)
                 </div>
-                <div className="space-y-1.5">
+                <div className="divide-y hud-hairline">
                   {discTelemetry.leastThrown.slice(0, 5).map((row) => (
-                    <div
+                    <button
                       key={row.disc.id}
+                      type="button"
                       onClick={() =>
                         onOpenBagGuide &&
                         onOpenBagGuide(
                           row.disc.id,
-                          row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                          row.disc.archived ? undefined : row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
                         )
                       }
-                      className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#FACC15] cursor-pointer flex items-center justify-between text-xs"
+                      className="w-full py-2 text-left flex items-center justify-between gap-2 text-xs hover:opacity-100 opacity-90 transition-opacity"
                     >
-                      <span className="font-bold text-white truncate">
-                        {row.disc.name}
+                      <span className="font-bold truncate">{row.disc.name}</span>
+                      <span className="font-mono-tabular text-[#FACC15] font-extrabold shrink-0">
+                        {row.totalHolesUsed}H
                       </span>
-                      <span className="font-mono-tabular text-[#FACC15] font-bold shrink-0">
-                        {row.totalHolesUsed}{' '}
-                        {row.totalHolesUsed === 1 ? 'Hole' : 'Holes'}
-                      </span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
 
-              {/* Least Favorite / Toughest */}
-              <div className="p-3.5 rounded-xl bg-[#080B14] border border-[#FF2E93]/50 space-y-2">
-                <div className="text-xs font-extrabold text-[#FF2E93] uppercase">
-                  ⚠️ Least Favorite / Toughest
+              {/* Toughest */}
+              <div className="space-y-2 min-w-0 border-t-2 border-[#FF2E93] pt-2.5">
+                <div className="font-mono-tabular text-[11px] font-extrabold text-[#FF2E93] uppercase tracking-wider">
+                  ⚠️ Toughest Averages
                 </div>
-                <div className="space-y-1.5">
+                <div className="divide-y hud-hairline">
                   {discTelemetry.leastFavorite.slice(0, 5).map((row) => (
-                    <div
+                    <button
                       key={row.disc.id}
+                      type="button"
                       onClick={() =>
                         onOpenBagGuide &&
                         onOpenBagGuide(
                           row.disc.id,
-                          row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                          row.disc.archived ? undefined : row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
                         )
                       }
-                      className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#FF2E93] cursor-pointer flex items-center justify-between text-xs"
+                      className="w-full py-2 text-left flex items-center justify-between gap-2 text-xs hover:opacity-100 opacity-90 transition-opacity"
                     >
-                      <span className="font-bold text-white truncate">
+                      <span className="font-bold truncate">
                         {row.disc.name}
                         {row.disc.archived ? ' (Vault)' : ''}
                       </span>
-                      <span className="font-mono-tabular text-[#FF2E93] font-bold shrink-0">
-                        Avg{' '}
+                      <span className="font-mono-tabular text-[#FF2E93] font-extrabold shrink-0">
                         {row.avgRelPar !== null
                           ? row.avgRelPar > 0
                             ? `+${row.avgRelPar}`
                             : row.avgRelPar
                           : '—'}
                       </span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Course Personal Bests & Averages Table */}
-          <div className="neon-card border border-[#00F0FF]/40 rounded-2xl p-5">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-extrabold text-white">
-                Course Personal Bests &amp; Averages ({uniqueCourseNames.length} Played Courses)
-              </h3>
-              <span className="text-xs text-slate-400">
-                Click any course row to open its Hole-by-Hole Graph
+          {/* SECTION 4: SLANTED HIGH-CONTRAST SPORTS LEADERBOARD — COURSE PERSONAL BESTS */}
+          <section className="space-y-3.5 min-w-0">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div className="min-w-0">
+                <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#00F0FF]">
+                  STANDINGS // {uniqueCourseNames.length} PLAYED COURSES
+                </div>
+                <h3 className="font-display text-lg sm:text-xl font-black uppercase tracking-tight mt-0.5">
+                  Course Personal Bests Leaderboard
+                </h3>
+              </div>
+              <span className="font-mono-tabular text-[11px] opacity-75">
+                Tap any strip for Hole-by-Hole Graph →
               </span>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs font-mono-tabular">
-                <thead>
-                  <tr className="border-b border-slate-800 text-[#00F0FF] font-sans">
-                    <th className="py-2.5 pr-3">Course Name</th>
-                    <th className="py-2.5 px-3 text-right">Rounds</th>
-                    {showJeffery && (
-                      <>
-                        <th className="py-2.5 px-3 text-right text-[#FF2E93]">{p1.name} PB</th>
-                        <th className="py-2.5 px-3 text-right">{p1.name} Avg</th>
-                      </>
-                    )}
-                    {showJack && (
-                      <>
-                        <th className="py-2.5 px-3 text-right text-[#00F0FF]">{p2.name} PB</th>
-                        <th className="py-2.5 pl-3 text-right">{p2.name} Avg</th>
-                      </>
-                    )}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/80">
-                  {uniqueCourseNames.map((courseName) => {
-                    const p1Stat = getCoursePersonalBest(courseName, p1.id, history);
-                    const p2Stat = getCoursePersonalBest(courseName, p2.id, history);
-                    const roundsHere = history.filter(
-                      (r) => r.courseName === courseName
-                    ).length;
+            <div className="space-y-1.5 min-w-0">
+              {uniqueCourseNames.map((courseName, idx) => {
+                const p1Stat = getCoursePersonalBest(courseName, p1.id, history);
+                const p2Stat = getCoursePersonalBest(courseName, p2.id, history);
+                const roundsHere = history.filter(
+                  (r) => r.courseName === courseName
+                ).length;
+                const rowAccent =
+                  (p1Stat.bestRelPar ?? 99) < 0
+                    ? 'var(--dg-lime, #39FF14)'
+                    : idx % 2 === 0
+                    ? 'var(--dg-cyan, #00F0FF)'
+                    : 'var(--dg-pink, #FF2E93)';
 
-                    return (
-                      <tr
-                        key={courseName}
-                        onClick={() => {
-                          setSelectedCourseDetail(courseName);
-                          setSubTab('courses');
-                        }}
-                        className="hover:bg-white/5 cursor-pointer transition-colors"
-                      >
-                        <td className="py-3 pr-3 font-sans font-bold text-white">
-                          {courseName}
-                        </td>
-                        <td className="py-3 px-3 text-right text-slate-300">
-                          {roundsHere}
-                        </td>
-                        {showJeffery && (
-                          <>
-                            <td className="py-3 px-3 text-right font-bold text-[#39FF14]">
-                              {p1Stat.bestTotal !== null
-                                ? `${p1Stat.bestTotal} (${formatRelativePar(
-                                    p1Stat.bestRelPar || 0
-                                  )})`
-                                : '—'}
-                            </td>
-                            <td className="py-3 px-3 text-right text-slate-300">
-                              {p1Stat.avgTotal ?? '—'}
-                            </td>
-                          </>
-                        )}
-                        {showJack && (
-                          <>
-                            <td className="py-3 px-3 text-right font-bold text-[#00F0FF]">
-                              {p2Stat.bestTotal !== null
-                                ? `${p2Stat.bestTotal} (${formatRelativePar(
-                                    p2Stat.bestRelPar || 0
-                                  )})`
-                                : '—'}
-                            </td>
-                            <td className="py-3 pl-3 text-right text-slate-300">
-                              {p2Stat.avgTotal ?? '—'}
-                            </td>
-                          </>
-                        )}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                return (
+                  <button
+                    key={courseName}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCourseDetail(courseName);
+                      setSubTab('courses');
+                    }}
+                    style={{ '--row-accent': rowAccent } as React.CSSProperties}
+                    className="hud-leaderboard-row pl-5 sm:pl-6 pr-3.5 sm:pr-5 py-3 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                      <span className="font-mono-tabular text-[11px] font-black opacity-65 w-6 shrink-0">
+                        #{String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-display text-sm sm:text-base font-extrabold uppercase tracking-tight truncate">
+                          {courseName.replace(' Flying Disc', '')}
+                        </div>
+                        <div className="font-mono-tabular text-[10.5px] opacity-70">
+                          {roundsHere} {roundsHere === 1 ? 'Round' : 'Rounds'} Logged
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-5 font-mono-tabular text-xs pl-8 sm:pl-0 shrink-0">
+                      {showJeffery && (
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-[10px] font-sans font-extrabold uppercase text-[#FF2E93]">
+                            {p1.name}
+                          </span>
+                          <span className="font-black text-[#39FF14]">
+                            {p1Stat.bestTotal !== null
+                              ? `${p1Stat.bestTotal} (${formatRelativePar(
+                                  p1Stat.bestRelPar || 0
+                                )})`
+                              : '—'}
+                          </span>
+                          <span className="text-[10.5px] opacity-70">
+                            Avg {p1Stat.avgTotal ?? '—'}
+                          </span>
+                        </div>
+                      )}
+
+                      {showJack && (
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-[10px] font-sans font-extrabold uppercase text-[#00F0FF]">
+                            {p2.name}
+                          </span>
+                          <span className="font-black text-[#00F0FF]">
+                            {p2Stat.bestTotal !== null
+                              ? `${p2Stat.bestTotal} (${formatRelativePar(
+                                  p2Stat.bestRelPar || 0
+                                )})`
+                              : '—'}
+                          </span>
+                          <span className="text-[10.5px] opacity-70">
+                            Avg {p2Stat.avgTotal ?? '—'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          </section>
         </div>
       )}
 
@@ -2039,31 +2189,26 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
       )}
 
       {/* =================================================================== */}
-      {/* SUB-TAB 3: HEAD-TO-HEAD RIVALRY & SKINS                             */}
+      {/* SUB-TAB 3: HEAD-TO-HEAD RIVALRY & SKINS (CANVAS HUD + LEADERBOARD)  */}
       {/* =================================================================== */}
       {subTab === 'rivalry' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Skins Breakdown Visual Card */}
-            <div className="lg:col-span-5 neon-card border border-[#39FF14]/50 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-              <div>
-                <span className="text-[11px] font-mono-tabular uppercase text-[#00F0FF] font-extrabold">
-                  Duo Telemetry · {h2hTelemetry.sharedMatches.length} Shared Rounds (
-                  {h2hTelemetry.totalSharedHoles} Holes)
-                </span>
-                <h3 className="text-lg font-extrabold text-white mt-0.5">
-                  Head-to-Head Skins &amp; Match Record
-                </h3>
-                <p className="text-xs text-slate-400 mt-1">
-                  Across {h2hTelemetry.sharedMatches.length} shared rounds, {p1.name} holds a{' '}
-                  <strong className="text-[#39FF14]">
-                    {h2hTelemetry.p1Wins}–{h2hTelemetry.p2Wins}–{h2hTelemetry.ties}
-                  </strong>{' '}
-                  record ({formatRelativePar(h2hTelemetry.strokeDiff)} stroke differential).
+        <div className="space-y-8 min-w-0">
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-7 border-b hud-hairline min-w-0">
+            {/* LEFT (5 COLS): OVERSIZED H2H MATCH RECORD + UNBOXED SKINS TELEMETRY */}
+            <div className="lg:col-span-5 space-y-5 min-w-0">
+              <div className="space-y-1.5">
+                <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#00F0FF]">
+                  DUO RIVALRY // {h2hTelemetry.sharedMatches.length} MATCHES ({h2hTelemetry.totalSharedHoles}H)
+                </div>
+                <div className="hud-giant-score text-[3rem] sm:text-[3.75rem] text-[#39FF14]">
+                  {h2hTelemetry.p1Wins}–{h2hTelemetry.p2Wins}–{h2hTelemetry.ties}
+                </div>
+                <p className="text-xs opacity-80 leading-relaxed">
+                  {p1.name} vs {p2.name} career head-to-head ({formatRelativePar(h2hTelemetry.strokeDiff)} stroke differential across {h2hTelemetry.totalSharedHoles} shared holes).
                 </p>
               </div>
 
-              {/* Stacked Horizontal Skins Bar */}
+              {/* Sleek Unboxed Split Skins Telemetry Bar */}
               {h2hTelemetry.totalSharedHoles > 0 && (() => {
                 const p1Pct = Math.round(
                   (h2hTelemetry.p1Skins / h2hTelemetry.totalSharedHoles) * 100
@@ -2074,11 +2219,11 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                 const p2Pct = Math.max(0, 100 - p1Pct - pushPct);
 
                 return (
-                  <div className="space-y-3 bg-[#080B14] border border-slate-800 rounded-xl p-4">
-                    <div className="text-xs font-bold text-white">
-                      Hole-by-Hole Skins Share ({h2hTelemetry.totalSharedHoles} Shared Holes)
+                  <div className="space-y-3 pt-4 border-t hud-hairline">
+                    <div className="font-mono-tabular text-[11px] font-extrabold uppercase tracking-wider opacity-80">
+                      Hole-by-Hole Skins Share
                     </div>
-                    <div className="w-full h-6 rounded-xl overflow-hidden flex border border-slate-700">
+                    <div className="w-full h-3 rounded-full overflow-hidden flex hud-telemetry-track">
                       <div
                         style={{ width: `${p1Pct}%` }}
                         className="bg-[#39FF14] h-full"
@@ -2086,7 +2231,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                       />
                       <div
                         style={{ width: `${pushPct}%` }}
-                        className="bg-slate-600 h-full"
+                        className="bg-slate-500/70 h-full"
                         title={`Pushed: ${h2hTelemetry.pushedSkins}`}
                       />
                       <div
@@ -2096,29 +2241,32 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                       />
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 text-center font-mono-tabular pt-1">
-                      <div className="p-2.5 rounded-xl bg-[#111629] border border-[#39FF14]/50">
-                        <div className="text-[10px] font-sans font-bold text-[#39FF14]">
-                          {p1.name} Skins
+                    <div className="grid grid-cols-3 divide-x hud-hairline font-mono-tabular pt-1">
+                      <div className="pr-2 min-w-0">
+                        <div className="text-[10px] font-sans font-extrabold uppercase text-[#39FF14]">
+                          {p1.name}
                         </div>
-                        <div className="text-base font-extrabold text-white">
-                          {h2hTelemetry.p1Skins} ({p1Pct}%)
-                        </div>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-[#111629] border border-slate-700">
-                        <div className="text-[10px] font-sans font-bold text-slate-300">
-                          Pushed / Tied
-                        </div>
-                        <div className="text-base font-extrabold text-white">
-                          {h2hTelemetry.pushedSkins} ({pushPct}%)
+                        <div className="text-base sm:text-lg font-black">
+                          {h2hTelemetry.p1Skins}{' '}
+                          <span className="text-[10.5px] opacity-75">({p1Pct}%)</span>
                         </div>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-[#111629] border border-[#00F0FF]/50">
-                        <div className="text-[10px] font-sans font-bold text-[#00F0FF]">
-                          {p2.name} Skins
+                      <div className="px-2 min-w-0">
+                        <div className="text-[10px] font-sans font-extrabold uppercase opacity-70">
+                          Pushed
                         </div>
-                        <div className="text-base font-extrabold text-white">
-                          {h2hTelemetry.p2Skins} ({p2Pct}%)
+                        <div className="text-base sm:text-lg font-black">
+                          {h2hTelemetry.pushedSkins}{' '}
+                          <span className="text-[10.5px] opacity-75">({pushPct}%)</span>
+                        </div>
+                      </div>
+                      <div className="pl-2 min-w-0">
+                        <div className="text-[10px] font-sans font-extrabold uppercase text-[#00F0FF]">
+                          {p2.name}
+                        </div>
+                        <div className="text-base sm:text-lg font-black text-[#00F0FF]">
+                          {h2hTelemetry.p2Skins}{' '}
+                          <span className="text-[10.5px] opacity-75">({p2Pct}%)</span>
                         </div>
                       </div>
                     </div>
@@ -2127,21 +2275,27 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
               })()}
             </div>
 
-            {/* Shared Match Differential Bar Chart */}
-            <div className="lg:col-span-7 neon-card border border-[#00F0FF]/50 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            {/* RIGHT (7 COLS): UNBOXED MATCH DIFFERENTIAL GRAPH ON CANVAS */}
+            <div className="lg:col-span-7 space-y-3 min-w-0 lg:border-l lg:pl-7 hud-hairline">
               <div>
-                <h3 className="text-base sm:text-lg font-extrabold text-white">
-                  Shared Duo Match Differential Graph ({h2hTelemetry.sharedMatches.length}{' '}
-                  Matches)
+                <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#39FF14]">
+                  MARGIN TELEMETRY // {h2hTelemetry.sharedMatches.length} MATCHES
+                </div>
+                <h3 className="font-display text-lg font-black uppercase tracking-tight mt-0.5">
+                  Shared Duo Match Differential
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Green bars show {p1.name}&apos;s winning margin; cyan bars show {p2.name}
-                  &apos;s wins; gold marks tied rounds (11/01 Black Hoof 34–34).
+                <p className="text-xs opacity-75">
+                  Green = {p1.name} win · Cyan = {p2.name} win · Gold = Tied match.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#080B14] border border-slate-800 overflow-x-auto">
-                <div className="flex items-end gap-2 min-w-[540px] h-52 pt-6 pb-2">
+              <div className="overflow-x-auto max-w-full border-b hud-hairline pb-2">
+                <div
+                  style={{
+                    minWidth: `${Math.max(520, h2hTelemetry.sharedMatches.length * 36)}px`
+                  }}
+                  className="flex items-end gap-2 h-48 pt-6 pb-1"
+                >
                   {h2hTelemetry.sharedMatches.map((m) => {
                     const absMargin = Math.abs(m.margin);
                     const barH = Math.max(12, Math.min(100, (absMargin / 14) * 100));
@@ -2151,10 +2305,10 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                     return (
                       <div
                         key={m.id}
-                        className="flex-1 flex flex-col items-center justify-end h-full min-w-[24px]"
+                        className="flex-1 flex flex-col items-center justify-end h-full min-w-[28px]"
                       >
                         <span
-                          className={`text-[10px] font-mono-tabular font-extrabold mb-1 ${
+                          className={`text-[10px] font-mono-tabular font-extrabold mb-1 whitespace-nowrap ${
                             isTie
                               ? 'text-[#FACC15]'
                               : isP1Win
@@ -2167,15 +2321,15 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                         <div
                           style={{ height: `${barH}%` }}
                           title={`${m.date} · ${m.courseName}: ${p1.name} ${m.p1Total} vs ${p2.name} ${m.p2Total}`}
-                          className={`w-full max-w-[26px] rounded-t-md border ${
+                          className={`w-full max-w-[24px] rounded-t-sm ${
                             isTie
-                              ? 'bg-[#FACC15]/80 border-[#FACC15]'
+                              ? 'bg-[#FACC15]'
                               : isP1Win
-                              ? 'bg-[#39FF14]/80 border-[#39FF14]'
-                              : 'bg-[#00F0FF]/80 border-[#00F0FF]'
+                              ? 'bg-[#39FF14]'
+                              : 'bg-[#00F0FF]'
                           }`}
                         />
-                        <span className="text-[9px] font-mono-tabular text-slate-400 mt-1.5">
+                        <span className="text-[9px] font-mono-tabular opacity-70 mt-1.5 whitespace-nowrap">
                           {m.date.slice(5)}
                         </span>
                       </div>
@@ -2184,62 +2338,87 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Complete Head-to-Head Matchup Table */}
-          <div className="neon-card border border-slate-800 rounded-2xl p-5">
-            <h3 className="text-base font-extrabold text-white mb-3">
-              All Shared Head-to-Head Rounds ({h2hTelemetry.sharedMatches.length})
-            </h3>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs font-mono-tabular">
-                <thead>
-                  <tr className="border-b border-slate-800 text-[#00F0FF] font-sans">
-                    <th className="py-2.5 px-3">Date</th>
-                    <th className="py-2.5 px-3">Course</th>
-                    <th className="py-2.5 px-3 text-right">{p1.name}</th>
-                    <th className="py-2.5 px-3 text-right">{p2.name}</th>
-                    <th className="py-2.5 px-3 text-right">Result</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/70">
-                  {[...h2hTelemetry.sharedMatches].reverse().map((m) => {
-                    const isTie = m.margin === 0;
-                    const isP1Win = m.margin > 0;
-                    return (
-                      <tr key={m.id} className="hover:bg-white/5">
-                        <td className="py-2.5 px-3 text-slate-300">{m.date}</td>
-                        <td className="py-2.5 px-3 font-sans font-bold text-white">
-                          {m.courseName} ({m.holesCount}H)
-                        </td>
-                        <td className="py-2.5 px-3 text-right font-extrabold text-[#39FF14]">
-                          {m.p1Total} ({formatRelativePar(m.p1Total - m.par)})
-                        </td>
-                        <td className="py-2.5 px-3 text-right font-extrabold text-[#00F0FF]">
-                          {m.p2Total} ({formatRelativePar(m.p2Total - m.par)})
-                        </td>
-                        <td className="py-2.5 px-3 text-right font-sans font-extrabold">
-                          {isTie ? (
-                            <span className="px-2 py-0.5 rounded bg-[#FACC15]/20 border border-[#FACC15] text-[#FACC15]">
-                              Tied ({m.p1Total}–{m.p2Total})
-                            </span>
-                          ) : isP1Win ? (
-                            <span className="px-2 py-0.5 rounded bg-[#39FF14]/20 border border-[#39FF14] text-[#39FF14]">
-                              {p1.name} +{m.margin}
-                            </span>
-                          ) : (
-                            <span className="px-2 py-0.5 rounded bg-[#00F0FF]/20 border border-[#00F0FF] text-[#00F0FF]">
-                              {p2.name} +{Math.abs(m.margin)}
-                            </span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+          {/* SLANTED HIGH-CONTRAST SPORTS LEADERBOARD — ALL SHARED HEAD-TO-HEAD ROUNDS */}
+          <section className="space-y-3.5 min-w-0">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <div className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#FF2E93]">
+                  MATCH LOG // HEAD-TO-HEAD
+                </div>
+                <h3 className="font-display text-lg sm:text-xl font-black uppercase tracking-tight mt-0.5">
+                  All Shared Rivalry Matches ({h2hTelemetry.sharedMatches.length})
+                </h3>
+              </div>
             </div>
-          </div>
+
+            <div className="space-y-1.5 min-w-0">
+              {[...h2hTelemetry.sharedMatches].reverse().map((m) => {
+                const isTie = m.margin === 0;
+                const isP1Win = m.margin > 0;
+                const accent = isTie
+                  ? 'var(--dg-yellow, #FACC15)'
+                  : isP1Win
+                  ? 'var(--dg-lime, #39FF14)'
+                  : 'var(--dg-cyan, #00F0FF)';
+
+                return (
+                  <div
+                    key={m.id}
+                    style={{ '--row-accent': accent } as React.CSSProperties}
+                    className="hud-leaderboard-row pl-5 sm:pl-6 pr-3.5 sm:pr-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="font-mono-tabular text-[11px] font-bold opacity-70 shrink-0">
+                        {m.date}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-display text-sm sm:text-base font-extrabold uppercase tracking-tight truncate">
+                          {m.courseName.replace(' Flying Disc', '')}{' '}
+                          <span className="font-mono-tabular text-[11px] opacity-70">
+                            ({m.holesCount}H)
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-4 font-mono-tabular text-xs shrink-0">
+                      <div className="flex items-center gap-3">
+                        <span className="font-extrabold text-[#39FF14]">
+                          {p1.name.slice(0, 4).toUpperCase()} {m.p1Total}{' '}
+                          <span className="opacity-80 text-[10.5px]">
+                            ({formatRelativePar(m.p1Total - m.par)})
+                          </span>
+                        </span>
+                        <span className="opacity-45">vs</span>
+                        <span className="font-extrabold text-[#00F0FF]">
+                          {p2.name.toUpperCase()} {m.p2Total}{' '}
+                          <span className="opacity-80 text-[10.5px]">
+                            ({formatRelativePar(m.p2Total - m.par)})
+                          </span>
+                        </span>
+                      </div>
+
+                      {isTie ? (
+                        <span className="hud-angle-badge bg-[#FACC15] text-slate-950 text-[11px]">
+                          TIED {m.p1Total}–{m.p2Total}
+                        </span>
+                      ) : isP1Win ? (
+                        <span className="hud-angle-badge bg-[#39FF14] text-slate-950 text-[11px]">
+                          {p1.name.toUpperCase()} +{m.margin}
+                        </span>
+                      ) : (
+                        <span className="hud-angle-badge bg-[#00F0FF] text-slate-950 text-[11px]">
+                          {p2.name.toUpperCase()} +{Math.abs(m.margin)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
       )}
 

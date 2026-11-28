@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jj-disc-golf-course-cache-v26';
+const CACHE_NAME = 'jj-disc-golf-course-cache-v27';
 
 const PRECACHE_URLS = [
   './',

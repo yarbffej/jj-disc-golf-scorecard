@@ -6,9 +6,11 @@
      ========================================================================== */
   :root,
   .theme-turf {
-    --font-display: 'Outfit', 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --dg-font-display: 'Barlow Condensed', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--dg-font-display);
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+    --dg-display-tracking: 0.01em;
     --dg-paper: #FFFBE6;
     --dg-bg-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.6px, transparent 1.6px);
     --dg-bg-size: 16px 16px;
@@ -56,6 +58,9 @@
      VIBE 2 (DAYLIGHT): EMERALD FAIRWAY PRO (Mowed Turf + Augusta Pine & Gold)
      ========================================================================== */
   .theme-adventure {
+    --dg-font-display: 'Barlow Condensed', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--dg-font-display);
+    --dg-display-tracking: 0.01em;
     --dg-paper: #D8F3E2;
     --dg-bg-image: repeating-linear-gradient(
       -45deg,
@@ -110,6 +115,9 @@
      Built to match the 17-Disc Cotton Candy + Halloween Sync + Pink Archangel Bag!
      ========================================================================== */
   .theme-sugar {
+    --dg-font-display: 'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--dg-font-display);
+    --dg-display-tracking: 0.015em;
     --dg-paper: #0F051D;
     --dg-bg-image:
       radial-gradient(circle at 12% 10%, rgba(255, 46, 147, 0.28) 0%, transparent 42%),
@@ -161,6 +169,9 @@
      VIBE 4 (NEON DARK): GLOW-DISC NIGHT (UV Phosphor Blacklight + Toxic Lime)
      ========================================================================== */
   .theme-midnight {
+    --dg-font-display: 'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--dg-font-display);
+    --dg-display-tracking: 0.015em;
     --dg-paper: #060A14;
     --dg-bg-image:
       radial-gradient(circle at 18% 8%, rgba(57, 255, 20, 0.16) 0%, transparent 40%),
@@ -211,6 +222,9 @@
      VIBE 5 (NEON DARK): OUTRUN ARCADE 80s (Synthwave Laser Grid + Solar Sunset)
      ========================================================================== */
   .theme-sunset {
+    --dg-font-display: 'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--dg-font-display);
+    --dg-display-tracking: 0.015em;
     --dg-paper: #13061D;
     --dg-bg-image:
       linear-gradient(180deg, rgba(255, 107, 44, 0.20) 0%, rgba(255, 46, 147, 0.10) 28%, transparent 58%),
@@ -262,6 +276,9 @@
      Sharp Laser-Precision Tactical Telemetry (Zero Comic Offset — Pure Glow!)
      ========================================================================== */
   .theme-glow {
+    --dg-font-display: 'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--dg-font-display);
+    --dg-display-tracking: 0.02em;
     --dg-paper: #020A0E;
     --dg-bg-image:
       radial-gradient(circle at 82% 8%, rgba(0, 240, 255, 0.18) 0%, transparent 42%),
@@ -313,6 +330,9 @@
      VIBE 7 (NEON DARK): COBALT PRO TOUR (Night Stadium Broadcast Glass)
      ========================================================================== */
   .theme-championship {
+    --dg-font-display: 'Barlow Condensed', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--dg-font-display);
+    --dg-display-tracking: 0.015em;
     --dg-paper: #050C22;
     --dg-bg-image:
       radial-gradient(ellipse at 20% 0%, rgba(37, 99, 235, 0.35) 0%, transparent 48%),
@@ -362,7 +382,7 @@
   html, body, #root {
     width: 100%;
     max-width: 100vw;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     overscroll-behavior-x: none;
     touch-action: pan-y;
   }
@@ -387,16 +407,16 @@
   }
 
   h1, h2, .font-display {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    font-weight: 800;
+    font-family: var(--dg-font-display, var(--font-display));
+    letter-spacing: var(--dg-display-tracking, 0.01em);
+    font-weight: 700;
     overflow-wrap: break-word;
   }
 
   h3, h4 {
     font-family: var(--font-sans);
     letter-spacing: -0.015em;
-    font-weight: 800;
+    font-weight: 700;
     overflow-wrap: break-word;
   }
 
@@ -417,8 +437,8 @@
 }
 
 .font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  font-family: var(--dg-font-display, var(--font-display)) !important;
+  letter-spacing: var(--dg-display-tracking, 0.01em);
 }
 
 .font-mono-tabular,
@@ -427,6 +447,14 @@
   font-family: var(--font-mono) !important;
   font-variant-numeric: tabular-nums !important;
   letter-spacing: 0.015em;
+}
+
+/* Enforce clean tabular digit alignment on scores, leaderboards & SPD|GLD|TRN|FAD bars */
+.hud-giant-score,
+.hud-leaderboard-row,
+[aria-label^="Flight Numbers:"],
+[aria-label^="Flight Numbers:"] * {
+  font-variant-numeric: tabular-nums !important;
 }
 
 /* ============================================================================
@@ -612,9 +640,31 @@
 .vibe-light > main button.bg-\[\#111629\]:not(.rangefinder-keep-dark *),
 .vibe-light > main button.bg-\[\#0B0F1E\]:not(.rangefinder-keep-dark *),
 .vibe-light > main button.bg-\[\#0D1120\]:not(.rangefinder-keep-dark *),
-.vibe-light > main button.bg-\[\#080B14\]:not(.rangefinder-keep-dark *) *,
-.vibe-light > main button.bg-\[\#111629\]:not(.rangefinder-keep-dark *) * {
+.vibe-light > main button.bg-\[\#080B14\]:not(.rangefinder-keep-dark *) *:not(.hud-status-pill-bucket):not(.hud-status-pill-selected-dark):not(.bg-slate-950),
+.vibe-light > main button.bg-\[\#111629\]:not(.rangefinder-keep-dark *) *:not(.hud-status-pill-bucket):not(.hud-status-pill-selected-dark):not(.bg-slate-950) {
   color: var(--dg-ink, #0F172A) !important;
+}
+
+/* High-contrast status pills across ALL 7 light & dark vibes (e.g. BUCKET LIST, selected course badges) */
+.vibe-light .hud-status-pill-bucket {
+  background-color: var(--dg-well-alt, #E2E8F0) !important;
+  color: var(--dg-ink, #0F172A) !important;
+  border-color: var(--dg-border, #0F172A) !important;
+}
+.vibe-dark .hud-status-pill-bucket {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+}
+.hud-status-pill-selected-dark {
+  background-color: #0F172A !important;
+  color: #FFE600 !important;
+  border-color: #0F172A !important;
+}
+.vibe-dark .hud-status-pill-selected-dark {
+  background-color: #070B14 !important;
+  color: #39FF14 !important;
+  border-color: #070B14 !important;
 }
 
 .vibe-light > main .text-\[\#39FF14\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(span[class*="bg-"]),
@@ -904,6 +954,69 @@ button.bg-\[\#FF5722\] {
   color: #94A3B8 !important;
 }
 
+/* Light-Vibe High-Contrast Disc Card Front (Zero Image/Aspect/Layout Changes) */
+.vibe-light .collector-3d-front {
+  background-color: var(--dg-card, #FFFFFF) !important;
+  color: var(--dg-ink, #0F172A) !important;
+  box-shadow: var(--dg-card-shadow, 4px 4px 0px #0F172A) !important;
+}
+
+.vibe-light .collector-3d-front .text-white:not(.bg-black\/85):not(.bg-black\/85 *) {
+  color: var(--dg-ink, #0F172A) !important;
+}
+
+.vibe-light .collector-3d-front .text-slate-400:not(.bg-black\/85):not(.bg-black\/85 *) {
+  color: var(--dg-muted, #475569) !important;
+}
+
+.vibe-light .collector-3d-front span.text-\[\#CCFF00\]:not(.bg-black\/85):not(.bg-black\/85 *),
+.vibe-light .collector-3d-front div.text-\[\#CCFF00\]:not(.bg-black\/85):not(.bg-black\/85 *) {
+  color: var(--dg-accent-lime-text, #047857) !important;
+}
+
+.vibe-light .collector-3d-front button.border-\[\#CCFF00\] {
+  background-color: var(--dg-well, #FEFDF5) !important;
+  border-color: var(--dg-border, #0F172A) !important;
+  color: var(--dg-ink, #0F172A) !important;
+}
+
+.vibe-light .collector-3d-front button.border-\[\#CCFF00\] * {
+  color: var(--dg-ink, #0F172A) !important;
+}
+
+.vibe-light .collector-3d-front button.border-\[\#FF5722\]\/80 {
+  background-color: var(--dg-well, #FEFDF5) !important;
+  border-color: var(--dg-border, #0F172A) !important;
+  color: var(--dg-accent-pink-text, #BE123C) !important;
+}
+
+.vibe-light .collector-3d-front button.border-\[\#FF5722\]\/80 * {
+  color: var(--dg-accent-pink-text, #BE123C) !important;
+}
+
+/* Keep the "Tap to Flip" pill resting over the dark card image high-contrast */
+.vibe-light .collector-3d-front .bg-black\/85 {
+  background-color: rgba(7, 10, 20, 0.88) !important;
+  border-color: #CCFF00 !important;
+  color: #CCFF00 !important;
+}
+
+/* High-contrast SPD | GLD | TRN | FAD flight readout pills on Light Vibes */
+.vibe-light .collector-3d-front [aria-label^="Flight Numbers:"] > div {
+  background-color: var(--dg-well, #FEFDF5) !important;
+  border-color: var(--dg-border, #0F172A) !important;
+}
+.vibe-light .collector-3d-front [aria-label^="Flight Numbers:"] .text-\[\#CCFF00\],
+.vibe-light .collector-3d-front [aria-label^="Flight Numbers:"] .text-emerald-300 {
+  color: var(--dg-accent-lime-text, #047857) !important;
+}
+.vibe-light .collector-3d-front [aria-label^="Flight Numbers:"] .text-\[\#FF5722\] {
+  color: var(--dg-accent-pink-text, #BE123C) !important;
+}
+.vibe-light .collector-3d-front [aria-label^="Flight Numbers:"] .text-amber-300 {
+  color: var(--dg-accent-yellow-text, #B45309) !important;
+}
+
 .collector-3d-back {
   position: absolute;
   inset: 0;
@@ -943,4 +1056,263 @@ button.bg-\[\#FF5722\] {
   -webkit-transform: translate3d(0, 0, 0);
   will-change: transform;
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ============================================================================
+   8. SPORTS BROADCAST ZINE + ARCADE HUD PRIMITIVES (NON-BOXY, MOBILE-SAFE)
+   Strictly reads the 7 preserved --dg-* UI Vibe palette variables.
+   Uses clip-path geometry (never bounding-box skewX overflow) for 0px overflow at 390px.
+   ============================================================================ */
+.hud-hairline {
+  border-color: color-mix(in srgb, var(--dg-border, #0F172A) 28%, transparent);
+}
+.vibe-light .hud-hairline {
+  border-color: color-mix(in srgb, var(--dg-border, #0F172A) 22%, transparent);
+}
+.vibe-dark .hud-hairline {
+  border-color: color-mix(in srgb, var(--dg-border, #00F0FF) 32%, transparent);
+}
+
+/* Header Compact UI Vibe Popover (Solid Opaque Surface — Zero Text Bleed) */
+.hud-vibe-popover {
+  background: var(--dg-paper, #0F051D);
+  border: 2px solid var(--dg-border, #0F172A);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), var(--dg-sticker-shadow, 3px 3px 0px #0F172A);
+  color: var(--dg-ink, #0F172A);
+}
+.vibe-light .hud-vibe-popover {
+  background: #FFFFFF;
+}
+
+/* Full-Bleed Editorial Sports Broadcast Banner (Home Hub) */
+.hud-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--dg-hero-bg, #FFE600);
+  color: var(--dg-hero-ink, #0F172A);
+  border-top: 2px solid var(--dg-border, #0F172A);
+  border-bottom: 2.5px solid var(--dg-border, #0F172A);
+}
+
+.hud-hero-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 38%;
+  max-width: 340px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -32deg,
+    rgba(255, 255, 255, 0.11) 0px,
+    rgba(255, 255, 255, 0.11) 10px,
+    transparent 10px,
+    transparent 24px
+  );
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  z-index: 0;
+}
+
+.hud-diagonal-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 1.35rem 0.3rem 0.75rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  background: var(--dg-pink, #FF2E93);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hud-diagonal-ribbon-alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 1.2rem 0.3rem 1.05rem;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  background: var(--dg-cyan, #00F0FF);
+  color: #0F172A;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hud-giant-score {
+  font-family: var(--dg-font-display, var(--font-display));
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-shadow: var(--dg-hero-text-shadow, none);
+}
+
+/* Asymmetric Hero CTA Block (Open-Canvas Launchpad, NOT a heavy rounded card) */
+.hud-hero-cta {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--dg-card, #FFFFFF) 62%, transparent);
+  backdrop-filter: var(--dg-card-backdrop, none);
+  -webkit-backdrop-filter: var(--dg-card-backdrop, none);
+  border-top: 1px solid color-mix(in srgb, var(--dg-border, #0F172A) 32%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--dg-border, #0F172A) 32%, transparent);
+  border-left: 5px solid var(--dg-lime, #39FF14);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  color: var(--dg-ink, #0F172A);
+}
+
+.vibe-light .hud-hero-cta {
+  background: color-mix(in srgb, var(--dg-card, #FFFFFF) 78%, transparent);
+}
+
+/* Slanted Arcade-Style Navigation Strips (Clip-Path = Crisp Edges + Zero Overflow at 390px) */
+.hud-slant-strip {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  background: color-mix(in srgb, var(--dg-card, #FFFFFF) 86%, transparent);
+  backdrop-filter: var(--dg-card-backdrop, none);
+  -webkit-backdrop-filter: var(--dg-card-backdrop, none);
+  color: var(--dg-ink, #0F172A);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+}
+
+@media (min-width: 640px) {
+  .hud-slant-strip {
+    clip-path: polygon(13px 0, 100% 0, calc(100% - 13px) 100%, 0 100%);
+  }
+}
+
+.vibe-light .hud-slant-strip {
+  background: color-mix(in srgb, var(--dg-card, #FFFFFF) 92%, transparent);
+  box-shadow: inset 0 1px 0 rgba(15, 23, 42, 0.14), inset 0 -1px 0 rgba(15, 23, 42, 0.18);
+}
+
+.vibe-dark .hud-slant-strip {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.hud-slant-strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 14px;
+  background: var(--strip-accent, var(--dg-cyan, #00F0FF));
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .hud-slant-strip::before {
+    width: 18px;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+  .hud-slant-strip:hover {
+    transform: translateX(3px);
+  }
+}
+
+/* Slanted High-Contrast Sports Leaderboard Rows (Course PBs & H2H Rivalry) */
+.hud-leaderboard-row {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  background: color-mix(in srgb, var(--dg-card, #FFFFFF) 76%, transparent);
+  color: var(--dg-ink, #0F172A);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.hud-leaderboard-row:nth-child(even) {
+  background: color-mix(in srgb, var(--dg-card, #FFFFFF) 52%, transparent);
+}
+
+@media (min-width: 640px) {
+  .hud-leaderboard-row {
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+}
+
+.hud-leaderboard-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--row-accent, var(--dg-cyan, #00F0FF));
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  pointer-events: none;
+}
+
+.vibe-light .hud-leaderboard-row {
+  box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+}
+
+.vibe-dark .hud-leaderboard-row {
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hud-leaderboard-row:hover {
+  background: color-mix(in srgb, var(--dg-card, #FFFFFF) 94%, transparent);
+}
+
+/* Sleek Telemetry Progress Track (Zero Boxy Borders) */
+.hud-telemetry-track {
+  background: color-mix(in srgb, var(--dg-ink, #0F172A) 12%, transparent);
+}
+
+.vibe-dark .hud-telemetry-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Angled Micro-Tag inside Leaderboard Rows */
+.hud-angle-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.65rem;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+/* Canvas-First SVG Charts: theme-aware grid & axis inks for all 7 light & dark vibes */
+.hud-svg-grid {
+  stroke: color-mix(in srgb, var(--dg-ink, #F8FAFC) 16%, transparent);
+}
+.hud-svg-par {
+  stroke: var(--dg-accent-yellow-text, #FACC15);
+}
+.hud-svg-axis {
+  fill: var(--dg-muted, #94A3B8);
+}
+.hud-svg-ink {
+  fill: var(--dg-ink, #F8FAFC);
+}
+.hud-svg-p1-line {
+  stroke: var(--dg-accent-lime-text, #39FF14);
+}
+.hud-svg-p1-fill {
+  fill: var(--dg-accent-lime-text, #39FF14);
+}
+.hud-svg-p2-line {
+  stroke: var(--dg-accent-cyan-text, #00F0FF);
+}
+.hud-svg-p2-fill {
+  fill: var(--dg-accent-cyan-text, #00F0FF);
+}
+.hud-svg-subpar-fill {
+  fill: var(--dg-accent-yellow-text, #FACC15);
+}
+.hud-svg-dot-ring {
+  stroke: var(--dg-paper, #080B14);
 }

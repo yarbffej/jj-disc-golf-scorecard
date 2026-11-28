@@ -721,6 +721,8 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
   const [focusedHoleNumber, setFocusedHoleNumber] = useState<number | null>(null);
   const [expandedHoleHistory, setExpandedHoleHistory] = useState<Record<number, boolean>>({});
   const [expandedRoundId, setExpandedRoundId] = useState<number | null>(null);
+  const [showChronicleNotes, setShowChronicleNotes] = useState<boolean>(false);
+  const [openRoundNoteIds, setOpenRoundNoteIds] = useState<Record<number, boolean>>({});
   const [customCourseMap, setCustomCourseMap] = useState<string | null>(null);
   const courseMapInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -764,6 +766,8 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
     setHoleFilter('all');
     setFocusedHoleNumber(null);
     setExpandedHoleHistory({});
+    setShowChronicleNotes(false);
+    setOpenRoundNoteIds({});
     setExpandedRoundId(activeCourse?.rounds[0]?.id ?? null);
   }, [customCourseMapKey, satelliteLayout?.imageUrl, activeCourse?.normKey]);
 
@@ -1242,7 +1246,6 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
     playChainRattleSfx('tap');
     setHoleFilter('all');
     setFocusedHoleNumber(holeNum);
-    setExpandedHoleHistory((prev) => ({ ...prev, [holeNum]: true }));
     setTimeout(() => {
       const el = document.getElementById(`atlas-hole-card-${holeNum}`);
       if (el) {
@@ -1347,10 +1350,10 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
                     <span
                       className={`text-[10px] font-mono-tabular font-extrabold uppercase px-1.5 py-0.5 rounded border ${
                         isSelected
-                          ? 'bg-slate-950 text-[#39FF14] border-slate-950'
+                          ? 'hud-status-pill-selected-dark'
                           : c.rounds.length > 0
                           ? 'bg-[#39FF14]/15 text-[#39FF14] border-[#39FF14]/50'
-                          : 'bg-slate-800 text-slate-300 border-slate-600'
+                          : 'hud-status-pill-bucket'
                       }`}
                     >
                       {c.rounds.length > 0
@@ -2215,68 +2218,52 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
                   </div>
                 </div>
 
-                {/* Historical Plays Preview + Expandable Full Hole Log */}
+                {/* Compact Voice Log & Historical Plays Toggle (Collapsed by Default) */}
                 {h.historicalPlays.length > 0 && (
                   <div className="pt-2 border-t border-emerald-500/20 space-y-2">
-                    {!isHistoryOpen && latestPlay && (
-                      <div className="p-2.5 rounded-xl bg-[#060F0B] border border-slate-800 text-xs space-y-1">
-                        <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono-tabular text-[11px]">
-                          <span className="font-extrabold text-[#FACC15]">
-                            Latest ({latestPlay.date}):
-                          </span>
-                          <div className="flex items-center gap-2">
-                            {latestPlay.p1Score !== null && (
-                              <span
-                                className={`font-extrabold ${
-                                  latestPlay.p1Score < latestPlay.par
-                                    ? 'text-[#39FF14]'
-                                    : latestPlay.p1Score === latestPlay.par
-                                    ? 'text-[#00F0FF]'
-                                    : 'text-slate-200'
-                                }`}
-                              >
-                                {p1.name}: {latestPlay.p1Score}
-                                {latestPlay.p1Score <= latestPlay.par ? ' ★' : ''}
-                              </span>
-                            )}
-                            {latestPlay.p2Score !== null && (
-                              <span className="font-extrabold text-[#00F0FF]">
-                                {p2.name}: {latestPlay.p2Score}
-                                {latestPlay.p2Score <= latestPlay.par ? ' ★' : ''}
-                              </span>
-                            )}
-                          </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      {latestPlay && (
+                        <div className="flex flex-wrap items-center gap-2 font-mono-tabular text-[10.5px] text-slate-300">
+                          <span className="font-bold text-[#FACC15]">Last {latestPlay.date.slice(5)}:</span>
+                          {latestPlay.p1Score !== null && (
+                            <span
+                              className={`font-extrabold ${
+                                latestPlay.p1Score < latestPlay.par
+                                  ? 'text-[#39FF14]'
+                                  : latestPlay.p1Score === latestPlay.par
+                                  ? 'text-[#00F0FF]'
+                                  : 'text-slate-200'
+                              }`}
+                            >
+                              {p1.name} {latestPlay.p1Score}
+                            </span>
+                          )}
+                          {latestPlay.p2Score !== null && (
+                            <span className="font-extrabold text-[#00F0FF]">
+                              · {p2.name} {latestPlay.p2Score}
+                            </span>
+                          )}
                         </div>
-                        {latestPlay.commentary && (
-                          <p className="text-[11.5px] text-slate-300 leading-snug line-clamp-2">
-                            &ldquo;{latestPlay.commentary}&rdquo;
-                          </p>
-                        )}
-                      </div>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playChainRattleSfx('tap');
-                        setExpandedHoleHistory((prev) => ({
-                          ...prev,
-                          [h.holeNumber]: !prev[h.holeNumber]
-                        }));
-                      }}
-                      className="w-full py-1.5 px-3 rounded-xl bg-[#0D1B14] hover:bg-emerald-950 border border-emerald-500/35 text-xs font-mono-tabular font-extrabold text-[#39FF14] flex items-center justify-between"
-                    >
-                      <span>
-                        📜 {isHistoryOpen ? 'Hide' : 'View All'} {h.historicalPlays.length}{' '}
-                        Historical {h.historicalPlays.length === 1 ? 'Play' : 'Plays'} on Hole #
-                        {h.holeNumber}
-                      </span>
-                      {isHistoryOpen ? (
-                        <ChevronUp className="w-4 h-4" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4" />
                       )}
-                    </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playChainRattleSfx('tap');
+                          setExpandedHoleHistory((prev) => ({
+                            ...prev,
+                            [h.holeNumber]: !prev[h.holeNumber]
+                          }));
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-[#0D1B14] hover:bg-emerald-950 border border-emerald-500/40 text-[11px] font-mono-tabular font-extrabold text-[#39FF14] flex items-center gap-1.5 shrink-0"
+                      >
+                        <span>
+                          {isHistoryOpen
+                            ? 'Hide Log ▴'
+                            : `💬 Voice Log (${h.historicalPlays.length}) ▾`}
+                        </span>
+                      </button>
+                    </div>
 
                     {isHistoryOpen && (
                       <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
@@ -2438,42 +2425,67 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
             </div>
           </div>
 
-          {/* Commentary Highlights & Weather/Wind Log */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 text-xs">
-            <div className="p-3.5 rounded-2xl bg-[#080B14] border-2 space-y-2">
-              <div className="font-extrabold text-sm flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#FF2E93]" />
-                <span>Memorable On-Course Moments &amp; Takeaways</span>
-              </div>
-              <ul className="space-y-1.5 list-disc list-inside leading-snug">
-                {courseStats.summary.commentaryHighlights.map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-[#080B14] border-2 space-y-2">
-              <div className="font-extrabold text-sm flex items-center gap-1.5">
-                <Wind className="w-4 h-4 text-sky-600" />
-                <span>Weather, Wind &amp; Scoring Keys</span>
-              </div>
-              <p className="leading-relaxed">
-                {courseStats.summary.conditionsAndWindRecap}
-              </p>
-              {courseStats.summary.toughestHoles.length > 0 && (
-                <div className="pt-2 border-t border-slate-900/15 space-y-1 font-mono-tabular text-[11px]">
-                  <div className="font-extrabold uppercase text-[#FF2E93]">
-                    ⚠️ Highest-ROI Stroke Savers:
-                  </div>
+          {/* Visible High-ROI Stroke Savers + Default-Collapsed Round Notes & Takeaways Toggle */}
+          <div className="space-y-3">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 py-2.5 border-y hud-hairline">
+              {courseStats.summary.toughestHoles.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono-tabular text-[11px] min-w-0">
+                  <span className="font-extrabold uppercase text-[#FF2E93] shrink-0">
+                    ⚠️ Stroke Savers:
+                  </span>
                   {courseStats.summary.toughestHoles.slice(0, 3).map((th) => (
-                    <div key={th.holeNumber} className="truncate">
-                      <strong>Hole #{th.holeNumber}</strong> (Avg {th.avgScore}):{' '}
-                      {th.verifiedDisc}
-                    </div>
+                    <span key={th.holeNumber} className="truncate">
+                      <strong>H#{th.holeNumber}</strong> (Avg {th.avgScore} · {th.verifiedDisc})
+                    </span>
                   ))}
                 </div>
+              ) : (
+                <span className="font-mono-tabular text-[11px] opacity-75">
+                  {activeCourse.rounds.length} logged {activeCourse.rounds.length === 1 ? 'visit' : 'visits'} at {activeCourse.name}
+                </span>
               )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  setShowChronicleNotes((prev) => !prev);
+                }}
+                className="px-3 py-1.5 rounded-full border hud-hairline vibe-nav-idle text-xs font-extrabold flex items-center gap-1.5 self-start md:self-auto shrink-0 whitespace-nowrap"
+              >
+                <span>
+                  {showChronicleNotes
+                    ? 'Hide Notes & Takeaways ▴'
+                    : '📝 Round Notes & Takeaways ▾'}
+                </span>
+              </button>
             </div>
+
+            {showChronicleNotes && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 text-xs">
+                <div className="p-3.5 rounded-2xl bg-[#080B14] border-2 space-y-2">
+                  <div className="font-extrabold text-sm flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-[#FF2E93]" />
+                    <span>Memorable On-Course Moments &amp; Takeaways</span>
+                  </div>
+                  <ul className="space-y-1.5 list-disc list-inside leading-snug">
+                    {courseStats.summary.commentaryHighlights.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-[#080B14] border-2 space-y-2">
+                  <div className="font-extrabold text-sm flex items-center gap-1.5">
+                    <Wind className="w-4 h-4 text-sky-600" />
+                    <span>Weather, Wind &amp; Conditions Recap</span>
+                  </div>
+                  <p className="leading-relaxed">
+                    {courseStats.summary.conditionsAndWindRecap}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Expandable Historical Round Scorecards at This Course */}
@@ -2525,12 +2537,6 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
 
                   {isOpen && (
                     <div className="space-y-2.5 pt-2 border-t border-slate-800">
-                      {r.notes && (
-                        <p className="text-xs text-emerald-200 leading-relaxed bg-[#050A12] p-2.5 rounded-xl border border-emerald-500/25">
-                          {r.notes}
-                        </p>
-                      )}
-
                       <div className="overflow-x-auto">
                         <table className="w-full text-center border-collapse font-mono-tabular text-[11px]">
                           <thead>
@@ -2615,6 +2621,31 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
                           </tbody>
                         </table>
                       </div>
+
+                      {r.notes && (
+                        <div className="pt-1 space-y-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playChainRattleSfx('tap');
+                              setOpenRoundNoteIds((prev) => ({
+                                ...prev,
+                                [r.id]: !prev[r.id]
+                              }));
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-[#050A12] border border-emerald-500/35 text-[11px] font-mono-tabular font-extrabold text-emerald-300 hover:text-white"
+                          >
+                            {openRoundNoteIds[r.id]
+                              ? 'Hide Round Recap ▴'
+                              : '📝 Round Recap Note ▾'}
+                          </button>
+                          {openRoundNoteIds[r.id] && (
+                            <p className="text-xs text-emerald-200 leading-relaxed bg-[#050A12] p-2.5 rounded-xl border border-emerald-500/25">
+                              {r.notes}
+                            </p>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

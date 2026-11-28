@@ -13,7 +13,10 @@ import {
   Map as MapIcon,
   RefreshCw,
   Volume2,
-  VolumeX
+  VolumeX,
+  Palette,
+  Check,
+  X
 } from 'lucide-react';
 import {
   isSoundFxEnabled,
@@ -352,6 +355,53 @@ export default function App() {
   const [focusedHistoryCourse, setFocusedHistoryCourse] = useState<string | null>(null);
   const [bagOwnerFilter, setBagOwnerFilter] = useState<'jeffery' | 'jack' | 'all'>('jeffery');
   const [soundFxEnabled, setSoundFxEnabled] = useState<boolean>(() => isSoundFxEnabled());
+  const [showVibePopover, setShowVibePopover] = useState<boolean>(false);
+  const [vibePopoverPos, setVibePopoverPos] = useState<{ top: number; left: number } | null>(null);
+  const vibePopoverRef = useRef<HTMLDivElement | null>(null);
+  const vibeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const updateVibePopoverPos = useCallback(() => {
+    const btn = vibeBtnRef.current;
+    if (!btn || typeof window === 'undefined') return;
+    const rect = btn.getBoundingClientRect();
+    const popoverWidth = Math.min(312, window.innerWidth - 24);
+    const clampedLeft = Math.max(
+      12,
+      Math.min(rect.left, window.innerWidth - popoverWidth - 12)
+    );
+    setVibePopoverPos({
+      top: Math.round(rect.bottom + 8),
+      left: Math.round(clampedLeft)
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!showVibePopover) return;
+    updateVibePopoverPos();
+    const handleOutside = (ev: MouseEvent) => {
+      const target = ev.target as Node;
+      if (
+        vibePopoverRef.current &&
+        !vibePopoverRef.current.contains(target) &&
+        (!vibeBtnRef.current || !vibeBtnRef.current.contains(target))
+      ) {
+        setShowVibePopover(false);
+      }
+    };
+    const handleEsc = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setShowVibePopover(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    window.addEventListener('resize', updateVibePopoverPos);
+    window.addEventListener('scroll', updateVibePopoverPos, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+      window.removeEventListener('resize', updateVibePopoverPos);
+      window.removeEventListener('scroll', updateVibePopoverPos);
+    };
+  }, [showVibePopover, updateVibePopoverPos]);
 
   const handleToggleSoundFx = () => {
     const next = !soundFxEnabled;
@@ -1667,9 +1717,9 @@ export default function App() {
   }`;
 
   return (
-    <div className={`min-h-screen w-full max-w-[100vw] overflow-x-hidden flex flex-col pb-10 transition-colors ${themeClass}`}>
-      {/* Neo-Zine Comic Disc Golf Masthead & Mobile 5-Pill Nav */}
-      <header className="sticky top-0 z-30 w-full max-w-[100vw] zine-masthead px-2.5 sm:px-6 py-2 sm:py-3">
+    <div className={`min-h-screen w-full max-w-[100vw] overflow-x-clip flex flex-col pb-10 transition-colors ${themeClass}`}>
+      {/* Global Sticky Masthead — Permanently Rendered Across Every Tab & Active Live Round */}
+      <header className="sticky top-0 z-40 w-full max-w-[100vw] zine-masthead px-2.5 sm:px-6 py-2 sm:py-3">
         <div className="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4 min-w-0">
           {/* Zone 1: Comic Disc-Basket Emblem + Bold Masthead Title */}
           <a
@@ -1807,8 +1857,31 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Zone 3: Quick RHBH Shot Finder + Chains SFX + Sync Now + Data */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink min-w-0">
+          {/* Zone 3: Permanent Global UI Vibe Button + RHBH Shot Finder + Chains SFX + Sync Now + Data */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink min-w-0">
+            <button
+              ref={vibeBtnRef}
+              type="button"
+              onClick={() => {
+                playChainRattleSfx('tap');
+                if (!showVibePopover) updateVibePopoverPos();
+                setShowVibePopover((open) => !open);
+              }}
+              aria-expanded={showVibePopover}
+              aria-haspopup="dialog"
+              title={`UI Vibe: ${selectedThemeMeta.label} — tap to switch between all 7 palettes`}
+              className={`px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full zine-pill-btn text-[10px] sm:text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition-all shrink-0 ${
+                showVibePopover ? 'vibe-pill-active' : 'vibe-nav-idle'
+              }`}
+            >
+              <span
+                className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full border border-white/80 shrink-0"
+                style={{ background: selectedThemeMeta.swatch }}
+              />
+              <Palette className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span className="hidden sm:inline">Vibe</span>
+            </button>
+
             <button
               type="button"
               onClick={() => {
@@ -1939,15 +2012,88 @@ export default function App() {
         </nav>
       </header>
 
+      {/* Global Anchored UI Vibe Palette Popover (Rendered outside <header> so backdrop-filter never traps z-index or fixed coordinates) */}
+      {showVibePopover && (
+        <div
+          ref={vibePopoverRef}
+          role="dialog"
+          aria-label="Choose UI Vibe Theme"
+          style={
+            vibePopoverPos
+              ? { top: `${vibePopoverPos.top}px`, left: `${vibePopoverPos.left}px` }
+              : { top: '60px', left: '12px' }
+          }
+          className="hud-vibe-popover fixed z-[90] w-[min(19.5rem,calc(100vw-1.5rem))] rounded-2xl p-3 space-y-2.5"
+        >
+          <div className="flex items-center justify-between gap-2 pb-2 border-b hud-hairline">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Palette className="w-3.5 h-3.5 shrink-0 text-[#FF2E93]" />
+              <span className="font-mono-tabular text-[11px] font-extrabold uppercase tracking-wider truncate">
+                UI Vibe Palette ({BG_THEME_OPTIONS.length})
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowVibePopover(false)}
+              aria-label="Close theme switcher"
+              className="p-1 rounded-lg opacity-75 hover:opacity-100"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="space-y-1">
+            {BG_THEME_OPTIONS.map((opt) => {
+              const isSelected = bgTheme === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    playChainRattleSfx('vibe');
+                    setBgTheme(opt.id);
+                    setShowVibePopover(false);
+                  }}
+                  className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-extrabold transition-all flex items-center justify-between gap-2 border ${
+                    isSelected
+                      ? 'vibe-pill-active border-current'
+                      : 'border-transparent hover:border-current/25 opacity-90 hover:opacity-100'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span
+                      className="w-4 h-4 rounded-full border border-white/70 shrink-0 shadow-xs"
+                      style={{ background: opt.swatch }}
+                    />
+                    <span className="truncate">{opt.label}</span>
+                  </span>
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <span className="font-mono-tabular text-[9.5px] uppercase opacity-70">
+                      {opt.surface}
+                    </span>
+                    {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Main Content Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-8 py-5 space-y-5 overflow-x-hidden">
-        {/* Quick Return to Current Round / Last Scorecard Button when on other tabs */}
-        {activeTab !== 'live' && (
-          <div className="flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-2.5 rounded-2xl neon-card">
-            <span className="text-xs font-extrabold tracking-tight">
+      <main
+        className={`flex-1 max-w-7xl w-full mx-auto px-3 sm:px-8 ${
+          activeTab === 'home' ? 'pt-0 pb-6' : 'py-4 sm:py-5'
+        } space-y-5 overflow-x-hidden`}
+      >
+        {/* Thin Canvas-Integrated Scorecard Return Strip (Hidden on Home & Live to prevent stacked utility bars) */}
+        {activeTab !== 'live' && activeTab !== 'home' && (
+          <div className="flex items-center justify-between gap-2 pb-2.5 border-b hud-hairline min-w-0">
+            <span className="font-mono-tabular text-[11px] font-bold tracking-tight truncate opacity-85">
               {hasActiveRound
-                ? `⚡ Live Round · ${roundState.courseName} (Hole #${roundState.currentHoleIndex + 1})`
-                : `⛳ Latest Logged · ${(history[0]?.courseName || 'Sar-Ko-Par Trails').replace(' Flying Disc', '')} (${history[0]?.date || ''})`}
+                ? `⚡ LIVE · ${roundState.courseName} (H#${roundState.currentHoleIndex + 1})`
+                : `⛳ LAST · ${(history[0]?.courseName || 'Sar-Ko-Par Trails').replace(' Flying Disc', '')} (${history[0]?.date || ''})`}
             </span>
             <button
               type="button"
@@ -1955,13 +2101,13 @@ export default function App() {
                 playChainRattleSfx('tap');
                 setActiveTab('live');
               }}
-              className="px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap bg-[#39FF14] text-slate-950 zine-pill-btn"
+              className="px-3 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 bg-[#39FF14] text-slate-950 zine-pill-btn"
             >
-              <ClipboardList className="w-3.5 h-3.5 shrink-0" />
+              <ClipboardList className="w-3 h-3 shrink-0" />
               <span>
                 {hasActiveRound
-                  ? `← Back to Scorecard (H#${roundState.currentHoleIndex + 1})`
-                  : '← Back to Scorecard'}
+                  ? `Scorecard (H#${roundState.currentHoleIndex + 1})`
+                  : 'Scorecard'}
               </span>
             </button>
           </div>
@@ -2063,15 +2209,6 @@ export default function App() {
 
         {activeTab === 'rivalry' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => setActiveTab('history')}
-                className="px-4 py-2 rounded-xl bg-[#080B14] border border-slate-700 text-xs sm:text-sm font-bold text-white hover:border-[#00F0FF]"
-              >
-                Switch to Completed Round Scorecards →
-              </button>
-            </div>
             <RivalryAnalyticsView
               history={history}
               roster={roster}
