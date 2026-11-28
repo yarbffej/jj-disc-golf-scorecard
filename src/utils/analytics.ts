@@ -2876,6 +2876,26 @@ export function doesCommentaryMentionDisc(
         Boolean(roundDate && roundDate >= '2026-11-23') &&
         /\b(halloween\s*(star\s*)?sync|sync)\b/i.test(text)
       );
+    case 'innova-star-mirage':
+      return (
+        Boolean(roundDate && roundDate >= '2026-11-28') &&
+        /\b(star\s*mirage|mirage)\b/i.test(text)
+      );
+    case 'innova-dx-stingray':
+      return (
+        Boolean(roundDate && roundDate >= '2026-11-28') &&
+        /\b(dx\s*stingray|stingray|sting\s*ray)\b/i.test(text)
+      );
+    case 'innova-champion-lynx-it':
+      return (
+        Boolean(roundDate && roundDate >= '2026-11-28') &&
+        /\b(champion\s*lynx(?:\s*\(?it\)?)?|lynx\s*\(?it\)?|surfing\s*lynx|lynx)\b/i.test(text)
+      );
+    case 'innova-proto-glow-dragon':
+      return (
+        Boolean(roundDate && roundDate >= '2026-11-28') &&
+        /\b(proto\s*glow\s*(?:dx\s*)?dragon|glow\s*dragon|dx\s*dragon|dragon)\b/i.test(text)
+      );
     case 'innova-dx-alien':
       return (!roundDate || roundDate >= '2026-11-05') && /\balien\b/i.test(text);
     case 'innova-classic-glow-beast':
@@ -3258,6 +3278,26 @@ export function buildLivePersonalFlightProfile(
       '🪽 Brand-New Hot Pink DX Archangel [8|6|-4|1] — BACK IN THE 100% COMPLETE BAG on 11/23 Black Hoof Championship! Debuted on 250ft H2 ("Got a new one!") during your 65 (+11) 18-Hole PB tie, taking over the beloved 6-glide wooded fairway slot from your vaulted Royal Blue DX Archangel!';
     swingCue =
       '"Don’t bend down—stay straight up when I release it" with a smooth chest-high pull-through.';
+  } else if (disc.id === 'innova-star-mirage') {
+    howItFliesForMe =
+      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): 172.1g Hot Pink Star Mirage [3|4|-3|0] with Black Samurai stamp. Ultra-shallow rim & zero fade make it an effortless wooded right-drifting approach disc and low-power tunnel finesse putter!';
+    swingCue =
+      'Throw smooth at 60–75% power with a clean fan grip — let its -3 turn and 0 fade drift gently right without forcing it.';
+  } else if (disc.id === 'innova-dx-stingray') {
+    howItFliesForMe =
+      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): Max-weight 179.9g Hot Pink DX Stingray [4|5|-3|1] with emerald sparkle foil (Ltd Ed 012/500). Bridges Mako3 and Rollo for smooth, high-glide right-turning midranges and easy hyzer-flips!';
+    swingCue =
+      'Use a relaxed, level chest-high release on flat lines for effortless right drift, or slight hyzer to flip flat down wooded corridors.';
+  } else if (disc.id === 'innova-champion-lynx-it') {
+    howItFliesForMe =
+      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): 175.2g Translucent Hot Pink Champion Lynx (IT) [7|6|-3|1] with blue sparkle Surfing Lynx foil. Brings back the beloved 6-glide IT mold in durable Champion plastic for laser hyzer-flips and smooth wooded S-curves!';
+    swingCue =
+      'Keep your elbow at 90° chest-high with a smooth flat or slight-hyzer pull and nose down so its massive 6-glide carries straight and far.';
+  } else if (disc.id === 'innova-proto-glow-dragon') {
+    howItFliesForMe =
+      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): 164.3g Mint Proto Glow DX Dragon [8|5|-2|2] with metallic magenta dragon foil — FLOATS IN WATER! Your zero-stress water-carry fairway driver and twilight glow-round weapon.';
+    swingCue =
+      'Smooth 80% upright pull-through — let the lighter 164.3g weight and -2/+2 flight numbers carve an effortless S-curve safely over water!';
   } else if (disc.id === 'innova-archangel') {
     howItFliesForMe =
       '📦 Backup Vault Legend (39 pre-11/23 holes, 8 Birdies, 77% Par+ — Replaced 11/23 by Hot Pink Archangel)! Parked 202ft Prairie Pass H8 pin-high 10ft left ("Like an angel! Permanent, keep this one!"), threaded 193ft wooded H12, and went back-to-back Birdie 2s on Sar-Ko H7/H8 in your 21 (-6 PB)!';
@@ -3894,6 +3934,14 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
     '🎃 Brand-New Halloween Edition Hot Pink Star Sync [3|3|0|1] — 2/2 Pars (0.00 avg!) in its 11/23 Black Hoof debut (threaded H13 trees grazing basket top + drained H10 Par)!',
   'innova-hot-pink-archangel':
     '🪽 Brand-New Hot Pink DX Archangel [8|6|-4|1] — BACK IN THE BAG on 11/23 Black Hoof H2! Succeeds your vaulted 8-Birdie Royal Blue Archangel!',
+  'innova-star-mirage':
+    '📦 Ordered 11/28 (En Route!) · 172.1g Hot Pink Samurai Star Mirage [3|4|-3|0] — Zero-fade understable touch putter & wooded right-drift approach specialist!',
+  'innova-dx-stingray':
+    '📦 Ordered 11/28 (En Route!) · 179.9g Hot Pink DX Stingray [4|5|-3|1] (Ltd 012/500) — High-glide understable midrange workhorse bridging Mako3 & Rollo!',
+  'innova-champion-lynx-it':
+    '📦 Ordered 11/28 (En Route!) · 175.2g Hot Pink Champion Lynx (IT) [7|6|-3|1] — Surfing Lynx 6-glide understable fairway returning the IT mold to Cotton Candy!',
+  'innova-proto-glow-dragon':
+    '📦 Ordered 11/28 (En Route!) · 164.3g Mint Proto Glow DX Dragon [8|5|-2|2] — FLOATS IN WATER! Water-carry & glow-round fairway driver awaiting debut!',
   'innova-sync':
     '📦 Backup Vault All-Star (131H, 27 Birdies · Replaced 11/23 by Halloween Star Sync)! SMACKED THE BASKET on Sar-Ko H1 (11/16), parked SMP Wooded H5 to 3ft, & birdied Art Nine H7!',
   'innova-kc-pro-aviar':
@@ -4059,11 +4107,26 @@ export function computeDiscBagTelemetry(
               r.date < '2026-11-23'
             ) &&
             !(
+              (d.id === 'innova-star-mirage' ||
+                d.id === 'innova-dx-stingray' ||
+                d.id === 'innova-champion-lynx-it' ||
+                d.id === 'innova-proto-glow-dragon') &&
+              r.date < '2026-11-28'
+            ) &&
+            !(
               (d.id === 'innova-sync' || d.id === 'innova-archangel') &&
               r.date >= '2026-11-23'
             )) ||
             (uName === 'sync' && d.id === 'innova-halloween-sync' && r.date >= '2026-11-23') ||
             (uName === 'archangel' && d.id === 'innova-hot-pink-archangel' && r.date >= '2026-11-23') ||
+            (uName === 'mirage' && d.id === 'innova-star-mirage' && r.date >= '2026-11-28') ||
+            (uName === 'stingray' && d.id === 'innova-dx-stingray' && r.date >= '2026-11-28') ||
+            ((uName === 'lynx' || uName === 'lynx it' || uName === 'champion lynx') &&
+              d.id === 'innova-champion-lynx-it' &&
+              r.date >= '2026-11-28') ||
+            ((uName === 'dragon' || uName === 'glow dragon' || uName === 'dx dragon') &&
+              d.id === 'innova-proto-glow-dragon' &&
+              r.date >= '2026-11-28') ||
             (uName === 'it' && d.id === 'innova-it') ||
             (uName === 'halo it' && d.id === 'innova-it') ||
             (uName === 'xero' && d.id === 'innova-sync' && r.date < '2026-11-23') ||
@@ -4204,7 +4267,11 @@ export function computeDiscBagTelemetry(
     'innova-proto-glow-aviar',
     'innova-luster-firebird',
     'innova-halo-wraith',
-    'innova-halo-destroyer'
+    'innova-halo-destroyer',
+    'innova-champion-lynx-it',
+    'innova-dx-stingray',
+    'innova-star-mirage',
+    'innova-proto-glow-dragon'
   ];
 
   const toughCommentaryOrder = [
@@ -4228,6 +4295,7 @@ export function computeDiscBagTelemetry(
     'innova-kc-pro-aviar',
     'innova-yeti-pro-aviar',
     'innova-halloween-sync',
+    'innova-star-mirage',
     'innova-sync',
     'innova-dx-alien'
   ]);

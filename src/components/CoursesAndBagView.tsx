@@ -291,6 +291,26 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
         '11/23 Black Hoof Debut: 2/2 Pars (0.00 avg!) — Grazed Basket Top on H13!',
         'Drained 10ft H10 Par · Precision Wooded Throwing Putter'
       ],
+      'innova-star-mirage': [
+        'Putter 6 (Cotton Candy · Ordered 11/28 — En Route!) · 172.1g Hot Pink Samurai Star ★ [3|4|-3|0]',
+        'Zero-Fade Understable Touch Putt & Approach Specialist',
+        'Effortless Short Right-Drift Wooded Scrambles & Low-Power Lasers'
+      ],
+      'innova-dx-stingray': [
+        'Midrange 3 (Cotton Candy · Ordered 11/28 — En Route!) · 179.9g Hot Pink DX ★ [4|5|-3|1]',
+        'Emerald Sparkle Foil Limited Edition (012/500) Understable Workhorse',
+        'Smooth Right-Turning Wooded Midrange Bridging Mako3 & Rollo'
+      ],
+      'innova-champion-lynx-it': [
+        'Fairway 4 (Cotton Candy · Ordered 11/28 — En Route!) · 175.2g Hot Pink Champion ★ [7|6|-3|1]',
+        'Blue Sparkle Surfing Lynx Custom IT Mold — Massive 6-Glide Carry',
+        'Durable Champion Hyzer-Flips & Smooth Wooded S-Curve Fairways'
+      ],
+      'innova-proto-glow-dragon': [
+        'Fairway 6 (Cotton Candy · Ordered 11/28 — En Route!) · 164.3g Mint Proto Glow DX ★ [8|5|-2|2]',
+        'FLOATS IN WATER! Fearless Water-Carry & Glow-Round Fairway Driver',
+        'Metallic Magenta Dragon Foil · Easy-Turn S-Curve Control'
+      ],
       'innova-sync': [
         'Backup Vault All-Star (131H · 27 Birdies) · Replaced 11/23 by Halloween Star Sync',
         'Sar-Ko-Par #1 ★ (11/16 Basket-Smack Near-Ace & 11/05 Parked Birdie!)',

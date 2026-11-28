@@ -28,6 +28,7 @@ function resolveHoleThrownDisc(
 ): DiscItem | undefined {
   const isCottonCandyEra = Boolean(roundDate && roundDate >= '2026-11-18');
   const isHalloweenHotPinkEra = Boolean(roundDate && roundDate >= '2026-11-23');
+  const isNov28OrderEra = Boolean(roundDate && roundDate >= '2026-11-28');
   const teeThrowId = h.meta?.jeffery?.throws?.find((t) => t.shotType === 'tee')?.discId;
   const thrownId = teeThrowId || h.meta?.jeffery?.thrownDiscId;
   const usedName = h.meta?.jeffery?.discUsed;
@@ -44,6 +45,22 @@ function resolveHoleThrownDisc(
               d.id === (isHalloweenHotPinkEra ? 'innova-halloween-sync' : 'innova-sync')) ||
             (usedName.toLowerCase() === 'archangel' &&
               d.id === (isHalloweenHotPinkEra ? 'innova-hot-pink-archangel' : 'innova-archangel')) ||
+            (isNov28OrderEra &&
+              usedName.toLowerCase() === 'mirage' &&
+              d.id === 'innova-star-mirage') ||
+            (isNov28OrderEra &&
+              usedName.toLowerCase() === 'stingray' &&
+              d.id === 'innova-dx-stingray') ||
+            (isNov28OrderEra &&
+              (usedName.toLowerCase() === 'lynx' ||
+                usedName.toLowerCase() === 'lynx it' ||
+                usedName.toLowerCase() === 'champion lynx') &&
+              d.id === 'innova-champion-lynx-it') ||
+            (isNov28OrderEra &&
+              (usedName.toLowerCase() === 'dragon' ||
+                usedName.toLowerCase() === 'glow dragon' ||
+                usedName.toLowerCase() === 'dx dragon') &&
+              d.id === 'innova-proto-glow-dragon') ||
             (usedName.toLowerCase() === 'xero' && d.id === 'innova-sync') ||
             (usedName.toLowerCase() === 'it' && d.id === 'innova-it')
         )
@@ -52,8 +69,24 @@ function resolveHoleThrownDisc(
 
   const note = (h.voiceTranscript || h.meta?.jeffery?.voiceNote || '').toLowerCase();
   if (!note) return undefined;
+  const nov28Keywords: Array<[string, string]> = isNov28OrderEra
+    ? [
+        ['proto glow dx dragon', 'innova-proto-glow-dragon'],
+        ['proto glow dragon', 'innova-proto-glow-dragon'],
+        ['dx dragon', 'innova-proto-glow-dragon'],
+        ['dragon', 'innova-proto-glow-dragon'],
+        ['champion lynx', 'innova-champion-lynx-it'],
+        ['lynx it', 'innova-champion-lynx-it'],
+        ['lynx', 'innova-champion-lynx-it'],
+        ['dx stingray', 'innova-dx-stingray'],
+        ['stingray', 'innova-dx-stingray'],
+        ['star mirage', 'innova-star-mirage'],
+        ['mirage', 'innova-star-mirage']
+      ]
+    : [];
   const keywordMap: Array<[string, string]> = isCottonCandyEra
     ? [
+        ...nov28Keywords,
         ['halo destroyer', 'innova-halo-destroyer'],
         ['destroyer', 'innova-halo-destroyer'],
         ['halo wraith', 'innova-halo-wraith'],

@@ -567,6 +567,12 @@ function resolveDiscByIdOrName(
         lower.includes(d.name.toLowerCase()) ||
         (lower === 'sync' && d.id === 'innova-halloween-sync') ||
         (lower === 'archangel' && d.id === 'innova-hot-pink-archangel') ||
+        (lower === 'mirage' && d.id === 'innova-star-mirage') ||
+        (lower === 'stingray' && d.id === 'innova-dx-stingray') ||
+        ((lower === 'lynx' || lower === 'lynx it' || lower === 'champion lynx') &&
+          d.id === 'innova-champion-lynx-it') ||
+        ((lower === 'dragon' || lower === 'glow dragon' || lower === 'dx dragon') &&
+          d.id === 'innova-proto-glow-dragon') ||
         (lower === 'xero' && d.id === 'innova-sync') ||
         (lower === 'halo it' && d.id === 'innova-it')
     );
