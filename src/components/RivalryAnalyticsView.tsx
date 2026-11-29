@@ -26,6 +26,11 @@ import {
   getCoursePersonalBest,
   getVerifiedHoleKey
 } from '../utils/analytics';
+import {
+  FlippableDiscStatTile,
+  FlippableFormChip,
+  FlippableLoadoutTile
+} from './FlippableMiniTiles';
 
 interface RivalryAnalyticsViewProps {
   history: HistoricalRound[];
@@ -490,6 +495,24 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
         .replace(' @ SMP', '')
         .replace(' County Park', '');
 
+      const p1Birdies = r.holes.filter(
+        (h) => (h.scores?.[p1.id] || 0) > 0 && (h.scores?.[p1.id] || 99) < (h.par || 3)
+      ).length;
+      const p2Birdies = r.holes.filter(
+        (h) => (h.scores?.[p2.id] || 0) > 0 && (h.scores?.[p2.id] || 99) < (h.par || 3)
+      ).length;
+
+      const rawNote = (r.notes || '').replace(/\s+/g, ' ').trim();
+      const quickNote =
+        rawNote ||
+        [
+          r.weather ? r.weather : r.windCondition ? `Wind: ${r.windCondition}` : null,
+          `Par ${roundPar} (${holesCount}H)`,
+          r.duration ? r.duration : null
+        ]
+          .filter(Boolean)
+          .join(' · ');
+
       return {
         index: idx + 1,
         id: r.id,
@@ -503,7 +526,10 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
         p1RawRel,
         p2RawRel,
         p1Norm9,
-        p2Norm9
+        p2Norm9,
+        p1Birdies,
+        p2Birdies,
+        quickNote
       };
     });
   }, [filteredHistory, p1.id, p2.id]);
@@ -1497,43 +1523,37 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                 ))}
               </div>
 
-              {/* Sleek Unboxed Recent 5-Round Form Strip */}
+              {/* Interactive Flippable Recent 5-Round Form Strip */}
               {(isSoloJeffery || isSoloJack) && (
-                <div className="pt-4 border-t hud-hairline space-y-2">
+                <div className="pt-4 border-t hud-hairline space-y-2.5">
                   <div className="flex items-center justify-between text-[11px] font-mono-tabular">
                     <span className="font-extrabold uppercase tracking-wider text-[#39FF14]">
                       Recent 5-Round Form
                     </span>
-                    <span className="opacity-70">{focusPlayer.name}</span>
+                    <span className="opacity-70">{focusPlayer.name} · Tap chip ↻</span>
                   </div>
-                  <div className="grid grid-cols-5 divide-x hud-hairline text-center font-mono-tabular">
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                     {trajectoryPoints
                       .filter((pt) =>
                         isSoloJack ? pt.p2Total !== null : pt.p1Total !== null
                       )
                       .slice(-5)
                       .map((pt) => {
-                        const tot = isSoloJack ? pt.p2Total : pt.p1Total;
-                        const rawRel = isSoloJack ? pt.p2RawRel : pt.p1RawRel;
+                        const tot = (isSoloJack ? pt.p2Total : pt.p1Total) || 0;
+                        const rawRel = (isSoloJack ? pt.p2RawRel : pt.p1RawRel) || 0;
+                        const birdies = isSoloJack ? pt.p2Birdies : pt.p1Birdies;
                         return (
-                          <div key={pt.id} className="px-1.5 py-0.5 min-w-0">
-                            <div
-                              title={pt.courseName}
-                              className="text-[9.5px] opacity-70 truncate block w-full"
-                            >
-                              {pt.shortCourse}
-                            </div>
-                            <div
-                              className={`text-xs sm:text-sm font-black ${
-                                (rawRel || 0) <= 0 ? 'text-[#39FF14]' : ''
-                              }`}
-                            >
-                              {tot}
-                            </div>
-                            <div className="text-[9.5px] font-bold text-[#00F0FF]">
-                              {formatRelativePar(rawRel || 0)}
-                            </div>
-                          </div>
+                          <FlippableFormChip
+                            key={pt.id}
+                            courseName={pt.courseName}
+                            shortCourse={pt.shortCourse}
+                            fullDate={pt.fullDate}
+                            holesCount={pt.holesCount}
+                            totalScore={tot}
+                            rawRelPar={rawRel}
+                            birdies={birdies}
+                            quickNote={pt.quickNote}
+                          />
                         );
                       })}
                   </div>
@@ -1588,132 +1608,123 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pt-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 pt-1">
               {/* Favorites */}
               <div className="space-y-2 min-w-0 border-t-2 border-[#39FF14] pt-2.5">
-                <div className="font-mono-tabular text-[11px] font-extrabold text-[#39FF14] uppercase tracking-wider">
-                  🏆 Favorites (Best Scoring)
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono-tabular text-[11px] font-extrabold text-[#39FF14] uppercase tracking-wider">
+                    🏆 Favorites (Best Scoring)
+                  </div>
+                  <span className="text-[10px] font-mono-tabular mini-muted-text">Tap ↻</span>
                 </div>
-                <div className="divide-y hud-hairline">
+                <div className="space-y-2">
                   {discTelemetry.favorites.slice(0, 5).map((row, idx) => (
-                    <button
+                    <FlippableDiscStatTile
                       key={row.disc.id}
-                      type="button"
-                      onClick={() =>
-                        onOpenBagGuide &&
-                        onOpenBagGuide(
-                          row.disc.id,
-                          row.disc.archived ? undefined : row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
-                        )
+                      row={row}
+                      variant="favorites"
+                      rank={idx + 1}
+                      compact
+                      onOpenCard={
+                        onOpenBagGuide
+                          ? (disc) =>
+                              onOpenBagGuide(
+                                disc.id,
+                                disc.archived ? undefined : disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                              )
+                          : undefined
                       }
-                      className="w-full py-2 text-left flex items-center justify-between gap-2 text-xs hover:opacity-100 opacity-90 transition-opacity"
-                    >
-                      <span className="font-bold truncate">
-                        <span className="text-[#39FF14] font-mono-tabular mr-1.5">
-                          {idx + 1}.
-                        </span>
-                        {row.disc.name}
-                      </span>
-                      <span className="font-mono-tabular text-[#39FF14] font-extrabold shrink-0">
-                        {row.birdies}★ ({row.birdieRate}%)
-                      </span>
-                    </button>
+                    />
                   ))}
                 </div>
               </div>
 
               {/* Most Used */}
               <div className="space-y-2 min-w-0 border-t-2 border-[#00F0FF] pt-2.5">
-                <div className="font-mono-tabular text-[11px] font-extrabold text-[#00F0FF] uppercase tracking-wider">
-                  🔥 Most Used Workhorses
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono-tabular text-[11px] font-extrabold text-[#00F0FF] uppercase tracking-wider">
+                    🔥 Most Used Workhorses
+                  </div>
+                  <span className="text-[10px] font-mono-tabular mini-muted-text">Tap ↻</span>
                 </div>
-                <div className="divide-y hud-hairline">
+                <div className="space-y-2">
                   {discTelemetry.mostUsed.slice(0, 5).map((row, idx) => (
-                    <button
+                    <FlippableDiscStatTile
                       key={row.disc.id}
-                      type="button"
-                      onClick={() =>
-                        onOpenBagGuide &&
-                        onOpenBagGuide(
-                          row.disc.id,
-                          row.disc.archived ? undefined : row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
-                        )
+                      row={row}
+                      variant="mostUsed"
+                      rank={idx + 1}
+                      maxHolesForBar={Math.max(1, discTelemetry.mostUsed[0]?.totalHolesUsed || 1)}
+                      compact
+                      onOpenCard={
+                        onOpenBagGuide
+                          ? (disc) =>
+                              onOpenBagGuide(
+                                disc.id,
+                                disc.archived ? undefined : disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                              )
+                          : undefined
                       }
-                      className="w-full py-2 text-left flex items-center justify-between gap-2 text-xs hover:opacity-100 opacity-90 transition-opacity"
-                    >
-                      <span className="font-bold truncate">
-                        <span className="text-[#00F0FF] font-mono-tabular mr-1.5">
-                          {idx + 1}.
-                        </span>
-                        {row.disc.name}
-                      </span>
-                      <span className="font-mono-tabular text-[#00F0FF] font-extrabold shrink-0">
-                        {row.totalHolesUsed}H
-                      </span>
-                    </button>
+                    />
                   ))}
                 </div>
               </div>
 
               {/* Least Thrown */}
               <div className="space-y-2 min-w-0 border-t-2 border-[#FACC15] pt-2.5">
-                <div className="font-mono-tabular text-[11px] font-extrabold text-[#FACC15] uppercase tracking-wider">
-                  🆕 Least Thrown (Newest)
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono-tabular text-[11px] font-extrabold text-[#FACC15] uppercase tracking-wider">
+                    🆕 Least Thrown (Newest)
+                  </div>
+                  <span className="text-[10px] font-mono-tabular mini-muted-text">Tap ↻</span>
                 </div>
-                <div className="divide-y hud-hairline">
+                <div className="space-y-2">
                   {discTelemetry.leastThrown.slice(0, 5).map((row) => (
-                    <button
+                    <FlippableDiscStatTile
                       key={row.disc.id}
-                      type="button"
-                      onClick={() =>
-                        onOpenBagGuide &&
-                        onOpenBagGuide(
-                          row.disc.id,
-                          row.disc.archived ? undefined : row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
-                        )
+                      row={row}
+                      variant="leastThrown"
+                      compact
+                      onOpenCard={
+                        onOpenBagGuide
+                          ? (disc) =>
+                              onOpenBagGuide(
+                                disc.id,
+                                disc.archived ? undefined : disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                              )
+                          : undefined
                       }
-                      className="w-full py-2 text-left flex items-center justify-between gap-2 text-xs hover:opacity-100 opacity-90 transition-opacity"
-                    >
-                      <span className="font-bold truncate">{row.disc.name}</span>
-                      <span className="font-mono-tabular text-[#FACC15] font-extrabold shrink-0">
-                        {row.totalHolesUsed}H
-                      </span>
-                    </button>
+                    />
                   ))}
                 </div>
               </div>
 
               {/* Toughest */}
               <div className="space-y-2 min-w-0 border-t-2 border-[#FF2E93] pt-2.5">
-                <div className="font-mono-tabular text-[11px] font-extrabold text-[#FF2E93] uppercase tracking-wider">
-                  ⚠️ Toughest Averages
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono-tabular text-[11px] font-extrabold text-[#FF2E93] uppercase tracking-wider">
+                    ⚠️ Toughest Averages
+                  </div>
+                  <span className="text-[10px] font-mono-tabular mini-muted-text">Tap ↻</span>
                 </div>
-                <div className="divide-y hud-hairline">
-                  {discTelemetry.leastFavorite.slice(0, 5).map((row) => (
-                    <button
+                <div className="space-y-2">
+                  {discTelemetry.leastFavorite.slice(0, 5).map((row, idx) => (
+                    <FlippableDiscStatTile
                       key={row.disc.id}
-                      type="button"
-                      onClick={() =>
-                        onOpenBagGuide &&
-                        onOpenBagGuide(
-                          row.disc.id,
-                          row.disc.archived ? undefined : row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
-                        )
+                      row={row}
+                      variant="toughest"
+                      rank={idx + 1}
+                      compact
+                      onOpenCard={
+                        onOpenBagGuide
+                          ? (disc) =>
+                              onOpenBagGuide(
+                                disc.id,
+                                disc.archived ? undefined : disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                              )
+                          : undefined
                       }
-                      className="w-full py-2 text-left flex items-center justify-between gap-2 text-xs hover:opacity-100 opacity-90 transition-opacity"
-                    >
-                      <span className="font-bold truncate">
-                        {row.disc.name}
-                        {row.disc.archived ? ' (Vault)' : ''}
-                      </span>
-                      <span className="font-mono-tabular text-[#FF2E93] font-extrabold shrink-0">
-                        {row.avgRelPar !== null
-                          ? row.avgRelPar > 0
-                            ? `+${row.avgRelPar}`
-                            : row.avgRelPar
-                          : '—'}
-                      </span>
-                    </button>
+                    />
                   ))}
                 </div>
               </div>
@@ -2489,173 +2500,127 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
               </div>
             </div>
 
-            {/* 4-Column Detailed Superlative Cards */}
+            {/* 4-Column Detailed Superlative Cards (Interactive 3D Flippable Thumbnail Mini-Tiles) */}
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
               {/* Favorites */}
-              <div className="p-3.5 rounded-xl bg-[#080B14] border border-[#39FF14]/50 space-y-2">
-                <div className="text-xs font-extrabold text-[#39FF14] uppercase">
-                  🏆 My Favorites (Best Scoring)
+              <div className="p-3.5 rounded-xl hud-stat-panel space-y-2.5 min-w-0" data-accent="lime">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-extrabold hud-panel-title uppercase">
+                    🏆 My Favorites (Best Scoring)
+                  </div>
+                  <span className="text-[10px] font-mono-tabular mini-muted-text">Tap ↻</span>
                 </div>
                 <div className="space-y-2">
                   {discTelemetry.favorites.slice(0, 6).map((row, idx) => (
-                    <div
+                    <FlippableDiscStatTile
                       key={row.disc.id}
-                      onClick={() =>
-                        onOpenBagGuide &&
-                        onOpenBagGuide(
-                          row.disc.id,
-                          row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
-                        )
+                      row={row}
+                      variant="favorites"
+                      rank={idx + 1}
+                      onOpenCard={
+                        onOpenBagGuide
+                          ? (disc) =>
+                              onOpenBagGuide(
+                                disc.id,
+                                disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                              )
+                          : undefined
                       }
-                      className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#39FF14] cursor-pointer space-y-0.5"
-                    >
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-white truncate">
-                          <span className="text-[#39FF14] font-mono-tabular mr-1">
-                            #{idx + 1}
-                          </span>
-                          {row.disc.weightGrams ? `${row.disc.weightGrams}g ` : ''}
-                          {row.disc.name}
-                        </span>
-                        <span className="font-mono-tabular font-extrabold text-[#39FF14] shrink-0">
-                          {row.birdies}★ ({row.birdieRate}%)
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between text-[10px] font-mono-tabular text-slate-400">
-                        <span>{row.topCourse}</span>
-                        <span>
-                          {row.totalHolesUsed}H · Avg{' '}
-                          {row.avgRelPar !== null
-                            ? row.avgRelPar > 0
-                              ? `+${row.avgRelPar}`
-                              : row.avgRelPar
-                            : '—'}
-                        </span>
-                      </div>
-                    </div>
+                    />
                   ))}
                 </div>
               </div>
 
               {/* Most Used */}
-              <div className="p-3.5 rounded-xl bg-[#080B14] border border-[#00F0FF]/50 space-y-2">
-                <div className="text-xs font-extrabold text-[#00F0FF] uppercase">
-                  🔥 Most Used Workhorses
+              <div className="p-3.5 rounded-xl hud-stat-panel space-y-2.5 min-w-0" data-accent="cyan">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-extrabold hud-panel-title uppercase">
+                    🔥 Most Used Workhorses
+                  </div>
+                  <span className="text-[10px] font-mono-tabular mini-muted-text">Tap ↻</span>
                 </div>
                 <div className="space-y-2">
                   {discTelemetry.mostUsed.map((row, idx) => (
-                    <div
+                    <FlippableDiscStatTile
                       key={row.disc.id}
-                      onClick={() =>
-                        onOpenBagGuide &&
-                        onOpenBagGuide(
-                          row.disc.id,
-                          row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
-                        )
+                      row={row}
+                      variant="mostUsed"
+                      rank={idx + 1}
+                      maxHolesForBar={Math.max(1, discTelemetry.mostUsed[0]?.totalHolesUsed || 1)}
+                      onOpenCard={
+                        onOpenBagGuide
+                          ? (disc) =>
+                              onOpenBagGuide(
+                                disc.id,
+                                disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                              )
+                          : undefined
                       }
-                      className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#00F0FF] cursor-pointer space-y-0.5"
-                    >
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-white truncate">
-                          <span className="text-[#00F0FF] font-mono-tabular mr-1">
-                            #{idx + 1}
-                          </span>
-                          {row.disc.weightGrams ? `${row.disc.weightGrams}g ` : ''}
-                          {row.disc.name}
-                        </span>
-                        <span className="font-mono-tabular font-extrabold text-[#00F0FF] shrink-0">
-                          {row.totalHolesUsed} Holes
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between text-[10px] font-mono-tabular text-slate-400">
-                        <span>
-                          {row.teeAndFairwayThrows} Tee · {row.puttAndApproachThrows}{' '}
-                          Putt/App
-                        </span>
-                        <span className="text-[#39FF14] font-bold">
-                          {row.birdies} Birdies
-                        </span>
-                      </div>
-                    </div>
+                    />
                   ))}
                 </div>
               </div>
 
               {/* Least Thrown */}
-              <div className="p-3.5 rounded-xl bg-[#080B14] border border-[#FACC15]/50 space-y-2">
-                <div className="text-xs font-extrabold text-[#FACC15] uppercase">
-                  🆕 Least Thrown (Newest / Specialty)
+              <div className="p-3.5 rounded-xl hud-stat-panel space-y-2.5 min-w-0" data-accent="yellow">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-extrabold hud-panel-title uppercase">
+                    🆕 Least Thrown (Newest / Specialty)
+                  </div>
+                  <span className="text-[10px] font-mono-tabular mini-muted-text">Tap ↻</span>
                 </div>
                 <div className="space-y-2">
                   {discTelemetry.leastThrown.map((row) => (
-                    <div
+                    <FlippableDiscStatTile
                       key={row.disc.id}
-                      onClick={() =>
-                        onOpenBagGuide &&
-                        onOpenBagGuide(
-                          row.disc.id,
-                          row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
-                        )
+                      row={row}
+                      variant="leastThrown"
+                      onOpenCard={
+                        onOpenBagGuide
+                          ? (disc) =>
+                              onOpenBagGuide(
+                                disc.id,
+                                disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                              )
+                          : undefined
                       }
-                      className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#FACC15] cursor-pointer flex items-center justify-between text-xs"
-                    >
-                      <div className="min-w-0">
-                        <div className="font-extrabold text-white truncate">
-                          {row.disc.weightGrams ? `${row.disc.weightGrams}g ` : ''}
-                          {row.disc.name}
-                        </div>
-                        <div className="text-[10px] text-slate-400 truncate">
-                          [{row.disc.speed}|{row.disc.glide}|{row.disc.turn}|{row.disc.fade}] ·{' '}
-                          {row.topCourse}
-                        </div>
-                      </div>
-                      <span className="font-mono-tabular font-extrabold text-[#FACC15] shrink-0">
-                        {row.totalHolesUsed}{' '}
-                        {row.totalHolesUsed === 1 ? 'Hole' : 'Holes'}
-                      </span>
-                    </div>
+                    />
                   ))}
                 </div>
               </div>
 
               {/* Least Favorite / Toughest */}
-              <div className="p-3.5 rounded-xl bg-[#080B14] border border-[#FF2E93]/50 space-y-2">
-                <div className="text-xs font-extrabold text-[#FF2E93] uppercase">
-                  ⚠️ Least Favorite / Toughest
+              <div className="p-3.5 rounded-xl hud-stat-panel space-y-2.5 min-w-0" data-accent="pink">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-extrabold hud-panel-title uppercase">
+                    ⚠️ Least Favorite / Toughest
+                  </div>
+                  <span className="text-[10px] font-mono-tabular mini-muted-text">Tap ↻</span>
                 </div>
                 <div className="space-y-2">
-                  {discTelemetry.leastFavorite.map((row) => (
-                    <div
-                      key={row.disc.id}
-                      onClick={() =>
-                        onOpenBagGuide &&
-                        onOpenBagGuide(
-                          row.disc.id,
-                          row.disc.ownerId === 'jack' ? 'jack' : 'jeffery'
-                        )
-                      }
-                      className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#FF2E93] cursor-pointer space-y-0.5"
-                    >
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-white truncate">
-                          {row.disc.weightGrams ? `${row.disc.weightGrams}g ` : ''}
-                          {row.disc.name}
-                          {row.disc.archived ? ' (Vault)' : ''}
-                        </span>
-                        <span className="font-mono-tabular font-extrabold text-[#FF2E93] shrink-0">
-                          Avg{' '}
-                          {row.avgRelPar !== null
-                            ? row.avgRelPar > 0
-                              ? `+${row.avgRelPar}`
-                              : row.avgRelPar
-                            : '—'}
-                        </span>
-                      </div>
-                      <p className="text-[10px] text-slate-300 leading-snug line-clamp-2">
-                        {row.commentaryVerdict}
-                      </p>
+                  {discTelemetry.leastFavorite.length === 0 ? (
+                    <div className="p-2.5 rounded-lg hud-info-callout text-xs">
+                      No thrown discs in this grouping have over-par history yet.
                     </div>
-                  ))}
+                  ) : (
+                    discTelemetry.leastFavorite.map((row, idx) => (
+                      <FlippableDiscStatTile
+                        key={row.disc.id}
+                        row={row}
+                        variant="toughest"
+                        rank={idx + 1}
+                        onOpenCard={
+                          onOpenBagGuide
+                            ? (disc) =>
+                                onOpenBagGuide(
+                                  disc.id,
+                                  disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                                )
+                            : undefined
+                        }
+                      />
+                    ))
+                  )}
                 </div>
               </div>
             </div>
@@ -2804,8 +2769,8 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
               const preset = LOADOUT_PRESETS[activePresetKey];
               return (
                 <>
-                  <div className="p-3.5 rounded-xl bg-[#080B14] border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
+                  <div className="p-3.5 rounded-xl bg-[#080B14] border border-slate-800 flex flex-col gap-2.5 min-w-0">
+                    <div className="min-w-0">
                       <div
                         className={`text-sm font-extrabold ${
                           activePresetKey === 'jack-discraft'
@@ -2817,49 +2782,33 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                       </div>
                       <p className="text-xs text-slate-300 mt-0.5">{preset.subtitle}</p>
                     </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#FACC15]/15 border border-[#FACC15]/40 text-[#FACC15] text-xs font-mono-tabular font-bold shrink-0">
+                    <div className="px-3 py-1.5 rounded-lg hud-info-callout text-[11px] font-mono-tabular font-bold leading-snug break-words">
                       {preset.reserveNote}
-                    </span>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {preset.discIds.map((slot, idx) => {
                       const d = bag.find((item) => item.id === slot.id);
                       if (!d) return null;
-                      const cardImg = getDiscCardImageUrl(d);
 
                       return (
-                        <div
+                        <FlippableLoadoutTile
                           key={slot.id}
-                          onClick={() =>
-                            onOpenBagGuide &&
-                            onOpenBagGuide(
-                              d.id,
-                              d.ownerId === 'jack' ? 'jack' : 'jeffery'
-                            )
+                          disc={d}
+                          slotLabel={`Slot #${idx + 1}`}
+                          roleText={slot.role}
+                          accent={activePresetKey === 'jack-discraft' ? 'cyan' : 'lime'}
+                          onOpenCard={
+                            onOpenBagGuide
+                              ? (disc) =>
+                                  onOpenBagGuide(
+                                    disc.id,
+                                    disc.ownerId === 'jack' ? 'jack' : 'jeffery'
+                                  )
+                              : undefined
                           }
-                          className="p-3 rounded-xl bg-[#080B14] border border-slate-800 hover:border-[#00F0FF] cursor-pointer transition-all flex items-center gap-3"
-                        >
-                          {cardImg && (
-                            <img
-                              src={cardImg}
-                              alt={d.name}
-                              className="w-12 h-16 object-cover rounded-lg border border-slate-700 shrink-0"
-                            />
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <div className="text-[10px] font-mono-tabular font-bold text-[#00F0FF]">
-                              Slot #{idx + 1} · [{d.speed}|{d.glide}|{d.turn}|{d.fade}]
-                            </div>
-                            <div className="text-sm font-extrabold text-white truncate">
-                              {d.weightGrams ? `${d.weightGrams}g ` : ''}
-                              {d.name}
-                            </div>
-                            <div className="text-[11px] text-slate-300 leading-tight mt-0.5">
-                              {slot.role}
-                            </div>
-                          </div>
-                        </div>
+                        />
                       );
                     })}
                   </div>
@@ -2873,7 +2822,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                             ⚡ {p2.name}’s 3-Disc Discraft Active Lineup (Order #277696)
                           </div>
                           <p className="text-xs text-slate-400">
-                            {p2.name}’s core Putter, Midrange, and Fairway Driver trio (click any card to inspect or flip).
+                            {p2.name}’s core Putter, Midrange, and Fairway Driver trio (tap any tile to flip ↻ for its role).
                           </p>
                         </div>
                         <button
@@ -2889,36 +2838,20 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                         {JACK_DISCRAFT_SLOTS.map((slot, idx) => {
                           const d = bag.find((item) => item.id === slot.id);
                           if (!d) return null;
-                          const cardImg = getDiscCardImageUrl(d);
 
                           return (
-                            <div
+                            <FlippableLoadoutTile
                               key={slot.id}
-                              onClick={() =>
-                                onOpenBagGuide && onOpenBagGuide(d.id, 'jack')
+                              disc={d}
+                              slotLabel={`Jack Slot #${idx + 1}`}
+                              roleText={slot.role}
+                              accent="cyan"
+                              onOpenCard={
+                                onOpenBagGuide
+                                  ? (disc) => onOpenBagGuide(disc.id, 'jack')
+                                  : undefined
                               }
-                              className="p-3 rounded-xl bg-[#080B14] border border-[#00F0FF]/50 hover:border-[#39FF14] cursor-pointer transition-all flex items-center gap-3"
-                            >
-                              {cardImg && (
-                                <img
-                                  src={cardImg}
-                                  alt={d.name}
-                                  className="w-12 h-16 object-cover rounded-lg border border-slate-700 shrink-0"
-                                />
-                              )}
-                              <div className="min-w-0 flex-1">
-                                <div className="text-[10px] font-mono-tabular font-bold text-[#00F0FF]">
-                                  Jack Slot #{idx + 1} · [{d.speed}|{d.glide}|{d.turn}|{d.fade}]
-                                </div>
-                                <div className="text-sm font-extrabold text-white truncate">
-                                  {d.weightGrams ? `${d.weightGrams}g ` : ''}
-                                  {d.name}
-                                </div>
-                                <div className="text-[11px] text-slate-300 leading-tight mt-0.5">
-                                  {slot.role}
-                                </div>
-                              </div>
-                            </div>
+                            />
                           );
                         })}
                       </div>

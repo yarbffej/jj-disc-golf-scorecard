@@ -20,6 +20,7 @@ import {
   formatRelativePar
 } from '../utils/analytics';
 import { FlightReadoutBar } from './TacticalRangefinderWidgets';
+import { FlippableDiscStatTile } from './FlippableMiniTiles';
 
 interface CoursesAndBagViewProps {
   courses: CourseTemplate[];
@@ -620,7 +621,7 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
             </span>
             {(
               [
-                { id: 'jeffery', label: `🍬 Cotton Candy + 3 (${jefferyDiscs.length})`, activeCls: 'bg-[#FF5722] text-white border-[#FF5722]' },
+                { id: 'jeffery', label: `🍬 Cotton Candy (${jefferyDiscs.length})`, activeCls: 'bg-[#FF5722] text-slate-950 border-[#FF5722]' },
                 { id: 'archived', label: `📦 Backup / Vault (${archivedDiscs.length})`, activeCls: 'bg-amber-400 text-slate-950 border-amber-400' },
                 { id: 'jeffery_all', label: `🏆 All Jeffery (${jefferyAllDiscs.length})`, activeCls: 'bg-[#00F0FF] text-slate-950 border-[#00F0FF]' },
                 { id: 'jack', label: `Jack’s Discraft (${jackDiscs.length})`, activeCls: 'bg-[#CCFF00] text-slate-950 border-[#CCFF00]' },
@@ -643,243 +644,131 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
           </div>
         </div>
 
-        {/* 4-Column Superlative Cards */}
+        {/* 4-Column Superlative Cards (Interactive 3D Flippable Thumbnail Mini-Tiles) */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
           {/* 1. FAVORITES (BEST SCORING & GO-TO CONFIDENCE) */}
-          <div className="min-w-0 overflow-hidden p-3.5 rounded-xl bg-[#080B14] border border-[#39FF14]/50 space-y-2.5">
+          <div className="min-w-0 overflow-hidden p-3.5 rounded-xl hud-stat-panel space-y-2.5" data-accent="lime">
             <div>
-              <div className="text-xs font-extrabold text-[#39FF14] uppercase tracking-wider">
-                🏆 My Favorites ({bagOwnerFilter === 'archived' ? 'Vault' : bagOwnerFilter === 'jack' ? 'Jack' : bagOwnerFilter === 'jeffery_all' ? 'All Career' : bagOwnerFilter === 'all' ? 'Combined' : 'Main Bag'})
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-extrabold hud-panel-title uppercase tracking-wider">
+                  🏆 My Favorites ({bagOwnerFilter === 'archived' ? 'Vault' : bagOwnerFilter === 'jack' ? 'Jack' : bagOwnerFilter === 'jeffery_all' ? 'All Career' : bagOwnerFilter === 'all' ? 'Combined' : 'Main Bag'})
+                </div>
+                <span className="text-[10px] font-mono-tabular mini-muted-text shrink-0">Tap ↻</span>
               </div>
-              <p className="text-[11px] text-slate-400">
-                Best birdie/par rate &amp; go-to confidence in this card grouping
+              <p className="text-[11px] mini-muted-text">
+                Best birdie/par rate &amp; go-to confidence
               </p>
             </div>
             <div className="space-y-2">
               {discTelemetry.favorites.slice(0, 6).map((row, idx) => (
-                <div
+                <FlippableDiscStatTile
                   key={row.disc.id}
-                  onClick={() => {
-                    setLightboxDisc(row.disc);
+                  row={row}
+                  variant="favorites"
+                  rank={idx + 1}
+                  onOpenCard={(disc) => {
+                    setLightboxDisc(disc);
                     setLightboxFlipped(false);
                   }}
-                  className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#39FF14] cursor-pointer transition-colors flex items-center justify-between gap-2"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-mono-tabular font-extrabold text-[#39FF14]">
-                        #{idx + 1}
-                      </span>
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: row.disc.colorHex }}
-                      />
-                      <span className="text-xs font-extrabold text-white truncate">
-                        {row.disc.weightGrams ? `${row.disc.weightGrams}g ` : ''}
-                        {row.disc.name}
-                      </span>
-                    </div>
-                    <div className="text-[10px] text-slate-400 truncate mt-0.5">
-                      {row.totalHolesUsed > 0
-                        ? `${row.topCourse} · ${row.parOrBetterRate}% Par or Better`
-                        : `[${row.disc.speed}|${row.disc.glide}|${row.disc.turn}|${row.disc.fade}] · Go-To Mold Slot`}
-                    </div>
-                  </div>
-                  <div className="text-right font-mono-tabular shrink-0">
-                    {row.totalHolesUsed > 0 ? (
-                      <>
-                        <div className="text-xs font-extrabold text-[#39FF14]">
-                          {row.birdies} Birdies ({row.birdieRate}%)
-                        </div>
-                        <div className="text-[10px] text-slate-300">
-                          {row.totalHolesUsed}H · Avg{' '}
-                          {row.avgRelPar !== null
-                            ? row.avgRelPar > 0
-                              ? `+${row.avgRelPar}`
-                              : row.avgRelPar
-                            : '—'}
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="text-[11px] font-extrabold text-[#FACC15]">
-                          New Card
-                        </div>
-                        <div className="text-[10px] text-slate-400">0H Logged</div>
-                      </>
-                    )}
-                  </div>
-                </div>
+                />
               ))}
             </div>
           </div>
 
           {/* 2. MOST USED WORKHORSES */}
-          <div className="min-w-0 overflow-hidden p-3.5 rounded-xl bg-[#080B14] border border-[#00F0FF]/50 space-y-2.5">
+          <div className="min-w-0 overflow-hidden p-3.5 rounded-xl hud-stat-panel space-y-2.5" data-accent="cyan">
             <div>
-              <div className="text-xs font-extrabold text-[#00F0FF] uppercase tracking-wider">
-                🔥 Most Used Workhorses
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-extrabold hud-panel-title uppercase tracking-wider">
+                  🔥 Most Used Workhorses
+                </div>
+                <span className="text-[10px] font-mono-tabular mini-muted-text shrink-0">Tap ↻</span>
               </div>
-              <p className="text-[11px] text-slate-400">
-                Ranked by total holes thrown (tee drives, approaches &amp; putts)
+              <p className="text-[11px] mini-muted-text">
+                Ranked by total holes thrown (tee, approach &amp; putt)
               </p>
             </div>
             <div className="space-y-2">
-              {discTelemetry.mostUsed.map((row, idx) => {
-                const maxHoles = Math.max(
-                  1,
-                  discTelemetry.mostUsed[0]?.totalHolesUsed || 1
-                );
-                const pct = Math.max(
-                  10,
-                  Math.round((row.totalHolesUsed / maxHoles) * 100)
-                );
-                return (
-                  <div
-                    key={row.disc.id}
-                    onClick={() => {
-                      setLightboxDisc(row.disc);
-                      setLightboxFlipped(false);
-                    }}
-                    className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#00F0FF] cursor-pointer transition-colors space-y-1"
-                  >
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-white truncate">
-                        <span className="text-[#00F0FF] font-mono-tabular mr-1">
-                          #{idx + 1}
-                        </span>
-                        {row.disc.weightGrams ? `${row.disc.weightGrams}g ` : ''}
-                        {row.disc.name}
-                      </span>
-                      <span className="font-mono-tabular font-extrabold text-[#00F0FF] shrink-0">
-                        {row.totalHolesUsed} Holes
-                      </span>
-                    </div>
-                    <div className="w-full h-1.5 rounded-full bg-[#080B14] overflow-hidden">
-                      <div
-                        style={{ width: `${pct}%` }}
-                        className="h-full bg-[#00F0FF] rounded-full"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between text-[10px] font-mono-tabular text-slate-400">
-                      <span>
-                        {row.teeAndFairwayThrows} Tee/Fairway · {row.puttAndApproachThrows}{' '}
-                        Putt/App
-                      </span>
-                      <span className="text-[#39FF14] font-bold">
-                        {row.birdies} ★ Birdies
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
+              {discTelemetry.mostUsed.map((row, idx) => (
+                <FlippableDiscStatTile
+                  key={row.disc.id}
+                  row={row}
+                  variant="mostUsed"
+                  rank={idx + 1}
+                  maxHolesForBar={Math.max(1, discTelemetry.mostUsed[0]?.totalHolesUsed || 1)}
+                  onOpenCard={(disc) => {
+                    setLightboxDisc(disc);
+                    setLightboxFlipped(false);
+                  }}
+                />
+              ))}
             </div>
           </div>
 
           {/* 3. LEAST THROWN / NEWEST ADDITIONS */}
-          <div className="min-w-0 overflow-hidden p-3.5 rounded-xl bg-[#080B14] border border-[#FACC15]/50 space-y-2.5">
+          <div className="min-w-0 overflow-hidden p-3.5 rounded-xl hud-stat-panel space-y-2.5" data-accent="yellow">
             <div>
-              <div className="text-xs font-extrabold text-[#FACC15] uppercase tracking-wider">
-                🆕 Least Thrown ({bagOwnerFilter === 'archived' ? 'Vault' : 'Newest / Specialty'})
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-extrabold hud-panel-title uppercase tracking-wider">
+                  🆕 Least Thrown ({bagOwnerFilter === 'archived' ? 'Vault' : 'Newest / Specialty'})
+                </div>
+                <span className="text-[10px] font-mono-tabular mini-muted-text shrink-0">Tap ↻</span>
               </div>
-              <p className="text-[11px] text-slate-400">
-                Discs in this grouping with the fewest logged holes so far
+              <p className="text-[11px] mini-muted-text">
+                Discs with the fewest logged holes so far
               </p>
             </div>
             <div className="space-y-2">
               {discTelemetry.leastThrown.map((row) => (
-                <div
+                <FlippableDiscStatTile
                   key={row.disc.id}
-                  onClick={() => {
-                    setLightboxDisc(row.disc);
+                  row={row}
+                  variant="leastThrown"
+                  onOpenCard={(disc) => {
+                    setLightboxDisc(disc);
                     setLightboxFlipped(false);
                   }}
-                  className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#FACC15] cursor-pointer transition-colors flex items-center justify-between gap-2"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: row.disc.colorHex }}
-                      />
-                      <span className="text-xs font-extrabold text-white truncate">
-                        {row.disc.weightGrams ? `${row.disc.weightGrams}g ` : ''}
-                        {row.disc.name}
-                      </span>
-                    </div>
-                    <div className="text-[10px] text-slate-400 truncate mt-0.5">
-                      [{row.disc.speed}|{row.disc.glide}|{row.disc.turn}|{row.disc.fade}] ·{' '}
-                      {row.topCourse}
-                    </div>
-                  </div>
-                  <div className="text-right font-mono-tabular shrink-0">
-                    <div className="text-xs font-extrabold text-[#FACC15]">
-                      {row.totalHolesUsed}{' '}
-                      {row.totalHolesUsed === 1 ? 'Hole' : 'Holes'}
-                    </div>
-                    <div className="text-[10px] text-slate-400">
-                      {row.birdies > 0 ? `${row.birdies} ★ Birdie` : 'Specialty / New'}
-                    </div>
-                  </div>
-                </div>
+                />
               ))}
             </div>
           </div>
 
           {/* 4. WORST FAVORITES / TOUGHEST IN GROUPING */}
-          <div className="min-w-0 overflow-hidden p-3.5 rounded-xl bg-[#080B14] border border-[#FF2E93]/50 space-y-2.5">
+          <div className="min-w-0 overflow-hidden p-3.5 rounded-xl hud-stat-panel space-y-2.5" data-accent="pink">
             <div>
-              <div className="text-xs font-extrabold text-[#FF2E93] uppercase tracking-wider">
-                ⚠️ Worst Favorites / Toughest
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-extrabold hud-panel-title uppercase tracking-wider">
+                  ⚠️ Worst Favorites / Toughest
+                </div>
+                <span className="text-[10px] font-mono-tabular mini-muted-text shrink-0">Tap ↻</span>
               </div>
-              <p className="text-[11px] text-slate-400">
-                Highest strokes over par or touchiest flight in this card grouping
+              <p className="text-[11px] mini-muted-text">
+                Highest strokes over par or touchiest flight
               </p>
             </div>
             <div className="space-y-2">
               {discTelemetry.leastFavorite.length === 0 ? (
-                <div className="p-2.5 rounded-lg bg-[#111629] border border-slate-800 text-xs text-slate-400">
+                <div className="p-2.5 rounded-lg hud-info-callout text-xs">
                   No thrown discs in this grouping have over-par history yet.
                 </div>
               ) : (
                 discTelemetry.leastFavorite.map((row, idx) => (
-                  <div
+                  <FlippableDiscStatTile
                     key={row.disc.id}
-                    onClick={() => {
-                      setLightboxDisc(row.disc);
+                    row={row}
+                    variant="toughest"
+                    rank={idx + 1}
+                    onOpenCard={(disc) => {
+                      setLightboxDisc(disc);
                       setLightboxFlipped(false);
                     }}
-                    className="p-2 rounded-lg bg-[#111629] border border-slate-800 hover:border-[#FF2E93] cursor-pointer transition-colors space-y-1"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold text-white truncate">
-                        <span className="text-[#FF2E93] font-mono-tabular mr-1">
-                          #{idx + 1}
-                        </span>
-                        {row.disc.weightGrams ? `${row.disc.weightGrams}g ` : ''}
-                        {row.disc.name}
-                        {row.disc.archived ? ' (Vault)' : ''}
-                      </span>
-                      <span className="text-xs font-mono-tabular font-extrabold text-[#FF2E93] shrink-0">
-                        Avg{' '}
-                        {row.avgRelPar !== null
-                          ? row.avgRelPar > 0
-                            ? `+${row.avgRelPar}`
-                            : row.avgRelPar
-                          : '—'}{' '}
-                        ({row.totalHolesUsed}H)
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-slate-300 leading-snug line-clamp-2">
-                      {row.commentaryVerdict}
-                    </p>
-                  </div>
+                  />
                 ))
               )}
               {unthrownCountInGroup > 0 && (
-                <div className="p-2 rounded-lg bg-[#0B1020] border border-dashed border-slate-700 text-[10px] text-slate-400 leading-snug">
-                  💡 {unthrownCountInGroup} newly arrived Cotton Candy{' '}
-                  {unthrownCountInGroup === 1 ? 'card (in-hand 11/18!) has' : 'cards (in-hand 11/18!) have'} 0 holes logged so far and will auto-rank here once thrown.
+                <div className="p-2.5 rounded-lg hud-info-callout text-[10.5px] leading-snug">
+                  💡 {unthrownCountInGroup} active{' '}
+                  {unthrownCountInGroup === 1 ? 'disc has' : 'discs have'} 0 holes logged so far (e.g., newly ordered cards) and will auto-rank here once thrown.
                 </div>
               )}
             </div>
