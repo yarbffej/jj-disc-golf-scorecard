@@ -533,6 +533,7 @@ export function mergeRoundHistories(
       const isSingleCanonicalDayCourse =
         (canonicalDateCourseCounts.get(dcKey) || 0) === 1 &&
         ((canonical.totalHoles || canonical.holes.length) >= 18 ||
+          canonical.date === '2026-11-29' ||
           canonical.date === '2026-11-27' ||
           canonical.date === '2026-11-25' ||
           canonical.date === '2026-11-23' ||

@@ -11490,6 +11490,327 @@ Hole-by-Hole Recap:
   ]
 };
 
+const ROUND_2026_11_29_CAL_TRAIL: HistoricalRound = {
+  id: 1795989240000,
+  courseName: 'California Trail MS',
+  totalHoles: 9,
+  date: '2026-11-29',
+  duration: '00:58:00',
+  par: 29,
+  weather: '42–43°F Golden Hour · Windy',
+  windCondition: 'cross_lr',
+  gameMode: 'stroke',
+  notes:
+    '🌅 GOLDEN HOUR WIND BATTLE AT CALIFORNIA TRAIL MS (1st Cotton Candy Bag Round Here · 42–43°F, Gusty Wind) — Jeffery 36 (+7 · 3 Pars: H1, H3 & 1st-Ever Cal Trail Par 4 on 467ft H8!) vs Jack 49 (+20 · Beat his 10/29 H8 6 with a 5 & toughed out freezing windy fingers to finish all 9!). "Wraithing it all day!" — Halo Wraith powered H3 Par, 467ft H8 Par 4, & 200+ ft wind lasers; Glow Leopard3 laced H1 Par in L→R crosswind; Proto Glow Mako3 hip-twist dart parked H2 4–5ft; Halloween Star Sync parked H9 from 30ft to 4ft!',
+  roundTranscript: `California Trail MS — Golden Hour Return (2026-11-29 · 3:54 PM · 42–43°F, Gusty Wind · 9 Holes · Par 29 · 2,990 ft) — Jeffery 36 (+7 · 3 Pars: H1, H3, H8!) vs Jack 49 (+20 · +4 above 10/29 calm-wind 45).
+First round back at California Trail MS with the Cotton Candy bag — played the "golden hour" before the 4:57 PM sunset in chilly 42–43°F wind! Huge props to Jack for toughing out cold windy fingers to finish the closing Par 4s.
+🚀 BREAKOUT DISCS OF THE DAY:
+- Halo Wraith ("Wraithing it all day!"): Trusted workhorse off the tee on H2–H6, H8 & H9 — powered H3 Hilltop Par 3, cut 200+ ft through H4 wind, bombed halfway down 467ft H8 for Jeffery's 1st-ever Cal Trail Par 4, and dialed its dependable left finish on 532ft H9 ("Getting to know the Wraith — definitely goes left, luckily aimed right!").
+- Glow Leopard3 + XT Glow Nova: Opened with a crisp L→R wind fade on 227ft H1 to ~40 ft + Nova birdie run ("thought it was going in, couple feet shy!") for an opening Par 3!
+- Proto Glow Mako3: Hip-rotation breakthrough on H2 ("Awesome throw with the Mako3 — you swing your hip first, that'll even pull your arm through!") parked 4–5 ft from the basket!
+- Halloween Star Sync: Clutch 30-ft windy approach on H9 parked 4 ft left of the pin!
+Hole-by-Hole Recap:
+- H1 (227ft, Par 3 · L→R Crosswind): Jeffery 3 (★ PAR!) | Jack 4. Glow Leopard3 rode the L→R wind with a clean left fade to ~40 ft + XT Glow Nova birdie bid a couple feet shy → opening Par 3!
+- H2 (280ft, Par 3 · Tailwind): Jeffery 4 | Jack 5. Halo Wraith tailwind drive (~150 ft, "Look at that glide!") + Proto Glow Mako3 hip-twist dart to 4–5 ft; hit top of basket in the wind for 4. Jack drained a tough 10-footer for 5!
+- H3 (238ft, Par 3 · Hilltop): Jeffery 3 (★ PAR!) | Jack 5. Halo Wraith hyzer up to the blind hilltop + tricky downhill Nova/Sync touch save ("Can't believe I got a par again!").
+- H4 (291ft, Par 3 · Windy): Jeffery 4 | Jack 5. Basket fixed since 10/29! Halo Wraith cut 200+ ft through the wind + Halloween Star Sync to 15 ft left; hit top band for 4.
+- H5 (336ft, Par 3 · Windy): Jeffery 4 | Jack 5. ~200 ft Halo Wraith drive + Pink DX Alien skip approach; missed par bid by 2 ft on the low basket for 4.
+- H6 (352ft, Par 3 · Windy): Jeffery 5 | Jack 6. Halo Wraith tee + Proto Glow Mako3 hung nose-up in the wind + Halloween Star Sync hit a tree + upshot & made 5-footer for 5.
+- H7 (267ft, Par 3 · Headwind): Jeffery 4 | Jack 5. Star Rollo headwind roller test ("Roll, roll, roll — decent!") + Pink DX Alien run (almost went in, slid past!) + wind putt miss for 4.
+- H8 (467ft, Par 4 · Golden Hour): Jeffery 4 (★ 1ST CAL TRAIL PAR 4!) | Jack 5 (Beat 10/29 H8 6!). Halo Wraith bombed halfway down the 467ft fairway + up close in two ("If I don't par this, something's wrong with me!") + XT Glow Nova putt → Par 4!
+- H9 (532ft, Par 4 · Sunset Finale): Jeffery 5 | Jack 9. Halo Wraith ×2 ("Wraithing it all day!") + Halloween Star Sync from 30 ft parked 4 ft left for Bogey 5 (36 / +7). Jack battled through a 9 to finish 49 (+20 — 4 above his calm-wind 10/29 round!).`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 36 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 49 }
+  ],
+  holes: [
+    {
+      number: 1,
+      par: 3,
+      distance: 227,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ OPENING PAR 3 (227 FT · L→R WIND)! Cotton Candy Glow Leopard3 rode left-to-right crosswind with a perfect fade back left to ~40 ft + XT Glow Nova birdie run ("thought it was going in, couple feet shy!") → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-glow-leopard3',
+          discUsed: 'Glow Leopard3',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C2',
+          puttDistanceFeet: 40,
+          voiceNote:
+            '★ Glow Leopard3 L→R wind fade to ~40 ft + XT Glow Nova birdie bid couple feet shy for Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-glow-leopard3' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          scenarioUsed: 'cross_lr',
+          voiceNote: 'Solid opener Bogey 4 in chilly L→R crosswind'
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 280,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        'Halo Wraith tailwind glide (~150 ft) + Proto Glow Mako3 hip-rotation dart parked 4–5 ft ("Awesome throw with the Mako3 — swing your hip first!"); hit top band in wind for 4. Jack drained a clutch 10-footer for 5!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'tailwind',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 5,
+          voiceNote:
+            'Halo Wraith tailwind drive + Proto Glow Mako3 hip-twist park to 4–5 ft (top-band wind miss!) for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-proto-glow-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          scenarioUsed: 'tailwind',
+          puttDistance: 'C1',
+          puttDistanceFeet: 10,
+          voiceNote: 'Drained a tough 10-ft windy putt for 5 ("Good job, man — ten footers are tough!")'
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 238,
+      scores: { jeffery: 3, jack: 5 },
+      voiceTranscript:
+        '★ HILLTOP PAR 3 (238 FT)! Halo Wraith hyzer up toward the blind hilltop pin + scary downhill touch save ("Can\'t believe I got a par again!") for 2nd Par in 3 holes!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote:
+            '★ Halo Wraith hyzer up hilltop + XT Glow Nova / Halloween Star Sync touch save for Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'cross_lr',
+          voiceNote: 'Battled uphill wind for 5'
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 291,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        'Basket fixed since last visit! Halo Wraith cut 200+ ft cleanly through the wind + Halloween Star Sync approach to 15 ft left; grazed top of basket in wind for 4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'headwind',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 15,
+          voiceNote:
+            'Halo Wraith cut 200+ ft through wind + Halloween Star Sync 15 ft left (hit top band!) for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'headwind',
+          voiceNote: 'Steady 5 into windy 291ft fairway'
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 336,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        'Halo Wraith ~200 ft tee drive ("Great shot — maybe 200!") + Pink DX Alien skip upshot on the low basket; missed par putt by 2 feet for Bogey 4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote:
+            'Halo Wraith ~200 ft drive + Pink DX Alien skip approach (missed par bid by 2 ft) for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-dx-alien' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'cross_lr',
+          voiceNote: 'Finished 336ft Par 3 with a 5'
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 352,
+      scores: { jeffery: 5, jack: 6 },
+      voiceTranscript:
+        'Halo Wraith tee + Proto Glow Mako3 hung nose-up in wind ("That hung out up in the air!") + Halloween Star Sync clipped a tree + upshot & sank 5-footer for 5.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'headwind',
+          puttDistance: 'C1',
+          puttDistanceFeet: 5,
+          voiceNote:
+            'Halo Wraith tee + Proto Glow Mako3 nose-up wind hang + Halloween Star Sync tree hit + drained 5-footer for 5',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'fairway', discId: 'innova-proto-glow-mako3' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'headwind',
+          voiceNote: 'Battled long 352ft windy hole for 6'
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 267,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        'Star Rollo headwind roller test ("Roll, roll, roll — decent!") + Pink DX Alien approach almost went in (slid long past pin!) + windy putt miss for 4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'headwind',
+          puttDistance: 'C1',
+          voiceNote:
+            'Star Rollo headwind roller + Pink DX Alien run (almost went in, slid past!) + wind putt for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-dx-alien' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'headwind',
+          voiceNote: 'Toughed out cold fingers & gusty headwind for 5 — stayed strong for closing Par 4s!'
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 4,
+      distance: 467,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        '★ 1ST-EVER CAL TRAIL PAR 4 (467 FT)! Halo Wraith bombed halfway down the fairway ("That was a long one!") + got up close in two + XT Glow Nova putt → Par 4! Jack also beat his 10/29 H8 score with a 5!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote:
+            '★ Halo Wraith halfway bomb + up close in 2 + XT Glow Nova putt for 1st-ever Cal Trail Par 4!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'fairway', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'cross_lr',
+          voiceNote: '★ Beat his 10/29 H8 6 by a stroke with a gutsy 5 on 467ft Par 4!'
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 4,
+      distance: 532,
+      scores: { jeffery: 5, jack: 9 },
+      voiceTranscript:
+        'Golden Hour 532ft Finale! Halo Wraith ×2 ("Wraithing it all day! Getting to know the Wraith — definitely goes left, luckily aimed right") + Halloween Star Sync from 30 ft parked 4 ft left → Bogey 5 (36 / +7). Jack toughed out 9 to finish 49 (+20)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 4,
+          voiceNote:
+            'Halo Wraith ×2 ("getting to know the Wraith!") + Halloween Star Sync 30-ft park to 4 ft left for 5',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'fairway', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'cross_lr',
+          voiceNote: 'Fought through cold wind on 532ft monster Par 4 for 9 (49 total, +4 above 10/29 calm round)'
+        }
+      }
+    }
+  ]
+};
+
 const ROUND_2026_11_27_MIZE: HistoricalRound = {
   id: 1795809970733,
   courseName: 'Mize Elementary',
@@ -12272,6 +12593,7 @@ export const INITIAL_USER_EXPORT: AppExportPayload = {
   version: 'v118',
   exportDate: '2026-11-28T00:25:00.000Z',
   history: [
+    ROUND_2026_11_29_CAL_TRAIL,
     ROUND_2026_11_27_MIZE,
     ROUND_2026_11_26_BACKYARD_2,
     ROUND_2026_11_26_BACKYARD_1,
@@ -12307,6 +12629,7 @@ export const INITIAL_USER_EXPORT: AppExportPayload = {
     ROUND_2026_10_25_MIZE,
     ...(typedV65.history || []).filter(
       (r) =>
+        r.id !== ROUND_2026_11_29_CAL_TRAIL.id &&
         r.id !== ROUND_2026_11_27_MIZE.id &&
         r.id !== ROUND_2026_11_26_BACKYARD_2.id &&
         r.id !== ROUND_2026_11_26_BACKYARD_1.id &&

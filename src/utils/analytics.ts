@@ -686,6 +686,16 @@ export const DEFAULT_VERIFIED_HOLE_PICKS: Record<string, string> = {
   'jacks_backyard:7': 'innova-proto-glow-mako3',
   'jacks_backyard:8': 'innova-proto-glow-mako3',
   'jacks_backyard:9': 'innova-sugar-star-rollo',
+  // California Trail MS (9H · Par 29 · 2,990 ft · 11/29 Golden Hour Cotton Candy Proof!)
+  'caltrail:1': 'innova-glow-leopard3',
+  'caltrail:2': 'innova-halo-wraith',
+  'caltrail:3': 'innova-halo-wraith',
+  'caltrail:4': 'innova-halo-wraith',
+  'caltrail:5': 'innova-halo-wraith',
+  'caltrail:6': 'innova-halo-wraith',
+  'caltrail:7': 'innova-sugar-star-rollo',
+  'caltrail:8': 'innova-halo-wraith',
+  'caltrail:9': 'innova-halo-wraith',
   // Cedar Ridge — Young Pup (All Short Pins · 18H · Par 54 · 4,185 ft)
   'cedar_ridge_short:1': 'innova-sugar-star-roadrunner',
   'cedar_ridge_short:2': 'innova-sugar-star-roadrunner',
@@ -3931,7 +3941,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-roc3':
     '🏆 #1 Birdie-Rate Midrange! Money right-to-left hyzer finish on Sar-Ko H4/H5/H7 & Art Nine H5—including 11/13 H4 Birdie 2 while dialing the straight pull-through tee-kettle low cue!',
   'innova-halloween-sync':
-    '🎃 Brand-New Halloween Edition Hot Pink Star Sync [3|3|0|1] — 2/2 Pars (0.00 avg!) in its 11/23 Black Hoof debut (threaded H13 trees grazing basket top + drained H10 Par)!',
+    '🎃 Halloween Hot Pink Star Sync [3|3|0|1] — Parked Cal Trail H9 from 30ft to 4ft in wind (11/29!), hit pin on Mize H6 (11/27), & went 2/2 Pars in 11/23 Black Hoof debut!',
   'innova-hot-pink-archangel':
     '🪽 Brand-New Hot Pink DX Archangel [8|6|-4|1] — BACK IN THE BAG on 11/23 Black Hoof H2! Succeeds your vaulted 8-Birdie Royal Blue Archangel!',
   'innova-star-mirage':
@@ -3993,7 +4003,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-sugar-star-rollo':
     '🏆 #1 COTTON CANDY MVP [5|6|-4|1]!! Threaded tiniest tree gap on 278ft Heritage H11 Par (11/25!) + Black Hoof H17 Birdie 2 ("IT DID IT!! Rollo is my disc!") & 4 Pars!',
   'innova-glow-leopard3':
-    '🍬 Cotton Candy Color Glow Fairway [7|5|-2|1] — Pin-high closer on Heritage Park H18 (sealing 33 Back 9!) + Black Hoof H3/H6 hip-rotation skip carries!',
+    '🍬 Cotton Candy Color Glow Fairway [7|5|-2|1] — Laced Cal Trail H1 227ft L→R crosswind Par 3 (11/29!) + Heritage H18 closer & Black Hoof H3/H6 skips!',
   'innova-glow-teebird':
     '🏆 Breakout Cotton Candy Fairway [7|5|0|2]! Striped a snake S-glide on 315ft Black Hoof H5 for Monster Par 3 (11/23 65 PB tie!) + Heritage H5 & SMP H1!',
   'innova-sugar-star-roadrunner':
@@ -4001,7 +4011,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-luster-firebird':
     '🏆 75% PAR+ BREAKOUT (3/4 Pars)! Clutched 324ft Mize H7 Par (11/27: "Great job, Firebird!") + 304ft Heritage H2 Par (11/25) + 302ft SMP H8 Par (11/22)!',
   'innova-halo-wraith':
-    '🚀 11/27 Mize Breakout [11|5|-1|3]! Powered Mize H2 & H5 Pars + Bonus H1 18ft park ("Best ever thrown! Learning the Wraith!") + Heritage H7/H9!',
+    '🚀 "WRAITHING IT ALL DAY!" [11|5|-1|3] — Powered Cal Trail H3 Hilltop Par & 1st-ever 467ft H8 Par 4 in 42°F wind (11/29!) + Mize H2 & H5 Pars & 18ft Bonus H1 park (11/27)!',
   'innova-halo-destroyer':
     '🚀 OFFICIAL 11/25 DEBUT (17/17 ACTIVE BAG LOGGED!!) — Pulled on 323ft Heritage Park H7 ("Beauty! Totally right angle!") to complete 100% of your active bag!',
   'discraft-roach':
