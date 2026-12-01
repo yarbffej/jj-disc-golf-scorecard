@@ -675,22 +675,57 @@ export function mergeDiscBags(
     const winner = candidateTime >= existingTime ? d : existing;
     const loser = winner === d ? existing : d;
 
-    // v114 Cutover (2026-11-23T22:20:00Z): Old Star Sync & Royal Blue DX Archangel moved cleanly to
-    // Backup Vault and replaced in the 17-disc Main Bag by Halloween Star Sync & Hot Pink Archangel.
+    // Explicit archive/restore timestamps (`archivedAt`) ALWAYS take precedence over generic
+    // `updatedAt` timestamps so an untouched copy from another device never un-archives a disc!
+    const existingArchiveTs = existing.archivedAt || 0;
+    const candidateArchiveTs = d.archivedAt || 0;
+    const maxExplicitArchiveTs = Math.max(existingArchiveTs, candidateArchiveTs);
+
+    // v114 Cutover (2026-11-23T22:20:00Z): Old Star Sync & Royal Blue DX Archangel vaulted.
+    // v121 Cutover (2026-12-01T03:50:00Z): Yeti Pro Aviar moved to Backup Vault unless explicitly restored after this cutover.
     const SUGAR_HIGH_MAIN_BAG_CUTOVER_TS = 1795472400000;
-    const forceArchived =
-      d.id === 'innova-leopard3' || d.id === 'innova-aviar'
-        ? true
-        : (winner.updatedAt || 0) >= SUGAR_HIGH_MAIN_BAG_CUTOVER_TS &&
-          typeof winner.archived === 'boolean'
-        ? winner.archived
-        : canonicalBase?.archived ?? winner.archived ?? loser.archived;
+    const YETI_VAULT_CUTOVER_TS = 1796097000000;
+
+    let forceArchived: boolean;
+    if (d.id === 'innova-leopard3' || d.id === 'innova-aviar') {
+      forceArchived = true;
+    } else if (maxExplicitArchiveTs > 0) {
+      const archiveWinner =
+        candidateArchiveTs >= existingArchiveTs ? d : existing;
+      if (
+        d.id === 'innova-yeti-pro-aviar' &&
+        maxExplicitArchiveTs < YETI_VAULT_CUTOVER_TS
+      ) {
+        forceArchived = true;
+      } else {
+        forceArchived = Boolean(archiveWinner.archived);
+      }
+    } else if (d.id === 'innova-yeti-pro-aviar') {
+      // No explicit post-cutover restore -> honor canonical Backup Vault status
+      forceArchived = true;
+    } else {
+      forceArchived =
+        (winner.updatedAt || 0) >= SUGAR_HIGH_MAIN_BAG_CUTOVER_TS &&
+        typeof winner.archived === 'boolean' &&
+        winner.archived !== canonicalBase?.archived
+          ? winner.archived
+          : canonicalBase?.archived ?? Boolean(winner.archived ?? loser.archived);
+    }
+
+    const resolvedCardNumber = forceArchived
+      ? 'BACKUP VAULT'
+      : canonicalBase?.cardNumber && canonicalBase.cardNumber !== 'BACKUP VAULT'
+      ? canonicalBase.cardNumber
+      : winner.cardNumber && winner.cardNumber !== 'BACKUP VAULT'
+      ? winner.cardNumber
+      : 'ACTIVE BAG';
 
     byId.set(d.id, {
       ...loser,
       ...winner,
       archived: forceArchived,
-      cardNumber: canonicalBase?.cardNumber || winner.cardNumber || loser.cardNumber,
+      archivedAt: maxExplicitArchiveTs > 0 ? maxExplicitArchiveTs : undefined,
+      cardNumber: resolvedCardNumber,
       slotCategory: canonicalBase?.slotCategory || winner.slotCategory || loser.slotCategory,
       orderNumber: canonicalBase?.orderNumber || winner.orderNumber || loser.orderNumber,
       price: canonicalBase?.price || winner.price || loser.price,
@@ -1299,13 +1334,14 @@ function buildCompactDeltaPacket(state: AppExportPayload): CloudSyncDeltaPacket 
       });
     } else if (
       d.archived !== base.archived ||
+      (d.archivedAt || 0) > 0 ||
       d.personalFlightNotes !== base.personalFlightNotes ||
-      d.weightGrams !== base.weightGrams ||
-      (d.updatedAt || 0) > 0
+      d.weightGrams !== base.weightGrams
     ) {
       bagOverrides.push({
         id: d.id,
         archived: d.archived,
+        archivedAt: d.archivedAt,
         personalFlightNotes: d.personalFlightNotes,
         weightGrams: d.weightGrams,
         updatedAt: d.updatedAt

@@ -761,22 +761,50 @@ export default function App() {
       });
     }, []);
 
+  const bagChangeSyncPendingRef = useRef(false);
+
   const handleSetBag: React.Dispatch<React.SetStateAction<DiscItem[]>> =
     useCallback((updater) => {
       setBag((prev) => {
         const next = typeof updater === 'function' ? updater(prev) : updater;
+        const prevById = new Map(prev.map((d) => [d.id, d]));
         const nextIds = new Set(next.map((d) => d.id));
+        let changed = next.length !== prev.length;
         for (const oldDisc of prev) {
           if (!nextIds.has(oldDisc.id)) {
             const updatedDel = recordDeletedItem(oldDisc.id);
             setDeletedIds(updatedDel);
+            changed = true;
           }
         }
         const now = Date.now();
-        return next.map((d) => ({
-          ...d,
-          updatedAt: d.updatedAt || now
-        }));
+        const stamped = next.map((d) => {
+          const old = prevById.get(d.id);
+          if (!old) {
+            changed = true;
+            return { ...d, updatedAt: d.updatedAt || now };
+          }
+          const archiveChanged = Boolean(old.archived) !== Boolean(d.archived);
+          const metaChanged =
+            archiveChanged ||
+            old.personalFlightNotes !== d.personalFlightNotes ||
+            old.weightGrams !== d.weightGrams ||
+            old.name !== d.name;
+          if (!metaChanged) {
+            // Never stamp untouched discs with a brand-new `updatedAt` so other devices don't clobber edits!
+            return d;
+          }
+          changed = true;
+          return {
+            ...d,
+            archivedAt: archiveChanged ? d.archivedAt || now : d.archivedAt,
+            updatedAt: d.updatedAt || now
+          };
+        });
+        if (changed) {
+          bagChangeSyncPendingRef.current = true;
+        }
+        return stamped;
       });
     }, []);
 
@@ -929,6 +957,17 @@ export default function App() {
   useEffect(() => {
     latestPayloadRef.current = buildCurrentExportPayload();
   }, [buildCurrentExportPayload]);
+
+  // Immediately persist & push bag archive/restore/edit changes to Cloud Sync so they never revert on reload or focus
+  useEffect(() => {
+    if (!bagChangeSyncPendingRef.current || isApplyingRemoteRef.current) return;
+    bagChangeSyncPendingRef.current = false;
+    const nextPayload = buildCurrentExportPayload();
+    lastSyncedFingerprintRef.current = computeDataFingerprint(nextPayload);
+    latestPayloadRef.current = nextPayload;
+    writeMergedStateToLocalStorageAndDashboard(nextPayload);
+    void pushStateToCloud(nextPayload);
+  }, [bag, deletedIds, buildCurrentExportPayload]);
 
   // Core Two-Way Cloud Sync Runner (Stable reference -> zero infinite loops, guaranteed <= 2500ms completion)
   const handleCloudSyncNow = useCallback(

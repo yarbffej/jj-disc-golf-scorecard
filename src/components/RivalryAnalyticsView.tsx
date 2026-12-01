@@ -75,9 +75,9 @@ const LOADOUT_PRESETS: Record<
   'all-around': {
     title: '🍬 Optimal Core 9-Disc Cotton Candy + Sync / Archangel / Alien Pack (Default)',
     subtitle:
-      'Covers every speed and stability slot from C1 chains to 340+ ft drives using your 21-disc Cotton Candy Main Bag (including 4 newly ordered discs en route!).',
+      'Covers every speed and stability slot from C1 chains to 340+ ft drives using your 20-disc Cotton Candy Main Bag (including 4 newly ordered discs en route!).',
     reserveNote:
-      'Active Bench (12): Proto Glow Aviar, Yeti Pro Aviar, Star Mirage, Pink DX Alien, DX Stingray, Glow Teebird, Champion Lynx (IT), DX Archangel, Proto Glow DX Dragon, Luster Firebird, Halo Wraith, Halo Destroyer',
+      'Active Bench (11): Proto Glow Aviar, Star Mirage, Pink DX Alien, DX Stingray, Glow Teebird, Champion Lynx (IT), DX Archangel, Proto Glow DX Dragon, Luster Firebird, Halo Wraith, Halo Destroyer',
     discIds: [
       { id: 'innova-kc-pro-aviar', role: 'Putter 1 · Cotton Candy 2-Foil Primary C1/C2 Chain Putter (21 / -6 PB!) [2|3|0|2]' },
       { id: 'innova-halloween-sync', role: 'Putter 2 · Halloween Edition Hot Pink Star Sync (11/23 2/2 Pars · H13 Tree-Threader!) [3|3|0|1]' },
@@ -111,7 +111,7 @@ const LOADOUT_PRESETS: Record<
     title: '🚀 Long Bomber & Par-4 Course (Prairie Center / Cedar Ridge / Mize / SMP Wooded)',
     subtitle:
       'Maximizes 260–604+ ft Par 3/4 carry with Cotton Candy Halo Destroyer, Halo Wraith, Luster Firebird, Hot Pink Star Roadrunner & DX Archangel.',
-    reserveNote: 'Full 21-Disc Cotton Candy Main Bag Power Setup (+ 4 Ordered 11/28 En Route)',
+    reserveNote: 'Full 20-Disc Cotton Candy Main Bag Power Setup (+ 4 Ordered 11/28 En Route)',
     discIds: [
       { id: 'innova-kc-pro-aviar', role: 'C1/C2 Chain Putter & Uphill Finisher [2|3|0|2]' },
       { id: 'innova-dx-alien', role: 'Low-Branch Scramble & Bullseye Stopper [4|2|0|1]' },

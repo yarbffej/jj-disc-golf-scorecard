@@ -132,6 +132,7 @@ export interface DiscItem {
   spotterWarning?: string;
   isSynergyAddon?: boolean;
   archived?: boolean;
+  archivedAt?: number;
   updatedAt?: number;
 }
 
@@ -213,6 +214,7 @@ export const INITIAL_PACK_GEAR: PackGearItem[] = [
 ];
 
 export const ARCHIVED_DISC_IDS = new Set([
+  'innova-yeti-pro-aviar',
   'innova-aviar',
   'innova-sync',
   'innova-pig',
@@ -2486,15 +2488,15 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
   {
     id: 'innova-yeti-pro-aviar',
     ownerId: 'jeffery',
-    cardNumber: '#03 OF 14',
+    cardNumber: 'BACKUP VAULT',
     cardImage: './assets/aistudio/card_sugar_high_yeti_pro_aviar.jpg',
     name: 'Yeti Pro Aviar',
     brand: 'Innova',
-    slotCategory: 'Putter 3 (Sugar High Main Bag) · Concave-Top Grippy Beaded Putter',
+    slotCategory: 'Backup Vault (Archived Nov 2026) · Concave-Top Grippy Beaded Putter [2|3|0|1]',
     plastic: 'Yeti Pro',
     weightGrams: null,
     colorStamp: 'Hot Pink Yeti Pro · Cotton Candy "Sugar High" Yeti Monster Foil',
-    orderNumber: 'Cotton Candy "Sugar High" Main Bag Collection (Nov 2026)',
+    orderNumber: 'Cotton Candy "Sugar High" Collection (Nov 2026 · Archived to Vault)',
     type: 'Putter',
     speedTier: 'SPD 2-4',
     stabilitySlot: 'Neutral',
@@ -2508,10 +2510,10 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     moldAndFlight:
       'Big-bead, slightly concave-top putter [2 | 3 | 0 | 1] in tacky Yeti Pro blend with Cotton Candy Yeti stamp. Combines the KC Pro Aviar bead with a puddle-top thumb grip and straighter +1 fade.',
     courseStrategy:
-      'Putter 3 in the Cotton Candy Sugar High Main Bag:Tacky cold-weather brother to your stiff KC Pro Aviar [2|3|0|2]. The concave flight plate locks your thumb in place for chilly rounds and uphill approaches that sit soft.',
+      'Backup Vault (Archived Nov 2026): Tacky cold-weather brother to your stiff KC Pro Aviar [2|3|0|2]. The concave flight plate locks your thumb in place for chilly rounds and uphill approaches that sit soft.',
     personalFlightNotes:
-      '11/22 Cotton Candy Debut Breakout (27H · 3 Birdies ★ · 12 Pars): Anchored your BOGEY-FREE 24 (-3) Art Nine PB tie—wove crazily around every tree on H5 for Birdie 2 ("Went around all those trees!") and hit metal from 45–50ft on SMP Wooded H9! Tacky puddle-top grip shone in chilly wind.',
-    fieldTestRank: '🏆 11/22 Art Nine 24 (-3) PB-Tie Putter · H5 Tree-Bender Birdie [2|3|0|1]',
+      '📦 Archived to Backup Vault (Nov 2026) — 11/22 Cotton Candy Debut Breakout (27H · 3 Birdies ★ · 12 Pars): Anchored your BOGEY-FREE 24 (-3) Art Nine PB tie—wove crazily around every tree on H5 for Birdie 2 ("Went around all those trees!") and hit metal from 45–50ft on SMP Wooded H9!',
+    fieldTestRank: '📦 Backup Vault · 11/22 Art Nine 24 (-3) PB-Tie Putter [2|3|0|1]',
     backComments:
       'Gold Foil Pixel Edition Innova Yeti Pro Aviar [2 | 3 | 0 | 1]. Features Jay "Yeti" Reading’s signature grippy Pro blend and slight puddle top for clean thumb placement and straight chain-hunting flights.',
     transcriptStats:
@@ -3208,33 +3210,31 @@ const CORE_DISC_UPDATES_V86: Record<string, Partial<DiscItem>> = {
 };
 
 export const ACTIVE_CARD_NUMBERS: Record<string, string> = {
-  'innova-xt-glow-nova': '#01 OF 21',
-  'innova-proto-glow-aviar': '#02 OF 21',
-  'innova-yeti-pro-aviar': '#03 OF 21',
-  'innova-kc-pro-aviar': '#04 OF 21',
-  'innova-halloween-sync': '#05 OF 21',
-  'innova-star-mirage': '#06 OF 21',
-  'innova-dx-alien': '#07 OF 21',
-  'innova-sugar-glow-roc': '#08 OF 21',
-  'innova-dx-stingray': '#09 OF 21',
-  'innova-proto-glow-mako3': '#10 OF 21',
-  'innova-sugar-star-rollo': '#11 OF 21',
-  'innova-glow-leopard3': '#12 OF 21',
-  'innova-glow-teebird': '#13 OF 21',
-  'innova-champion-eagle': '#14 OF 21',
-  'innova-champion-lynx-it': '#15 OF 21',
-  'innova-hot-pink-archangel': '#16 OF 21',
-  'innova-proto-glow-dragon': '#17 OF 21',
-  'innova-sugar-star-roadrunner': '#18 OF 21',
-  'innova-luster-firebird': '#19 OF 21',
-  'innova-halo-wraith': '#20 OF 21',
-  'innova-halo-destroyer': '#21 OF 21'
+  'innova-xt-glow-nova': '#01 OF 20',
+  'innova-proto-glow-aviar': '#02 OF 20',
+  'innova-kc-pro-aviar': '#03 OF 20',
+  'innova-halloween-sync': '#04 OF 20',
+  'innova-star-mirage': '#05 OF 20',
+  'innova-dx-alien': '#06 OF 20',
+  'innova-sugar-glow-roc': '#07 OF 20',
+  'innova-dx-stingray': '#08 OF 20',
+  'innova-proto-glow-mako3': '#09 OF 20',
+  'innova-sugar-star-rollo': '#10 OF 20',
+  'innova-glow-leopard3': '#11 OF 20',
+  'innova-glow-teebird': '#12 OF 20',
+  'innova-champion-eagle': '#13 OF 20',
+  'innova-champion-lynx-it': '#14 OF 20',
+  'innova-hot-pink-archangel': '#15 OF 20',
+  'innova-proto-glow-dragon': '#16 OF 20',
+  'innova-sugar-star-roadrunner': '#17 OF 20',
+  'innova-luster-firebird': '#18 OF 20',
+  'innova-halo-wraith': '#19 OF 20',
+  'innova-halo-destroyer': '#20 OF 20'
 };
 
 export const ACTIVE_JEFFERY_ORDER = [
   'innova-xt-glow-nova',
   'innova-proto-glow-aviar',
-  'innova-yeti-pro-aviar',
   'innova-kc-pro-aviar',
   'innova-halloween-sync',
   'innova-star-mirage',

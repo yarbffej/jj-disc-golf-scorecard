@@ -5,6 +5,7 @@ import {
   RotateCw
 } from 'lucide-react';
 import {
+  ACTIVE_CARD_NUMBERS,
   CourseTemplate,
   DiscItem,
   HistoricalRound,
@@ -66,15 +67,21 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
   const toggleArchiveDisc = (discId: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     const now = Date.now();
-    setBag((prev) =>
-      prev.map((d) =>
-        d.id === discId ? { ...d, archived: !d.archived, updatedAt: now } : d
-      )
-    );
+    const applyToggle = (d: DiscItem): DiscItem => {
+      const nextArchived = !d.archived;
+      return {
+        ...d,
+        archived: nextArchived,
+        archivedAt: now,
+        updatedAt: now,
+        cardNumber: nextArchived
+          ? 'BACKUP VAULT'
+          : ACTIVE_CARD_NUMBERS[d.id] || 'ACTIVE BAG'
+      };
+    };
+    setBag((prev) => prev.map((d) => (d.id === discId ? applyToggle(d) : d)));
     setLightboxDisc((prev) =>
-      prev && prev.id === discId
-        ? { ...prev, archived: !prev.archived, updatedAt: now }
-        : prev
+      prev && prev.id === discId ? applyToggle(prev) : prev
     );
   };
 
