@@ -215,13 +215,13 @@ export const INITIAL_PACK_GEAR: PackGearItem[] = [
 
 export const ARCHIVED_DISC_IDS = new Set([
   'innova-yeti-pro-aviar',
+  'innova-proto-glow-mako3',
   'innova-aviar',
   'innova-sync',
   'innova-pig',
   'innova-toro',
   'innova-toro-alt',
   'innova-rollo',
-  'innova-mako3',
   'innova-jay',
   'innova-roc3',
   'innova-classic-glow-roc',
@@ -231,7 +231,6 @@ export const ARCHIVED_DISC_IDS = new Set([
   'innova-roadrunner',
   'innova-firebird',
   'innova-classic-glow-beast',
-  'innova-mamba',
   'innova-classic-glow-wraith'
 ]);
 
@@ -2562,15 +2561,15 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
   {
     id: 'innova-proto-glow-mako3',
     ownerId: 'jeffery',
-    cardNumber: '#06 OF 14',
+    cardNumber: 'BACKUP VAULT',
     cardImage: './assets/aistudio/card_sugar_high_proto_glow_mako3.jpg',
     name: 'Proto Glow Mako3',
     brand: 'Innova',
-    slotCategory: 'Midrange 2 (Sugar High Main Bag) · Point-and-Shoot Straight Woods Mid',
+    slotCategory: 'Backup Vault (Swapped 12/02 for Original 176g Glow Mako3) · Straight Woods Mid [5|5|0|0]',
     plastic: 'Proto Glow',
     weightGrams: null,
     colorStamp: 'Glowing Lime-White Proto Glow · Blue/Magenta Cotton Candy Monster Stamp',
-    orderNumber: 'Cotton Candy "Sugar High" Main Bag Collection (Nov 2026)',
+    orderNumber: 'Cotton Candy "Sugar High" Collection (Nov 2026 · Vaulted Dec 2, 2026)',
     type: 'Midrange',
     speedTier: 'SPD 5',
     stabilitySlot: 'Neutral',
@@ -2582,12 +2581,12 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     idealMinFeet: 145,
     idealMaxFeet: 245,
     moldAndFlight:
-      'True neutral point-and-shoot midrange [5 | 5 | 0 | 0] upgraded to premium torque-resistant Proto Glow plastic with Cotton Candy "Sugar High" stamp. Holds whatever flat, hyzer, or anhyzer line you set.',
+      'True neutral point-and-shoot midrange [5 | 5 | 0 | 0] in torque-resistant Proto Glow plastic with Cotton Candy "Sugar High" stamp — rotated to the Backup Vault on 12/02 as your original 176g Glow Mako3 returned to the active bag.',
     courseStrategy:
-      'Midrange 2 in the Cotton Candy Sugar High Main Bag: Direct premium upgrade to your 12-Birdie DX Glow Mako3 workhorse for Sar-Ko-Par H2/H6, Art Nine tunnels, and Shawnee Mission Wooded hallways.',
+      'Backup Vault (Swapped 12/02 for Original 176g Glow Mako3): Powered your 11/26 BOGEY-FREE 25 (-2) Backyard Course Record & 11/22 Art Nine PB tie!',
     personalFlightNotes:
-      '11/22 Cotton Candy Debut Breakout (7H · 1 Birdie ★ · 3 Pars): Sparked your BOGEY-FREE 24 (-3) Art Nine PB tie with a clean H3 skip Birdie 2, glided glowing downhill on H9 for a CHAIN-OUT birdie bid for 23, and threaded SMP Wooded H15 ("Missed the trees!") for Par 3!',
-    fieldTestRank: '🏆 11/22 Art Nine H3 Birdie & H9 Chain-Out Laser · SMP H15 Par [5|5|0|0]',
+      '📦 Swapped to Backup Vault 12/02 (Original 176g Glow Mako3 back in bag!) — 11/26 BOGEY-FREE 25 (-2) BACKYARD RECORD + 11/22 Art Nine H3 Skip Birdie & H9 Chain-Out + 11/29 Cal Trail H2 hip-twist dart to 4–5ft!',
+    fieldTestRank: '📦 Backup Vault (12/02 Swap) · 11/26 Bogey-Free 25 (-2) Backyard Record [5|5|0|0]',
     backComments:
       'Rainbow Holo Collector Card — Innova Proto Glow Mako3 [5 | 5 | 0 | 0]. Zero turn, zero fade, high 5-glide midrange that mirrors your exact release angle from tee to chains.',
     transcriptStats:
@@ -3134,14 +3133,14 @@ const CORE_DISC_UPDATES_V86: Record<string, Partial<DiscItem>> = {
       '11/05 Sar-Ko-Par (21 PB): H4 & H5 Back-to-Back Birdie 2s + 11/04 H8 Birdie 2 + 11/03 H4 (5ft) & H6 (9ft) Birdies!'
   },
   'innova-mako3': {
-    slotCategory: 'Midrange 1 (Main Compartment) · Angle Integrity Workhorse & 150ft Throw-Ins',
-    orderNumber: '1010 Discs Order #277696 (Sep 30, 2026)',
+    slotCategory: 'Midrange 4 (Active Main Bag · Back In 12/02!) · Dead-Straight Point-and-Shoot [5|5|0|0]',
+    orderNumber: '1010 Discs Order #277696 (Sep 30, 2026 · Restored to Main Bag Dec 2, 2026)',
     price: '$15.99',
     personalFlightNotes:
-      '11/05 Sar-Ko-Par H6 (165ft) 2-FT PARKED BIRDIE 2 ★ (21 / -6 PB Round!) + 11/03 H2 (192ft) Birdie 2 ★: In Round 2 on 11/05, stepped up on Hole #6 (165ft) and parked the 176g Glow Mako3 2 feet from the pin ("Mako3 is awesome! It did turn left at the last minute and went right under the pin—2 feet away!") for a tap-in Birdie 2 (3rd straight birdie in the 6-hole heater)!',
-    fieldTestRank: '🎯 Sar-Ko-Par H6 (2ft Park!) & H2 (192ft) Pin Parker · Point-and-Shoot Midrange',
+      '🔄 BACK IN MAIN BAG 12/02 (Swapped in for Cotton Candy Proto Glow Mako3!) · 11/05 Sar-Ko-Par H6 (165ft) 2-FT PARKED BIRDIE 2 ★ (21 / -6 PB Round!) + 11/15 Prairie Pass H3 ~192ft Laser Par + 11/03 H2 (192ft) Birdie 2 ★!',
+    fieldTestRank: '🎯 Back In Main Bag 12/02 · Sar-Ko H6 (2ft Park!) & 12-Birdie Workhorse [5|5|0|0]',
     transcriptStats:
-      '11/05 Sar-Ko-Par H6 (21 PB): Parked 2ft from the pin for Birdie 2 + 11/03 H2 & 10/30 H6 Parked Birdie 2s!'
+      'Restored 12/02 · 11/05 Sar-Ko-Par H6 (21 PB) 2ft Park Birdie + 11/15 Prairie Pass H3 ~192ft Par + 11/03 H2 Birdie!'
   },
   'innova-archangel': {
     cardImage: './assets/aistudio/card_dx_archangel_order_front_79dc09a3.jpg',
@@ -3166,14 +3165,14 @@ const CORE_DISC_UPDATES_V86: Record<string, Partial<DiscItem>> = {
       '11/05 Sar-Ko-Par H9: Drained Birdie 2 closer to seal 21 (-6 PB) & 6-hole birdie streak + 4 straight H9 Birdies (10/20–10/23)!'
   },
   'innova-mamba': {
-    slotCategory: 'Driver 3 (Main Compartment) · #1 Distance Bomber (Featherlight Tailwind)',
-    orderNumber: '1010 Discs Order #279091 (Oct 10, 2026)',
+    slotCategory: 'Driver 3 (Active Main Bag · Back In 12/02!) · Featherlight 152g Max-Glide Bomber [11|6|-5|1]',
+    orderNumber: '1010 Discs Order #279091 (Oct 10, 2026 · Restored to Main Bag Dec 2, 2026)',
     price: '$15.99',
     personalFlightNotes:
-      '10/30 Sar-Ko-Par H7 (139ft) 10–15ft Birdie ★ & Growing Arm Speed Note: Parked Sar-Ko-Par H7 to 10–15ft on 10/30 (and 6–7ft on 10/29!) after retrieving it from Hole 3\'s green ("Mamba\'s perfect on this one!"). Note: Your arm speed is getting faster—on H3 (162ft) on 10/30, Mamba flew too far into the woods, so throw Halo Star IT on H3 and DX Archangel on H7/H8!',
-    fieldTestRank: '🏆 Sar-Ko-Par H7 Automatic Birdie Parker · Featherlight Tailwind Bomber',
+      '🔄 BACK IN MAIN BAG 12/02! Featherlight 152g max-glide open-fairway bomber [11|6|-5|1] — parked Sar-Ko-Par H7 to 10–15ft on 10/30 & 6–7ft on 10/29 ("Mamba\'s perfect on this one!") + crushed 300–460ft fairways at Mize, Cal Trail & Prairie Center!',
+    fieldTestRank: '🚀 Back In Main Bag 12/02 · Featherlight 152g Open-Fairway Bomber [11|6|-5|1]',
     transcriptStats:
-      '10/30 Sar-Ko-Par H7: Parked 10–15ft for 4th straight Birdie 2 (after retrieving from H3 green!) + 10/29 H3 & H7 Birdies!'
+      'Restored 12/02 · 10/30 Sar-Ko H7 10–15ft Birdie + 10/29 H3/H7 Birdies + Mize & Cal Trail distance drives!'
   },
   'innova-aviar': {
     slotCategory: 'Putter 2 (Top Pocket) · Beadless Driving Putter & Touch Upshots',
@@ -3210,26 +3209,27 @@ const CORE_DISC_UPDATES_V86: Record<string, Partial<DiscItem>> = {
 };
 
 export const ACTIVE_CARD_NUMBERS: Record<string, string> = {
-  'innova-xt-glow-nova': '#01 OF 20',
-  'innova-proto-glow-aviar': '#02 OF 20',
-  'innova-kc-pro-aviar': '#03 OF 20',
-  'innova-halloween-sync': '#04 OF 20',
-  'innova-star-mirage': '#05 OF 20',
-  'innova-dx-alien': '#06 OF 20',
-  'innova-sugar-glow-roc': '#07 OF 20',
-  'innova-dx-stingray': '#08 OF 20',
-  'innova-proto-glow-mako3': '#09 OF 20',
-  'innova-sugar-star-rollo': '#10 OF 20',
-  'innova-glow-leopard3': '#11 OF 20',
-  'innova-glow-teebird': '#12 OF 20',
-  'innova-champion-eagle': '#13 OF 20',
-  'innova-champion-lynx-it': '#14 OF 20',
-  'innova-hot-pink-archangel': '#15 OF 20',
-  'innova-proto-glow-dragon': '#16 OF 20',
-  'innova-sugar-star-roadrunner': '#17 OF 20',
-  'innova-luster-firebird': '#18 OF 20',
-  'innova-halo-wraith': '#19 OF 20',
-  'innova-halo-destroyer': '#20 OF 20'
+  'innova-xt-glow-nova': '#01 OF 21',
+  'innova-proto-glow-aviar': '#02 OF 21',
+  'innova-kc-pro-aviar': '#03 OF 21',
+  'innova-halloween-sync': '#04 OF 21',
+  'innova-star-mirage': '#05 OF 21',
+  'innova-dx-alien': '#06 OF 21',
+  'innova-sugar-glow-roc': '#07 OF 21',
+  'innova-dx-stingray': '#08 OF 21',
+  'innova-mako3': '#09 OF 21',
+  'innova-sugar-star-rollo': '#10 OF 21',
+  'innova-glow-leopard3': '#11 OF 21',
+  'innova-glow-teebird': '#12 OF 21',
+  'innova-champion-eagle': '#13 OF 21',
+  'innova-champion-lynx-it': '#14 OF 21',
+  'innova-hot-pink-archangel': '#15 OF 21',
+  'innova-proto-glow-dragon': '#16 OF 21',
+  'innova-sugar-star-roadrunner': '#17 OF 21',
+  'innova-luster-firebird': '#18 OF 21',
+  'innova-mamba': '#19 OF 21',
+  'innova-halo-wraith': '#20 OF 21',
+  'innova-halo-destroyer': '#21 OF 21'
 };
 
 export const ACTIVE_JEFFERY_ORDER = [
@@ -3241,7 +3241,7 @@ export const ACTIVE_JEFFERY_ORDER = [
   'innova-dx-alien',
   'innova-sugar-glow-roc',
   'innova-dx-stingray',
-  'innova-proto-glow-mako3',
+  'innova-mako3',
   'innova-sugar-star-rollo',
   'innova-glow-leopard3',
   'innova-glow-teebird',
@@ -3251,6 +3251,7 @@ export const ACTIVE_JEFFERY_ORDER = [
   'innova-proto-glow-dragon',
   'innova-sugar-star-roadrunner',
   'innova-luster-firebird',
+  'innova-mamba',
   'innova-halo-wraith',
   'innova-halo-destroyer'
 ];

@@ -245,9 +245,9 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
         'Headwind Stability & Sweeping Left Hyzers'
       ],
       'innova-proto-glow-mako3': [
-        'Midrange 2 (Sugar High Main Bag) · Rainbow Holo Foil ★ [5|5|0|0]',
-        'Premium Proto Glow Dead-Straight Tunnel Laser',
-        'Holds Flat, Hyzer & Anhyzer Release Angles'
+        'Backup Vault (Swapped 12/02 for Original 176g Glow Mako3) · Rainbow Holo ★ [5|5|0|0]',
+        '11/26 Bogey-Free 25 (-2) Backyard Record & 11/29 Cal Trail H2 4–5ft Park',
+        '11/22 Art Nine H3 Skip Birdie & H9 Chain-Out Laser'
       ],
       'innova-sugar-star-rollo': [
         'Midrange 3 (Sugar High Main Bag) · Limited Pixel Foil ★ [5|6|-4|1]',
@@ -345,8 +345,8 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
         'Art Nine #3 ★ (Double Birdie!)'
       ],
       'innova-mako3': [
-        'Backup Vault · Upgraded to Cotton Candy Proto Glow Mako3',
-        'Sar-Ko-Par #2 & #5 ★ (11/05 12ft H5 Birdie!)',
+        'Midrange 4 (Active Main Bag · Back In 12/02!) · 176g Original Glow Mako3 ★ [5|5|0|0]',
+        'Sar-Ko-Par #2 & #6 ★ (11/05 2ft Parked Birdie in 21 PB!)',
         'Prairie Pass #3 (~192ft Laser Par!) & SMP Wooded #13'
       ],
       'innova-jay': [
@@ -400,9 +400,9 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
         'Mize #3 & #4 (90° Swing)'
       ],
       'innova-mamba': [
-        'Backup Vault · Sar-Ko-Par #3 & #7 ★ (10/28 3ft Birdie!)',
-        'Mize #1, #2, #7, #8, #9 ★ (10/28 Hole #8 Glide!)',
-        'Black Hoof #9 Par ★'
+        'Driver 3 (Active Main Bag · Back In 12/02!) · 152g Star Bomber ★ [11|6|-5|1]',
+        'Sar-Ko-Par #3 & #7 ★ (10/28–10/30 Automatic Birdies!)',
+        'Mize #1, #2, #7, #8, #9 & Black Hoof #9 Open Fairways ★'
       ],
       'innova-classic-glow-wraith': [
         'Backup Vault · Upgraded to Cotton Candy Halo Star Wraith',

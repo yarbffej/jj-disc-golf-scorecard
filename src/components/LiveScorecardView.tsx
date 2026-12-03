@@ -267,9 +267,11 @@ Players: ${playersLabel}
       'kc pro aviar': 'innova-kc-pro-aviar',
       'proto glow aviar': 'innova-proto-glow-aviar',
       'yeti pro aviar': 'innova-yeti-pro-aviar',
-      mako3: 'innova-proto-glow-mako3',
+      mako3: 'innova-mako3',
       'proto glow mako3': 'innova-proto-glow-mako3',
-      'glow mako3': 'innova-proto-glow-mako3'
+      'glow mako3': 'innova-mako3',
+      mamba: 'innova-mamba',
+      'star mamba': 'innova-mamba'
     };
     if (aliasMap[norm]) {
       const mapped = bag.find((d) => d.id === aliasMap[norm]);

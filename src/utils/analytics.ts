@@ -749,12 +749,14 @@ const MAIN_BAG_EQUIVALENT_MAP: Record<string, string[]> = {
   'innova-aviar': ['innova-proto-glow-aviar', 'innova-yeti-pro-aviar', 'innova-kc-pro-aviar'],
   'innova-toro': ['innova-kc-pro-aviar', 'innova-sugar-glow-roc', 'innova-yeti-pro-aviar'],
   'innova-pig': ['innova-kc-pro-aviar', 'innova-yeti-pro-aviar', 'innova-sugar-glow-roc'],
-  'innova-dx-alien': ['innova-xt-glow-nova', 'innova-proto-glow-aviar', 'innova-proto-glow-mako3'],
+  'innova-dx-alien': ['innova-xt-glow-nova', 'innova-proto-glow-aviar', 'innova-mako3', 'innova-proto-glow-mako3'],
+  'innova-proto-glow-mako3': ['innova-mako3', 'innova-xt-glow-nova'],
+  'innova-yeti-pro-aviar': ['innova-kc-pro-aviar', 'innova-proto-glow-aviar', 'innova-halloween-sync'],
   'innova-mako3': ['innova-proto-glow-mako3', 'innova-xt-glow-nova'],
-  'innova-jay': ['innova-proto-glow-mako3', 'innova-sugar-glow-roc'],
-  'innova-roc3': ['innova-sugar-glow-roc', 'innova-proto-glow-mako3'],
-  'innova-classic-glow-roc': ['innova-sugar-glow-roc', 'innova-proto-glow-mako3'],
-  'innova-rollo': ['innova-sugar-star-rollo', 'innova-proto-glow-mako3'],
+  'innova-jay': ['innova-mako3', 'innova-proto-glow-mako3', 'innova-sugar-glow-roc'],
+  'innova-roc3': ['innova-sugar-glow-roc', 'innova-mako3', 'innova-proto-glow-mako3'],
+  'innova-classic-glow-roc': ['innova-sugar-glow-roc', 'innova-mako3', 'innova-proto-glow-mako3'],
+  'innova-rollo': ['innova-sugar-star-rollo', 'innova-mako3', 'innova-proto-glow-mako3'],
   'innova-it': ['innova-glow-leopard3', 'innova-glow-teebird', 'innova-sugar-star-roadrunner'],
   'innova-leopard3': ['innova-glow-leopard3', 'innova-glow-teebird', 'innova-sugar-star-roadrunner'],
   'innova-archangel': [
@@ -2934,12 +2936,12 @@ export function doesCommentaryMentionDisc(
       return /\btoro\b/i.test(text);
     case 'innova-mako3':
       return (
-        (!roundDate || roundDate < '2026-11-18') &&
+        (!roundDate || roundDate < '2026-11-18' || roundDate >= '2026-12-02') &&
         /\b(mako\s*3|mako|miko\s*3)\b/i.test(text)
       );
     case 'innova-proto-glow-mako3':
       return (
-        Boolean(roundDate && roundDate >= '2026-11-18') &&
+        Boolean(roundDate && roundDate >= '2026-11-18' && roundDate < '2026-12-02') &&
         /\b(proto\s*glow\s*mako\s*3|mako\s*3|mako|miko\s*3)\b/i.test(text)
       );
     case 'innova-jay':
@@ -3961,13 +3963,13 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-it':
     '⭐ Pinpoint Fairway Favorite! Striped a dead-flat heavy-wind ace-run Birdie 2 on Sar-Ko H3 (11/11), 1ft park on H3 (11/05), 5ft past H7 (11/09) & SMP Wooded H6/H17 Pars.',
   'innova-mako3':
-    '⭐ #1 Dead-Straight Midrange Workhorse! Bombed ~192ft on Prairie Pass H3 for Par 3 (11/15), 277ft flat downhill laser on SMP Wooded H13 & 12 Birdies.',
+    '🔄 BACK IN MAIN BAG 12/02! #1 Dead-Straight Midrange Workhorse — Bombed ~192ft on Prairie Pass H3 for Par 3 (11/15), 2ft park on Sar-Ko H6 (21 PB), 277ft SMP H13 laser & 12 Birdies!',
   'innova-rollo':
     '⭐ #1 Right-Turn & Uphill Weapon! Parked 208ft SMP Wooded H5 right under basket for Birdie 2 (11/17!), climbed 338ft H16 to 5ft, + Prairie Pass H2/H10 Pars & 6× Sar-Ko H9 Birdies!',
   'innova-roadrunner':
     '🔥 #1 Distance & Pin-High Workhorse! Parked 192ft Sar-Ko H2 3ft left (11/16), threaded SMP Wooded H3 <5ft (11/17), & striped 200ft Prairie Pass H4!',
   'innova-mamba':
-    '⚡ Most Thrown Distance Driver off the Tee — bombs 300+ ft open fairways, but easily overpowers <180ft woods holes into trees.',
+    '🔄 BACK IN MAIN BAG 12/02! Featherlight 152g max-glide bomber [11|6|-5|1] — bombs 300+ ft open fairways (Cal Trail, Mize, Prairie Center) & parked Sar-Ko H7 to 6–15ft!',
   'innova-jay':
     '⭐ Clutch Back-9 Midrange! Locked in Par 3s on SMP Wooded H15 (10ft glide loop) & H17 headwind ("It was perfect!"), plus Cal Trail H5 4ft park.',
   'innova-xt-glow-nova':
@@ -3999,7 +4001,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-sugar-glow-roc':
     '🏆 Breakout Cotton Candy Midrange [4|4|0|3]! 11/23 Black Hoof H9 Double Par (65 PB tie!) + 4 Pars on 11/22 SMP Wooded (H6, 15ft H10, H14, H17)!',
   'innova-proto-glow-mako3':
-    '🏆 BOGEY-FREE 25 (-2) BACKYARD RECORD (11/26 — 2 Birdies, 7 Pars: "That went straight!") + Heritage H2 10ft Par (11/25) + Art Nine H3 Birdie (11/22)!',
+    '📦 Backup Vault (Swapped 12/02 for Original Glow Mako3) — Powered 11/26 BOGEY-FREE 25 (-2) Backyard Record + Cal Trail H2 4–5ft hip-twist dart & Art Nine H3 Birdie!',
   'innova-sugar-star-rollo':
     '🏆 #1 COTTON CANDY MVP [5|6|-4|1]!! Threaded tiniest tree gap on 278ft Heritage H11 Par (11/25!) + Black Hoof H17 Birdie 2 ("IT DID IT!! Rollo is my disc!") & 4 Pars!',
   'innova-glow-leopard3':
@@ -4126,7 +4128,19 @@ export function computeDiscBagTelemetry(
             !(
               (d.id === 'innova-sync' || d.id === 'innova-archangel') &&
               r.date >= '2026-11-23'
+            ) &&
+            !(
+              d.id === 'innova-proto-glow-mako3' &&
+              r.date >= '2026-12-02'
+            ) &&
+            !(
+              d.id === 'innova-mako3' &&
+              r.date >= '2026-11-18' &&
+              r.date < '2026-12-02'
             )) ||
+            ((uName === 'mako3' || uName === 'glow mako3') &&
+              d.id === 'innova-mako3' &&
+              (r.date < '2026-11-18' || r.date >= '2026-12-02')) ||
             (uName === 'sync' && d.id === 'innova-halloween-sync' && r.date >= '2026-11-23') ||
             (uName === 'archangel' && d.id === 'innova-hot-pink-archangel' && r.date >= '2026-11-23') ||
             (uName === 'mirage' && d.id === 'innova-star-mirage' && r.date >= '2026-11-28') ||

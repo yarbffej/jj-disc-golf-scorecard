@@ -75,15 +75,15 @@ const LOADOUT_PRESETS: Record<
   'all-around': {
     title: '🍬 Optimal Core 9-Disc Cotton Candy + Sync / Archangel / Alien Pack (Default)',
     subtitle:
-      'Covers every speed and stability slot from C1 chains to 340+ ft drives using your 20-disc Cotton Candy Main Bag (including 4 newly ordered discs en route!).',
+      'Covers every speed and stability slot from C1 chains to 340+ ft drives using your 21-disc Main Bag (including 176g Glow Mako3 & 152g Star Mamba returned 12/02!).',
     reserveNote:
-      'Active Bench (11): Proto Glow Aviar, Star Mirage, Pink DX Alien, DX Stingray, Glow Teebird, Champion Lynx (IT), DX Archangel, Proto Glow DX Dragon, Luster Firebird, Halo Wraith, Halo Destroyer',
+      'Active Bench (12): Proto Glow Aviar, Star Mirage, Pink DX Alien, DX Stingray, Glow Teebird, Champion Lynx (IT), DX Archangel, Proto Glow DX Dragon, Luster Firebird, Star Mamba, Halo Wraith, Halo Destroyer',
     discIds: [
       { id: 'innova-kc-pro-aviar', role: 'Putter 1 · Cotton Candy 2-Foil Primary C1/C2 Chain Putter (21 / -6 PB!) [2|3|0|2]' },
       { id: 'innova-halloween-sync', role: 'Putter 2 · Halloween Edition Hot Pink Star Sync (11/23 2/2 Pars · H13 Tree-Threader!) [3|3|0|1]' },
       { id: 'innova-xt-glow-nova', role: 'Approach · Sugar High Zero-Fade Scramble & Sloped-Green Stopper (11/23 11-for-11!) [2|2|0|0]' },
       { id: 'innova-sugar-star-rollo', role: 'Midrange (US) · Cotton Candy Star Rollo Right-Turn, Tunnel & Uphill Closer [5|6|-4|1]' },
-      { id: 'innova-proto-glow-mako3', role: 'Midrange (Neutral) · Cotton Candy Proto Glow Dead-Straight Point & Shoot [5|5|0|0]' },
+      { id: 'innova-mako3', role: 'Midrange (Neutral · Back In 12/02!) · 176g Original Glow Mako3 Dead-Straight Point & Shoot [5|5|0|0]' },
       { id: 'innova-sugar-glow-roc', role: 'Midrange (OS) · Cotton Candy DX Glow Rancho Roc Wind & Left Hyzer [4|4|0|3]' },
       { id: 'innova-glow-leopard3', role: 'Fairway (Control) · Cotton Candy Color Glow Hyzer-Flip & S-Curve Fairway [7|5|-2|1]' },
       { id: 'innova-champion-eagle', role: 'Fairway (OS) · Cotton Candy 2-Foil Torque-Resistant Left Finish & Flex [7|4|-1|3]' },
@@ -93,8 +93,8 @@ const LOADOUT_PRESETS: Record<
   'short-wooded': {
     title: '🌲 Short Technical Woods (Sar-Ko-Par / Art Nine / Black Hoof / Prairie Pass)',
     subtitle:
-      'Built for 100–240 ft technical gaps, guardian trees, and sloped greens where Cotton Candy touch + Sync & Pink DX Alien shine.',
-    reserveNote: 'Active Swaps: Yeti Pro Aviar, Glow Teebird, Champion Eagle & DX Archangel',
+      'Built for 100–240 ft technical gaps, guardian trees, and sloped greens where Cotton Candy touch + Glow Mako3, Sync & Pink DX Alien shine.',
+    reserveNote: 'Active Swaps: Glow Teebird, Champion Eagle, DX Stingray, Star Mirage & DX Archangel',
     discIds: [
       { id: 'innova-kc-pro-aviar', role: 'Main Chain Putter · Cotton Candy 2-Foil Wind & C1 Lock [2|3|0|2]' },
       { id: 'innova-proto-glow-aviar', role: 'Driving Putter · Beadless Proto Glow 130–185 ft Tee Laser [2|3|0|1]' },
@@ -102,7 +102,7 @@ const LOADOUT_PRESETS: Record<
       { id: 'innova-xt-glow-nova', role: 'Scramble Stopper · Zero-Fade Mound & Sloped-Green Anchor [2|2|0|0]' },
       { id: 'innova-dx-alien', role: 'Low-Ceiling Touch · Pink DX Alien 2-Glide Skip & Under-Branch Laser [4|2|0|1]' },
       { id: 'innova-sugar-star-rollo', role: 'Right-Turning Woods Mid · Sar-Ko H9 & Art Nine H3 Specialist [5|6|-4|1]' },
-      { id: 'innova-proto-glow-mako3', role: 'Tunnel Carver · Zero-Fade Proto Glow Wooded Corridor [5|5|0|0]' },
+      { id: 'innova-mako3', role: 'Tunnel Carver · 176g Original Glow Mako3 Zero-Fade Wooded Corridor (Back 12/02!) [5|5|0|0]' },
       { id: 'innova-sugar-glow-roc', role: 'Hyzer Mid · Cotton Candy DX Glow Roc Left Finish & Wind Fighter [4|4|0|3]' },
       { id: 'innova-glow-leopard3', role: 'Control Fairway · Aqua Color Glow Tight-Gap Hyzer-Flip [7|5|-2|1]' }
     ]
@@ -110,16 +110,16 @@ const LOADOUT_PRESETS: Record<
   'open-bomber': {
     title: '🚀 Long Bomber & Par-4 Course (Prairie Center / Cedar Ridge / Mize / SMP Wooded)',
     subtitle:
-      'Maximizes 260–604+ ft Par 3/4 carry with Cotton Candy Halo Destroyer, Halo Wraith, Luster Firebird, Hot Pink Star Roadrunner & DX Archangel.',
-    reserveNote: 'Full 20-Disc Cotton Candy Main Bag Power Setup (+ 4 Ordered 11/28 En Route)',
+      'Maximizes 260–604+ ft Par 3/4 carry with Halo Destroyer, Halo Wraith, 152g Star Mamba, Luster Firebird, Hot Pink Star Roadrunner & DX Archangel.',
+    reserveNote: 'Full 21-Disc Active Main Bag Power Setup (w/ Star Mamba & 176g Glow Mako3 Back 12/02!)',
     discIds: [
       { id: 'innova-kc-pro-aviar', role: 'C1/C2 Chain Putter & Uphill Finisher [2|3|0|2]' },
       { id: 'innova-dx-alien', role: 'Low-Branch Scramble & Bullseye Stopper [4|2|0|1]' },
-      { id: 'innova-proto-glow-mako3', role: '2nd-Shot Fairway Gap Threader (Prairie H7/H12) [5|5|0|0]' },
+      { id: 'innova-mako3', role: '2nd-Shot Fairway Gap Threader · 176g Original Glow Mako3 (Back 12/02!) [5|5|0|0]' },
       { id: 'innova-glow-teebird', role: 'Straight-to-Fade 7-Speed Fairway Anchor (220–280 ft) [7|5|0|2]' },
       { id: 'innova-hot-pink-archangel', role: 'Hot Pink DX High-Glide Understable Fairway Keeper (11/23 Bag Return!) [8|6|-4|1]' },
       { id: 'innova-sugar-star-roadrunner', role: '#1 Workhorse Hot Pink Star Distance & S-Curve [9|5|-4|1]' },
-      { id: 'innova-luster-firebird', role: 'Luster Champion Headwind Fighter & Flare-Skip Utility [9|3|0|4]' },
+      { id: 'innova-mamba', role: 'Featherlight 152g Star Mamba Max-Glide Open-Fairway Bomber (Back 12/02!) [11|6|-5|1]' },
       { id: 'innova-halo-wraith', role: 'Two-Tone Halo 11-Speed Low-Ceiling Power Bomber [11|5|-1|3]' },
       { id: 'innova-halo-destroyer', role: 'Flagship Speed 12 Neon Chartreuse Max-Distance Bomber [12|5|-1|3]' }
     ]

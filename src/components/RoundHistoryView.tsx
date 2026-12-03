@@ -29,6 +29,7 @@ function resolveHoleThrownDisc(
   const isCottonCandyEra = Boolean(roundDate && roundDate >= '2026-11-18');
   const isHalloweenHotPinkEra = Boolean(roundDate && roundDate >= '2026-11-23');
   const isNov28OrderEra = Boolean(roundDate && roundDate >= '2026-11-28');
+  const isDec02SwapEra = Boolean(roundDate && roundDate >= '2026-12-02');
   const teeThrowId = h.meta?.jeffery?.throws?.find((t) => t.shotType === 'tee')?.discId;
   const thrownId = teeThrowId || h.meta?.jeffery?.thrownDiscId;
   const usedName = h.meta?.jeffery?.discUsed;
@@ -102,7 +103,8 @@ function resolveHoleThrownDisc(
         ['champion eagle', 'innova-champion-eagle'],
         ['archangel', isHalloweenHotPinkEra ? 'innova-hot-pink-archangel' : 'innova-archangel'],
         ['proto glow mako3', 'innova-proto-glow-mako3'],
-        ['mako3', 'innova-proto-glow-mako3'],
+        ['mako3', isDec02SwapEra ? 'innova-mako3' : 'innova-proto-glow-mako3'],
+        ['mamba', 'innova-mamba'],
         ['star rollo', 'innova-sugar-star-rollo'],
         ['rollo', 'innova-sugar-star-rollo'],
         ['dx glow roc', 'innova-sugar-glow-roc'],
