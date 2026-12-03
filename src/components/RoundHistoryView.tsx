@@ -157,6 +157,7 @@ interface RoundHistoryViewProps {
   history: HistoricalRound[];
   roster: PlayerRosterItem[];
   bag: DiscItem[];
+  readOnly?: boolean;
   initialCourseName?: string | null;
   onOpenCourseAtlas?: (courseName: string) => void;
   onDeleteRound: (roundId: number) => void;
@@ -167,6 +168,7 @@ interface RoundHistoryViewProps {
 export const RoundHistoryView: React.FC<RoundHistoryViewProps> = ({
   history,
   bag,
+  readOnly = false,
   initialCourseName,
   onOpenCourseAtlas,
   onDeleteRound,
@@ -468,7 +470,7 @@ export const RoundHistoryView: React.FC<RoundHistoryViewProps> = ({
               <span>Course Layout &amp; Tee-Signs</span>
             </button>
           )}
-          {filteredRounds[0] && (
+          {!readOnly && filteredRounds[0] && (
             <button
               type="button"
               onClick={() => onReplayCourse(filteredRounds[0])}
@@ -991,14 +993,16 @@ export const RoundHistoryView: React.FC<RoundHistoryViewProps> = ({
                   {/* Action Bar for this Historical Round */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onReplayCourse(round)}
-                        className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#39FF14] hover:bg-[#39FF14]/85 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap"
-                      >
-                        <Play className="w-3.5 h-3.5" />
-                        <span>Play This Course Layout</span>
-                      </button>
+                      {!readOnly && (
+                        <button
+                          type="button"
+                          onClick={() => onReplayCourse(round)}
+                          className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#39FF14] hover:bg-[#39FF14]/85 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap"
+                        >
+                          <Play className="w-3.5 h-3.5" />
+                          <span>Play This Course Layout</span>
+                        </button>
+                      )}
 
                       <button
                         type="button"
@@ -1019,39 +1023,40 @@ export const RoundHistoryView: React.FC<RoundHistoryViewProps> = ({
                       </button>
                     </div>
 
-                    {confirmDeleteId === round.id ? (
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-[#FF2E93] font-bold">
-                          Delete this round permanently?
-                        </span>
+                    {!readOnly &&
+                      (confirmDeleteId === round.id ? (
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-[#FF2E93] font-bold">
+                            Delete this round permanently?
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="px-2.5 py-1 rounded-lg border border-slate-700 bg-[#111629] text-xs font-bold text-slate-200"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onDeleteRound(round.id);
+                              setConfirmDeleteId(null);
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-[#FF2E93] text-white text-xs font-bold"
+                          >
+                            Confirm Delete
+                          </button>
+                        </div>
+                      ) : (
                         <button
                           type="button"
-                          onClick={() => setConfirmDeleteId(null)}
-                          className="px-2.5 py-1 rounded-lg border border-slate-700 bg-[#111629] text-xs font-bold text-slate-200"
+                          onClick={() => setConfirmDeleteId(round.id)}
+                          className="min-h-[38px] px-3 py-1.5 rounded-xl text-[#FF2E93] hover:bg-[#FF2E93]/15 text-xs sm:text-sm font-bold flex items-center gap-1.5"
                         >
-                          Cancel
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Delete Round</span>
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onDeleteRound(round.id);
-                            setConfirmDeleteId(null);
-                          }}
-                          className="px-2.5 py-1 rounded-lg bg-[#FF2E93] text-white text-xs font-bold"
-                        >
-                          Confirm Delete
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(round.id)}
-                        className="min-h-[38px] px-3 py-1.5 rounded-xl text-[#FF2E93] hover:bg-[#FF2E93]/15 text-xs sm:text-sm font-bold flex items-center gap-1.5"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Delete Round</span>
-                      </button>
-                    )}
+                      ))}
                   </div>
                 </div>
               )}

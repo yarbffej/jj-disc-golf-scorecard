@@ -16,7 +16,8 @@ import {
   VolumeX,
   Palette,
   Check,
-  X
+  X,
+  Eye
 } from 'lucide-react';
 import {
   isSoundFxEnabled,
@@ -353,7 +354,53 @@ export const TILE_STYLE_OPTIONS: ReadonlyArray<{
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('home');
+  const isReadOnlyShare = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const share = (params.get('share') || '').toLowerCase();
+      const readonly = (params.get('readonly') || '').toLowerCase();
+      const view = (params.get('view') || '').toLowerCase();
+      return (
+        share === '1' ||
+        share === 'true' ||
+        readonly === '1' ||
+        readonly === 'true' ||
+        view === 'share' ||
+        view === 'readonly'
+      );
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const [activeTab, setActiveTabState] = useState<NavTab>(() => {
+    if (typeof window === 'undefined') return 'home';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = (params.get('tab') || '').toLowerCase();
+      if (tabParam === 'discs' || tabParam === 'cards' || tabParam === 'bag') return 'courses';
+      if (tabParam === 'courses' || tabParam === 'atlas' || tabParam === 'maps') return 'atlas';
+      if (tabParam === 'history' || tabParam === 'rounds') return 'history';
+      if (tabParam === 'stats' || tabParam === 'rivalry') return 'rivalry';
+    } catch {
+      // Ignore URL parse error
+    }
+    return 'home';
+  });
+
+  const setActiveTab = useCallback(
+    (next: NavTab | ((prev: NavTab) => NavTab)) => {
+      setActiveTabState((prev) => {
+        const resolved = typeof next === 'function' ? next(prev) : next;
+        if (isReadOnlyShare && (resolved === 'live' || resolved === 'sync')) {
+          return 'home';
+        }
+        return resolved;
+      });
+    },
+    [isReadOnlyShare]
+  );
   const [focusedDiscId, setFocusedDiscId] = useState<string | null>(null);
   const [focusedAtlasCourse, setFocusedAtlasCourse] = useState<string | null>(null);
   const [focusedHistoryCourse, setFocusedHistoryCourse] = useState<string | null>(null);
@@ -441,10 +488,12 @@ export default function App() {
   });
 
   useEffect(() => {
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, bgTheme);
-    } catch {
-      // Ignore
+    if (!isReadOnlyShare) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, bgTheme);
+      } catch {
+        // Ignore
+      }
     }
     const paperColorByTheme: Record<string, string> = {
       sugar: '#0F051D',
@@ -479,10 +528,13 @@ export default function App() {
   }, [activeTab]);
 
   const [deletedIds, setDeletedIds] = useState<string[]>(() =>
-    readDeletedIdsFromStorage()
+    isReadOnlyShare ? [] : readDeletedIdsFromStorage()
   );
 
   const [history, setHistory] = useState<HistoricalRound[]>(() => {
+    if (isReadOnlyShare) {
+      return sortRoundsChronologically(INITIAL_USER_EXPORT.history);
+    }
     const initialDeletedSet = new Set<string>(readDeletedIdsFromStorage());
     try {
       let saved = localStorage.getItem(STORAGE_KEY);
@@ -605,6 +657,9 @@ export default function App() {
   });
 
   const [bag, setBag] = useState<DiscItem[]>(() => {
+    if (isReadOnlyShare) {
+      return INITIAL_DISC_BAG;
+    }
     const initialDeletedSet = new Set<string>(readDeletedIdsFromStorage());
     let savedBag: DiscItem[] = [];
     try {
@@ -752,6 +807,7 @@ export default function App() {
 
   const handleSetRoundState: React.Dispatch<React.SetStateAction<ActiveRoundState>> =
     useCallback((updater) => {
+      if (isReadOnlyShare) return;
       setRoundState((prev) => {
         const next = typeof updater === 'function' ? updater(prev) : updater;
         return {
@@ -759,12 +815,13 @@ export default function App() {
           updatedAt: Date.now()
         };
       });
-    }, []);
+    }, [isReadOnlyShare]);
 
   const bagChangeSyncPendingRef = useRef(false);
 
   const handleSetBag: React.Dispatch<React.SetStateAction<DiscItem[]>> =
     useCallback((updater) => {
+      if (isReadOnlyShare) return;
       setBag((prev) => {
         const next = typeof updater === 'function' ? updater(prev) : updater;
         const prevById = new Map(prev.map((d) => [d.id, d]));
@@ -806,15 +863,17 @@ export default function App() {
         }
         return stamped;
       });
-    }, []);
+    }, [isReadOnlyShare]);
 
   const anyHoleScored = roundState.holes.some((h) =>
     Object.values(h.scores || {}).some((s) => typeof s === 'number' && s > 0)
   );
   const hasActiveRound =
-    isRoundInProgress || anyHoleScored || timerState.running || elapsedSeconds > 0;
+    !isReadOnlyShare &&
+    (isRoundInProgress || anyHoleScored || timerState.running || elapsedSeconds > 0);
 
   useEffect(() => {
+    if (isReadOnlyShare) return;
     try {
       const currentDeletedSet = new Set<string>(
         mergeDeletedIds(deletedIds)
@@ -960,20 +1019,20 @@ export default function App() {
 
   // Immediately persist & push bag archive/restore/edit changes to Cloud Sync so they never revert on reload or focus
   useEffect(() => {
-    if (!bagChangeSyncPendingRef.current || isApplyingRemoteRef.current) return;
+    if (isReadOnlyShare || !bagChangeSyncPendingRef.current || isApplyingRemoteRef.current) return;
     bagChangeSyncPendingRef.current = false;
     const nextPayload = buildCurrentExportPayload();
     lastSyncedFingerprintRef.current = computeDataFingerprint(nextPayload);
     latestPayloadRef.current = nextPayload;
     writeMergedStateToLocalStorageAndDashboard(nextPayload);
     void pushStateToCloud(nextPayload);
-  }, [bag, deletedIds, buildCurrentExportPayload]);
+  }, [isReadOnlyShare, bag, deletedIds, buildCurrentExportPayload]);
 
   // Core Two-Way Cloud Sync Runner (Stable reference -> zero infinite loops, guaranteed <= 2500ms completion)
   const handleCloudSyncNow = useCallback(
     async (options?: { forcePush?: boolean; customPayload?: AppExportPayload }) => {
       if (syncInFlightRef.current) {
-        if (options?.forcePush && options.customPayload) {
+        if (!isReadOnlyShare && options?.forcePush && options.customPayload) {
           void pushStateToCloud(options.customPayload);
         }
         return;
@@ -1033,19 +1092,21 @@ export default function App() {
               }
               // Never overwrite local roundState, isRoundInProgress, or bgTheme during Cloud Sync
               // so an active scorecard or visual theme preference never flips back to an old state.
-              writeMergedStateToLocalStorageAndDashboard({
-                ...merged,
-                bgTheme: latestPayloadRef.current.bgTheme,
-                roundState: latestPayloadRef.current.roundState,
-                isRoundInProgress: latestPayloadRef.current.isRoundInProgress
-              });
+              if (!isReadOnlyShare) {
+                writeMergedStateToLocalStorageAndDashboard({
+                  ...merged,
+                  bgTheme: latestPayloadRef.current.bgTheme,
+                  roundState: latestPayloadRef.current.roundState,
+                  isRoundInProgress: latestPayloadRef.current.isRoundInProgress
+                });
+              }
               setTimeout(() => {
                 isApplyingRemoteRef.current = false;
               }, 300);
             }
 
-            // Only push to cloud if explicitly requested OR if merged data fingerprint is strictly different from cloud
-            if (options?.forcePush || pullResult.needsCloudPush) {
+            // Only push to cloud if NOT in read-only share mode AND explicitly requested or strictly different from cloud
+            if (!isReadOnlyShare && (options?.forcePush || pullResult.needsCloudPush)) {
               await pushStateToCloud(merged);
             }
 
@@ -1065,11 +1126,12 @@ export default function App() {
         setCloudSyncStatus('synced');
       }
     },
-    []
+    [isReadOnlyShare]
   );
 
   // Force Push This Device to Cloud (wipes any stuck remote test round on other devices, guaranteed <= 2500ms)
   const handleForcePushThisDeviceToCloud = useCallback(async () => {
+    if (isReadOnlyShare) return;
     setShowSyncMenu(false);
     setCloudSyncStatus('syncing');
     syncInFlightRef.current = true;
@@ -1153,6 +1215,7 @@ export default function App() {
   // Permanent Tombstone Round Deletion Handler (works even when deleting the very last round -> [])
   const handleDeleteRound = useCallback(
     (roundId: number) => {
+      if (isReadOnlyShare) return;
       const targetRound = history.find((r) => r.id === roundId);
       const updatedDeletedIds = recordDeletedRound(
         targetRound || roundId,
@@ -1817,27 +1880,29 @@ export default function App() {
               🏠 1. Home Hub
             </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setActiveTab('live');
-              }}
-              className={`px-3 py-1.5 rounded-full zine-pill-btn transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                activeTab === 'live'
-                  ? 'bg-[#39FF14] text-slate-950'
-                  : hasActiveRound
-                  ? 'bg-[#39FF14] text-slate-950'
-                  : 'vibe-nav-idle'
-              }`}
-            >
-              <ClipboardList className="w-3.5 h-3.5 shrink-0" />
-              <span>
-                {hasActiveRound
-                  ? `⛳ Live (H#${roundState.currentHoleIndex + 1})`
-                  : '⛳ Last Card'}
-              </span>
-            </button>
+            {!isReadOnlyShare && (
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  setActiveTab('live');
+                }}
+                className={`px-3 py-1.5 rounded-full zine-pill-btn transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                  activeTab === 'live'
+                    ? 'bg-[#39FF14] text-slate-950'
+                    : hasActiveRound
+                    ? 'bg-[#39FF14] text-slate-950'
+                    : 'vibe-nav-idle'
+                }`}
+              >
+                <ClipboardList className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {hasActiveRound
+                    ? `⛳ Live (H#${roundState.currentHoleIndex + 1})`
+                    : '⛳ Last Card'}
+                </span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -1960,65 +2025,83 @@ export default function App() {
               <span className="hidden sm:inline">CHAINS SFX</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                void handleCloudSyncNow({ forcePush: true });
-              }}
-              title={
-                lastCloudSyncTime
-                  ? `Last synced ${lastCloudSyncTime}. Click to Sync Now.`
-                  : 'Click to Sync Now'
-              }
-              className={`px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn transition-all whitespace-nowrap shrink min-w-0 flex items-center gap-1 ${
-                cloudSyncStatus === 'syncing'
-                  ? 'bg-[#00F0FF] text-slate-950'
-                  : 'bg-[#39FF14] text-slate-950'
-              }`}
-            >
-              <RefreshCw
-                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                  cloudSyncStatus === 'syncing' ? 'animate-spin' : ''
-                }`}
-              />
-              <span>
-                {cloudSyncStatus === 'syncing' ? 'Syncing' : 'Synced'}
+            {isReadOnlyShare ? (
+              <span
+                title="Read-only shared view — browse all cards, stats, and courses safely without editing"
+                className="px-2.5 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn bg-[#FACC15] text-slate-950 whitespace-nowrap shrink-0 flex items-center gap-1"
+              >
+                <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span>View Only</span>
               </span>
-            </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playChainRattleSfx('tap');
+                    void handleCloudSyncNow({ forcePush: true });
+                  }}
+                  title={
+                    lastCloudSyncTime
+                      ? `Last synced ${lastCloudSyncTime}. Click to Sync Now.`
+                      : 'Click to Sync Now'
+                  }
+                  className={`px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn transition-all whitespace-nowrap shrink min-w-0 flex items-center gap-1 ${
+                    cloudSyncStatus === 'syncing'
+                      ? 'bg-[#00F0FF] text-slate-950'
+                      : 'bg-[#39FF14] text-slate-950'
+                  }`}
+                >
+                  <RefreshCw
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
+                      cloudSyncStatus === 'syncing' ? 'animate-spin' : ''
+                    }`}
+                  />
+                  <span>
+                    {cloudSyncStatus === 'syncing' ? 'Syncing' : 'Synced'}
+                  </span>
+                </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setActiveTab('sync');
-              }}
-              className={`px-2 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn transition-colors whitespace-nowrap shrink-0 ${
-                activeTab === 'sync'
-                  ? 'bg-[#FACC15] text-slate-950'
-                  : 'bg-[#FF2E93] text-white'
-              }`}
-            >
-              Data
-            </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playChainRattleSfx('tap');
+                    setActiveTab('sync');
+                  }}
+                  className={`px-2 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn transition-colors whitespace-nowrap shrink-0 ${
+                    activeTab === 'sync'
+                      ? 'bg-[#FACC15] text-slate-950'
+                      : 'bg-[#FF2E93] text-white'
+                  }`}
+                >
+                  Data
+                </button>
+              </>
+            )}
           </div>
         </div>
 
-        {/* Tablet/Mobile Compact Comic 6-Pill Nav Bar */}
+        {/* Tablet/Mobile Compact Comic Pill Nav Bar */}
         <nav
           aria-label="Mobile Navigation"
-          className="lg:hidden mt-2 pt-2 border-t-2 border-slate-900/15 grid grid-cols-6 items-center gap-1 w-full min-w-0"
+          className={`lg:hidden mt-2 pt-2 border-t-2 border-slate-900/15 grid ${
+            isReadOnlyShare ? 'grid-cols-5' : 'grid-cols-6'
+          } items-center gap-1 w-full min-w-0`}
         >
           {[
             { id: 'home', label: 'Home', icon: Home, activeBg: 'bg-[#FACC15] text-slate-950' },
-            {
-              id: 'live',
-              label: hasActiveRound
-                ? `H#${roundState.currentHoleIndex + 1}`
-                : 'Card',
-              icon: ClipboardList,
-              activeBg: 'bg-[#39FF14] text-slate-950'
-            },
+            ...(!isReadOnlyShare
+              ? [
+                  {
+                    id: 'live',
+                    label: hasActiveRound
+                      ? `H#${roundState.currentHoleIndex + 1}`
+                      : 'Card',
+                    icon: ClipboardList,
+                    activeBg: 'bg-[#39FF14] text-slate-950'
+                  }
+                ]
+              : []),
             { id: 'atlas', label: 'Courses', icon: MapIcon, activeBg: 'bg-[#39FF14] text-slate-950' },
             { id: 'courses', label: 'Discs', icon: Compass, activeBg: 'bg-[#00F0FF] text-slate-950' },
             { id: 'history', label: 'History', icon: History, activeBg: 'bg-[#FACC15] text-slate-950' },
@@ -2130,7 +2213,7 @@ export default function App() {
           activeTab === 'home' ? 'pt-0 pb-6' : 'py-4 sm:py-5'
         } space-y-5 overflow-x-hidden`}
       >
-        {/* Thin Canvas-Integrated Scorecard Return Strip (Hidden on Home & Live to prevent stacked utility bars) */}
+        {/* Thin Canvas-Integrated Return Strip (Hidden on Home & Live to prevent stacked utility bars) */}
         {activeTab !== 'live' && activeTab !== 'home' && (
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b hud-hairline min-w-0">
             <span className="font-mono-tabular text-[11px] font-bold tracking-tight truncate opacity-85">
@@ -2138,21 +2221,34 @@ export default function App() {
                 ? `⚡ LIVE · ${roundState.courseName} (H#${roundState.currentHoleIndex + 1})`
                 : `⛳ LAST · ${(history[0]?.courseName || 'Sar-Ko-Par Trails').replace(' Flying Disc', '')} (${history[0]?.date || ''})`}
             </span>
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setActiveTab('live');
-              }}
-              className="px-3 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 bg-[#39FF14] text-slate-950 zine-pill-btn"
-            >
-              <ClipboardList className="w-3 h-3 shrink-0" />
-              <span>
-                {hasActiveRound
-                  ? `Scorecard (H#${roundState.currentHoleIndex + 1})`
-                  : 'Scorecard'}
-              </span>
-            </button>
+            {isReadOnlyShare ? (
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  setActiveTab(activeTab === 'courses' ? 'history' : 'courses');
+                }}
+                className="px-3 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 bg-[#00F0FF] text-slate-950 zine-pill-btn"
+              >
+                <span>{activeTab === 'courses' ? '📜 Round History' : '🃏 Disc Cards'}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  setActiveTab('live');
+                }}
+                className="px-3 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 bg-[#39FF14] text-slate-950 zine-pill-btn"
+              >
+                <ClipboardList className="w-3 h-3 shrink-0" />
+                <span>
+                  {hasActiveRound
+                    ? `Scorecard (H#${roundState.currentHoleIndex + 1})`
+                    : 'Scorecard'}
+                </span>
+              </button>
+            )}
           </div>
         )}
 
@@ -2163,6 +2259,7 @@ export default function App() {
             history={history}
             roundState={roundState}
             hasActiveRound={hasActiveRound}
+            readOnly={isReadOnlyShare}
             bgTheme={bgTheme}
             bgThemeOptions={BG_THEME_OPTIONS}
             onChangeBgTheme={(nextTheme) => {
@@ -2170,8 +2267,8 @@ export default function App() {
               setBgTheme(nextTheme);
             }}
             onStartConfiguredRound={handleStartConfiguredRound}
-            onResumeLiveRound={() => setActiveTab('live')}
-            onOpenVoiceLogImporter={() => setShowVoiceLogImporter(true)}
+            onResumeLiveRound={() => setActiveTab(isReadOnlyShare ? 'history' : 'live')}
+            onOpenVoiceLogImporter={() => !isReadOnlyShare && setShowVoiceLogImporter(true)}
             onOpenShotFinder={() => setShowShotFinderModal(true)}
             onNavigateTab={(tab, ownerFilter, courseKeyOrName) => {
               if (ownerFilter) setBagOwnerFilter(ownerFilter);
@@ -2187,8 +2284,10 @@ export default function App() {
             history={history}
             bag={bag}
             roster={roster}
+            readOnly={isReadOnlyShare}
             initialCourseKeyOrName={focusedAtlasCourse}
             onStartRoundAtCourse={(courseKey) => {
+              if (isReadOnlyShare) return;
               handleSwitchCourse(courseKey);
               setIsRoundInProgress(true);
               setActiveTab('live');
@@ -2205,7 +2304,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'live' && (
+        {activeTab === 'live' && !isReadOnlyShare && (
           <LiveScorecardView
             roundState={roundState}
             setRoundState={handleSetRoundState}
@@ -2240,9 +2339,11 @@ export default function App() {
             setBag={handleSetBag}
             history={history}
             roster={roster}
+            readOnly={isReadOnlyShare}
             initialSelectedDiscId={focusedDiscId}
             initialBagOwnerFilter={bagOwnerFilter}
             onStartRoundAtCourse={(courseKey) => {
+              if (isReadOnlyShare) return;
               handleSwitchCourse(courseKey);
               setIsRoundInProgress(true);
               setActiveTab('live');
@@ -2292,6 +2393,7 @@ export default function App() {
               history={history}
               roster={roster}
               bag={bag}
+              readOnly={isReadOnlyShare}
               initialCourseName={focusedHistoryCourse}
               onOpenCourseAtlas={(courseName) => {
                 setFocusedAtlasCourse(courseName);
@@ -2304,7 +2406,7 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'sync' && (
+        {activeTab === 'sync' && !isReadOnlyShare && (
           <SyncAndRosterView
             roster={roster}
             setRoster={setRoster}

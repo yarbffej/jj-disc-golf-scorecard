@@ -41,6 +41,7 @@ interface HomeHubViewProps {
   history: HistoricalRound[];
   roundState: ActiveRoundState;
   hasActiveRound?: boolean;
+  readOnly?: boolean;
   bgTheme: BgThemeMode;
   bgThemeOptions: ReadonlyArray<ThemeOption>;
   onChangeBgTheme: (theme: BgThemeMode) => void;
@@ -67,6 +68,7 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({
   history,
   roundState,
   hasActiveRound = false,
+  readOnly = false,
   bgTheme,
   bgThemeOptions,
   onChangeBgTheme,
@@ -126,8 +128,25 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({
     (roundState.activePlayerIds || ['jeffery', 'jack']).length === 1
   );
   const [reportCopied, setReportCopied] = useState<boolean>(false);
+  const [shareLinkCopied, setShareLinkCopied] = useState<boolean>(false);
   const [showReportPreview, setShowReportPreview] = useState<boolean>(false);
   const [showHeroRecap, setShowHeroRecap] = useState<boolean>(false);
+
+  const handleCopyShareLink = async () => {
+    playChainRattleSfx('tap');
+    const base =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}`
+        : 'https://yarbffej.github.io/jj-disc-golf-scorecard/';
+    const shareUrl = `${base}?share=1`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareLinkCopied(true);
+      setTimeout(() => setShareLinkCopied(false), 3000);
+    } catch {
+      window.prompt('Copy this Read-Only Share Link:', shareUrl);
+    }
+  };
 
   const jefferyDiscs = bag.filter((d) => d.ownerId !== 'jack' && !d.archived);
   const jackDiscs = bag.filter((d) => d.ownerId === 'jack' && !d.archived);
@@ -379,11 +398,21 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
             type="button"
             onClick={() => {
               playChainRattleSfx('tap');
-              onResumeLiveRound();
+              if (readOnly) {
+                onNavigateTab('history');
+              } else {
+                onResumeLiveRound();
+              }
             }}
             className="px-3.5 py-1.5 rounded-full bg-[#39FF14] text-slate-950 zine-pill-btn text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0"
           >
-            <span>{hasActiveRound ? 'Resume Live Card' : 'Open Full Scorecard'}</span>
+            <span>
+              {readOnly
+                ? 'View Round History'
+                : hasActiveRound
+                ? 'Resume Live Card'
+                : 'Open Full Scorecard'}
+            </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -557,7 +586,7 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
           <div className="space-y-2.5 min-w-0">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono-tabular text-[11px] font-extrabold uppercase tracking-widest text-[#39FF14]">
-                00 // NEXT TEE-OFF
+                {readOnly ? '00 // COLLECTOR SHOWCASE' : '00 // NEXT TEE-OFF'}
               </span>
               <span className="font-mono-tabular text-[11px] font-bold opacity-75">
                 {courses.length} COURSES · {history.length} LOGS
@@ -565,26 +594,42 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
             </div>
 
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-black uppercase leading-[1.04] tracking-tight">
-              Hit the Chains.
+              {readOnly ? 'Explore the Bag.' : 'Hit the Chains.'}
             </h2>
 
             <p className="text-xs sm:text-sm opacity-80 leading-relaxed max-w-sm">
-              Pick a course, lock in solo or duo with Jack, and launch live hole-by-hole caddie scoring &amp; voice tracking.
+              {readOnly
+                ? 'Read-only showcase of Jeffery & Jack’s 3D disc trading cards, course layouts, round logs, and career rivalry stats.'
+                : 'Pick a course, lock in solo or duo with Jack, and launch live hole-by-hole caddie scoring & voice tracking.'}
             </p>
           </div>
 
           <div className="space-y-2.5 pt-2 border-t hud-hairline">
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setShowStartWizard(true);
-              }}
-              className="w-full min-h-[48px] px-5 py-3 rounded-full bg-[#39FF14] text-slate-950 font-display font-black uppercase tracking-wide text-sm sm:text-base flex items-center justify-center gap-2 zine-pill-btn"
-            >
-              <Play className="w-4 h-4 fill-current shrink-0" />
-              <span>Start New Round</span>
-            </button>
+            {readOnly ? (
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  onNavigateTab('courses', 'jeffery');
+                }}
+                className="w-full min-h-[48px] px-5 py-3 rounded-full bg-[#00F0FF] text-slate-950 font-display font-black uppercase tracking-wide text-sm sm:text-base flex items-center justify-center gap-2 zine-pill-btn"
+              >
+                <Disc className="w-4 h-4 shrink-0" />
+                <span>Browse Disc Cards ({jefferyDiscs.length})</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  setShowStartWizard(true);
+                }}
+                className="w-full min-h-[48px] px-5 py-3 rounded-full bg-[#39FF14] text-slate-950 font-display font-black uppercase tracking-wide text-sm sm:text-base flex items-center justify-center gap-2 zine-pill-btn"
+              >
+                <Play className="w-4 h-4 fill-current shrink-0" />
+                <span>Start New Round</span>
+              </button>
+            )}
 
             {onOpenShotFinder && (
               <button
@@ -747,18 +792,20 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
             </button>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  onNavigateTab('sync');
-                }}
-                title="Data Sync & Backup"
-                className="px-2.5 py-1 rounded-full border hud-hairline text-[11px] font-mono-tabular font-extrabold flex items-center gap-1 opacity-85 hover:opacity-100"
-              >
-                <Database className="w-3 h-3 shrink-0" />
-                <span>Data</span>
-              </button>
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    playChainRattleSfx('tap');
+                    onNavigateTab('sync');
+                  }}
+                  title="Data Sync & Backup"
+                  className="px-2.5 py-1 rounded-full border hud-hairline text-[11px] font-mono-tabular font-extrabold flex items-center gap-1 opacity-85 hover:opacity-100"
+                >
+                  <Database className="w-3 h-3 shrink-0" />
+                  <span>Data</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
@@ -791,6 +838,26 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                title="Copy a safe Read-Only Share Link so friends can view your cards & stats without editing"
+                className="min-h-[34px] px-3 py-1 rounded-full bg-[#FACC15] text-slate-950 font-extrabold text-xs flex items-center gap-1.5 whitespace-nowrap zine-pill-btn"
+              >
+                {shareLinkCopied ? (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>Share Link Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>Copy Share Link</span>
+                  </>
+                )}
+              </button>
+            )}
             <button
               type="button"
               onClick={handleCopyFullReport}

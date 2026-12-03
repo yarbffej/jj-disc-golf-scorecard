@@ -45,6 +45,7 @@ interface CourseAtlasViewProps {
   history: HistoricalRound[];
   bag: DiscItem[];
   roster: PlayerRosterItem[];
+  readOnly?: boolean;
   initialCourseKeyOrName?: string | null;
   onStartRoundAtCourse: (courseKey: string) => void;
   onOpenDiscCard?: (discId: string, ownerFilter?: 'jeffery' | 'jack' | 'all') => void;
@@ -585,6 +586,7 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
   history,
   bag,
   roster,
+  readOnly = false,
   initialCourseKeyOrName,
   onStartRoundAtCourse,
   onOpenDiscCard,
@@ -1480,17 +1482,19 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
               <span>{customCourseMap ? 'Update UDisc Map' : 'Add UDisc Map Pic'}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('birdie');
-                onStartRoundAtCourse(activeCourse.courseKey);
-              }}
-              className="px-4 py-2 rounded-full bg-[#39FF14] text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 zine-pill-btn"
-            >
-              <Play className="w-4 h-4 fill-current shrink-0" />
-              <span>Tee Off Here</span>
-            </button>
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('birdie');
+                  onStartRoundAtCourse(activeCourse.courseKey);
+                }}
+                className="px-4 py-2 rounded-full bg-[#39FF14] text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 zine-pill-btn"
+              >
+                <Play className="w-4 h-4 fill-current shrink-0" />
+                <span>Tee Off Here</span>
+              </button>
+            )}
           </div>
         </div>
 
