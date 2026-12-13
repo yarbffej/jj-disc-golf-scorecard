@@ -3445,6 +3445,64 @@ const WYANDOTTE_SHORT_COURSE: CourseTemplate = {
   ]
 };
 
+const RIVERFEST_SHORTS_COURSE: CourseTemplate = {
+  key: 'riverfest_shorts',
+  name: 'Riverfest Park — The Shorts (Whites)',
+  location:
+    'De Soto, KS · Kansas Riverfront (4.4★ UDisc · Est. Oct 2025 · Free · Concrete Tees · White DISCatcher Pro Baskets · Par 54 · 3,766 ft)',
+  totalHoles: 18,
+  updatedAt: 1797185600000,
+  holes: [
+    { number: 1, par: 3, distance: 185, hint: 'White Short Basket · 185 ft Par 3 · Wooded opener along the Kansas River (H1–H7 tight forest); Halloween Star Sync or 176g Glow Mako3.' },
+    { number: 2, par: 3, distance: 170, hint: 'White Short Basket · 170 ft Par 3 · Technical wooded gap; dead-straight Halloween Star Sync or DX Alien.' },
+    { number: 3, par: 3, distance: 234, hint: 'White Short Basket · 234 ft Par 3 · Wooded fairway corridor; Glow Leopard3 hyzer-flip or 176g Glow Mako3.' },
+    { number: 4, par: 3, distance: 158, hint: 'White Short Basket · 158 ft Par 3 · Tight wooded ace-run; XT Glow Nova or Halloween Star Sync.' },
+    { number: 5, par: 3, distance: 177, hint: 'White Short Basket · 177 ft Par 3 · Forested touch hole (watch stonework & river bank nearby); 176g Glow Mako3 or DX Stingray.' },
+    { number: 6, par: 3, distance: 215, hint: 'White Short Basket · 215 ft Par 3 · Wooded transition shot along the Kansas River; Glow Leopard3 or 176g Glow Mako3.' },
+    { number: 7, par: 3, distance: 200, hint: 'White Short Basket · 200 ft Par 3 · Last tight wooded hole before opening up; 176g Glow Mako3 or Star Rollo.' },
+    { number: 8, par: 3, distance: 202, hint: 'White Short Basket · 202 ft Par 3 · Opens up along riverfront (watch marked OB & Kansas River edge!); DX Glow Roc or Glow Mako3.' },
+    { number: 9, par: 3, distance: 280, hint: 'White Short Basket · 280 ft Par 3 · Longest Front-9 Short along the river; Star Roadrunner, Glow Teebird, or floating Proto Glow DX Dragon!' },
+    { number: 10, par: 3, distance: 222, hint: 'White Short Basket · 222 ft Par 3 · Back-9 riverfront opener; 176g Glow Mako3 or Glow Leopard3.' },
+    { number: 11, par: 3, distance: 203, hint: 'White Short Basket · 203 ft Par 3 · Sandy/parkland approach; 176g Glow Mako3 or DX Glow Roc.' },
+    { number: 12, par: 3, distance: 214, hint: 'White Short Basket · 214 ft Par 3 · Mid-length fairway with rock green; Glow Leopard3 or Glow Mako3.' },
+    { number: 13, par: 3, distance: 140, hint: 'White Short Basket · 140 ft Par 3 · Shortest ace-run at Riverfest! XT Glow Nova or Halloween Star Sync.' },
+    { number: 14, par: 3, distance: 310, hint: 'White Short Basket · 310 ft Par 3 · Longest Short layout hole! Halo Wraith, Star Roadrunner, or 152g Star Mamba.' },
+    { number: 15, par: 3, distance: 248, hint: 'White Short Basket · 248 ft Par 3 · Open-to-guarded green; Glow Leopard3 or Champion Lynx (IT).' },
+    { number: 16, par: 3, distance: 153, hint: 'White Short Basket · 153 ft Par 3 · Prime birdie look! Halloween Star Sync or XT Glow Nova.' },
+    { number: 17, par: 3, distance: 229, hint: 'White Short Basket · 229 ft Par 3 · Penultimate parkland hole; Glow Leopard3 or 176g Glow Mako3.' },
+    { number: 18, par: 3, distance: 226, hint: 'White Short Basket · 226 ft Par 3 · Birdie-able closer back toward W 79th St; 176g Glow Mako3 or Glow Teebird.' }
+  ]
+};
+
+const RIVERFEST_LONGS_COURSE: CourseTemplate = {
+  key: 'riverfest_longs',
+  name: 'Riverfest Park — The Longs (Yellows)',
+  location:
+    'De Soto, KS · Kansas Riverfront (4.4★ UDisc · Est. Oct 2025 · Free · Concrete Tees · Yellow DISCatcher Pro Baskets · Par 54 · 5,006 ft)',
+  totalHoles: 18,
+  updatedAt: 1797185600000,
+  holes: [
+    { number: 1, par: 3, distance: 242, hint: 'Yellow Long Basket · 242 ft Par 3 · Wooded opener along the Kansas River (H1–H7 tight forest); Glow Leopard3 or 176g Glow Mako3.' },
+    { number: 2, par: 3, distance: 243, hint: 'Yellow Long Basket · 243 ft Par 3 · Wooded tunnel stretch; Glow Leopard3 or Champion Lynx (IT).' },
+    { number: 3, par: 3, distance: 265, hint: 'Yellow Long Basket · 265 ft Par 3 · Longer wooded fairway; Glow Teebird or Hot Pink Archangel.' },
+    { number: 4, par: 3, distance: 205, hint: 'Yellow Long Basket · 205 ft Par 3 · Tight wooded placement; 176g Glow Mako3 or DX Glow Roc.' },
+    { number: 5, par: 3, distance: 210, hint: 'Yellow Long Basket · 210 ft Par 3 · Forested corridor with stone/rock green; 176g Glow Mako3 or Glow Leopard3.' },
+    { number: 6, par: 3, distance: 277, hint: 'Yellow Long Basket · 277 ft Par 3 · Wooded river-edge fairway; Star Roadrunner or Glow Teebird.' },
+    { number: 7, par: 3, distance: 282, hint: 'Yellow Long Basket · 282 ft Par 3 · Emerging from woods near the Kansas River; Star Roadrunner or Proto Glow DX Dragon.' },
+    { number: 8, par: 3, distance: 312, hint: 'Yellow Long Basket · 312 ft Par 3 · Open riverfront drive (watch OB & Kansas River edge!); Halo Wraith or floating Proto Glow DX Dragon!' },
+    { number: 9, par: 3, distance: 363, hint: 'Yellow Long Basket · 363 ft Par 3 · Longest Front-9 Long along the river! Halo Wraith, 152g Star Mamba, or Halo Destroyer.' },
+    { number: 10, par: 3, distance: 315, hint: 'Yellow Long Basket · 315 ft Par 3 · Back-9 riverfront bomber; Halo Wraith or Star Roadrunner.' },
+    { number: 11, par: 3, distance: 274, hint: 'Yellow Long Basket · 274 ft Par 3 · Sandy/open fairway; Glow Teebird or Hot Pink Archangel.' },
+    { number: 12, par: 3, distance: 251, hint: 'Yellow Long Basket · 251 ft Par 3 · Mid-length fairway with rock green; Glow Leopard3 or Glow Teebird.' },
+    { number: 13, par: 3, distance: 245, hint: 'Yellow Long Basket · 245 ft Par 3 · 105 ft deeper than Short basket! Glow Leopard3 or 176g Glow Mako3.' },
+    { number: 14, par: 3, distance: 410, hint: 'Yellow Long Basket · 410 ft Par 3 · Signature Riverfest monster drive! Halo Destroyer, Halo Wraith, or 152g Star Mamba.' },
+    { number: 15, par: 3, distance: 287, hint: 'Yellow Long Basket · 287 ft Par 3 · Fairway driver shot; Star Roadrunner or Glow Teebird.' },
+    { number: 16, par: 3, distance: 224, hint: 'Yellow Long Basket · 224 ft Par 3 · Scoring opportunity! 176g Glow Mako3 or DX Glow Roc.' },
+    { number: 17, par: 3, distance: 300, hint: 'Yellow Long Basket · 300 ft Par 3 · Clean 300-ft drive; Halo Wraith or Star Roadrunner.' },
+    { number: 18, par: 3, distance: 301, hint: 'Yellow Long Basket · 301 ft Par 3 · Strong 301-ft closer back toward W 79th St; Halo Wraith or Champion Eagle.' }
+  ]
+};
+
 const JACKS_BACKYARD_COURSE: CourseTemplate = {
   key: 'jacks_backyard',
   name: "Jack's Backyard Course",
@@ -3518,12 +3576,16 @@ export const INITIAL_COURSE_TEMPLATES: CourseTemplate[] = [
         c.key !== 'prairie_pass' &&
         c.key !== 'backyard_bray' &&
         c.key !== 'cedar_ridge_short' &&
-        c.key !== 'wyandotte_short'
+        c.key !== 'wyandotte_short' &&
+        c.key !== 'riverfest_shorts' &&
+        c.key !== 'riverfest_longs'
     ),
   HERITAGE_PARK_COURSE,
   BLUE_VALLEY_PRAIRIE_PASS_COURSE,
   CEDAR_RIDGE_SHORT_COURSE,
-  WYANDOTTE_SHORT_COURSE
+  WYANDOTTE_SHORT_COURSE,
+  RIVERFEST_SHORTS_COURSE,
+  RIVERFEST_LONGS_COURSE
 ];
 
 const ROUND_2026_11_01_BLACK_HOOF: HistoricalRound = {

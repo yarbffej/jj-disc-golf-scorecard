@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jj-disc-golf-course-cache-v33';
+const CACHE_NAME = 'jj-disc-golf-course-cache-v34';
 
 const PRECACHE_URLS = [
   './',
@@ -20,6 +20,7 @@ const PRECACHE_URLS = [
   './assets/course_maps/udisc_wyandotte.jpg',
   './assets/course_maps/udisc_wyandotte_short.jpg',
   './assets/course_maps/udisc_wolfden.jpg',
+  './assets/course_maps/udisc_riverfest.jpg',
   './assets/aistudio/card_xt_glow_nova_sugar_high_4204e372.jpg',
   './assets/aistudio/card_sugar_high_proto_glow_aviar.jpg',
   './assets/aistudio/card_sugar_high_yeti_pro_aviar.jpg',

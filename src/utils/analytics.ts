@@ -483,6 +483,7 @@ export function normalizeCourseKeyForPicks(courseKeyOrName?: string): string {
   if (raw === 'blackhoof' || (raw.includes('black hoof') && !raw.includes('championship'))) {
     return 'blackhoof';
   }
+  if (raw === 'cedar_ridge_short' || (raw.includes('cedar ridge') && (raw.includes('short') || raw.includes('young pup')))) return 'cedar_ridge_short';
   if (raw === 'cedar_ridge' || raw === 'cedarridge' || raw.includes('cedar ridge')) return 'cedarridge';
   if (raw === 'wolfden' || raw.includes('wolf den')) return 'wolfden';
   if (raw === 'mize' || raw.includes('mize')) return 'mize';
@@ -498,7 +499,10 @@ export function normalizeCourseKeyForPicks(courseKeyOrName?: string): string {
   }
   if (raw === 'prairie_center' || raw.includes('prairie center')) return 'prairie_center';
   if (raw === 'california_trail' || raw.includes('california trail')) return 'california_trail';
+  if (raw === 'wyandotte_short' || (raw.includes('wyandotte') && raw.includes('short'))) return 'wyandotte_short';
   if (raw === 'wyandotte' || raw.includes('wyandotte')) return 'wyandotte';
+  if (raw === 'riverfest_longs' || (raw.includes('riverfest') && (raw.includes('long') || raw.includes('yellow')))) return 'riverfest_longs';
+  if (raw === 'riverfest_shorts' || raw.includes('riverfest')) return 'riverfest_shorts';
   if (raw === 'heritage_park' || raw.includes('heritage')) return 'heritage_park';
   return raw.replace(/[^a-z0-9]/g, '');
 }
@@ -733,7 +737,45 @@ export const DEFAULT_VERIFIED_HOLE_PICKS: Record<string, string> = {
   'wyandotte_short:15': 'innova-sugar-star-roadrunner',
   'wyandotte_short:16': 'innova-halo-destroyer',
   'wyandotte_short:17': 'innova-halo-destroyer',
-  'wyandotte_short:18': 'innova-halo-wraith'
+  'wyandotte_short:18': 'innova-halo-wraith',
+  // Riverfest Park — The Shorts (Whites · 18H · Par 54 · 3,766 ft · De Soto, KS)
+  'riverfest_shorts:1': 'innova-halloween-sync',
+  'riverfest_shorts:2': 'innova-halloween-sync',
+  'riverfest_shorts:3': 'innova-glow-leopard3',
+  'riverfest_shorts:4': 'innova-xt-glow-nova',
+  'riverfest_shorts:5': 'innova-mako3',
+  'riverfest_shorts:6': 'innova-glow-leopard3',
+  'riverfest_shorts:7': 'innova-mako3',
+  'riverfest_shorts:8': 'innova-sugar-glow-roc',
+  'riverfest_shorts:9': 'innova-proto-glow-dragon',
+  'riverfest_shorts:10': 'innova-mako3',
+  'riverfest_shorts:11': 'innova-mako3',
+  'riverfest_shorts:12': 'innova-glow-leopard3',
+  'riverfest_shorts:13': 'innova-xt-glow-nova',
+  'riverfest_shorts:14': 'innova-halo-wraith',
+  'riverfest_shorts:15': 'innova-glow-leopard3',
+  'riverfest_shorts:16': 'innova-halloween-sync',
+  'riverfest_shorts:17': 'innova-glow-leopard3',
+  'riverfest_shorts:18': 'innova-mako3',
+  // Riverfest Park — The Longs (Yellows · 18H · Par 54 · 5,006 ft · De Soto, KS)
+  'riverfest_longs:1': 'innova-glow-leopard3',
+  'riverfest_longs:2': 'innova-glow-leopard3',
+  'riverfest_longs:3': 'innova-glow-teebird',
+  'riverfest_longs:4': 'innova-mako3',
+  'riverfest_longs:5': 'innova-mako3',
+  'riverfest_longs:6': 'innova-sugar-star-roadrunner',
+  'riverfest_longs:7': 'innova-proto-glow-dragon',
+  'riverfest_longs:8': 'innova-proto-glow-dragon',
+  'riverfest_longs:9': 'innova-halo-wraith',
+  'riverfest_longs:10': 'innova-halo-wraith',
+  'riverfest_longs:11': 'innova-glow-teebird',
+  'riverfest_longs:12': 'innova-glow-leopard3',
+  'riverfest_longs:13': 'innova-glow-leopard3',
+  'riverfest_longs:14': 'innova-halo-destroyer',
+  'riverfest_longs:15': 'innova-sugar-star-roadrunner',
+  'riverfest_longs:16': 'innova-mako3',
+  'riverfest_longs:17': 'innova-halo-wraith',
+  'riverfest_longs:18': 'innova-halo-wraith'
 };
 
 export type CaddieStabilityFilter = 'hole_match' | 'understable' | 'stable' | 'overstable';
@@ -2398,6 +2440,28 @@ export const COURSE_SATELLITE_LAYOUTS: Record<string, CourseSatelliteLayoutInfo>
     overviewNote:
       'Premier Johnson County course in Olathe, KS playing the shortest All Silver / A-basket layout (4,915 ft UDisc verified, Par 54). Site of Jeffery\'s 72 (+18 · 33 Back 9!) & Halo Destroyer 17/17 Bag Debut on 2026-11-25!',
     holeGeometry: {}
+  },
+  riverfest_shorts: {
+    courseKey: 'riverfest_shorts',
+    courseName: 'Riverfest Park — The Shorts (Whites)',
+    imageUrl: './assets/course_maps/udisc_riverfest.jpg',
+    udiscParRating: 148,
+    difficultyLabel: 'The Shorts (White Baskets) · 18 Holes · Par 54 · 3,766 ft · De Soto, KS',
+    totalFeet: 3766,
+    overviewNote:
+      'Brand-new De Soto riverfront gem along the Kansas River (Est. Oct 2025 · 4.4★ across 528 UDisc ratings · Concrete tees · Dual White/Yellow DISCatcher Pro baskets · Free · Closed Sept 4th). Technical wooded opener (H1–H7) opening into scenic riverfront & rock greens (140–310 ft, avg -2 global)!',
+    holeGeometry: {}
+  },
+  riverfest_longs: {
+    courseKey: 'riverfest_longs',
+    courseName: 'Riverfest Park — The Longs (Yellows)',
+    imageUrl: './assets/course_maps/udisc_riverfest.jpg',
+    udiscParRating: 179,
+    difficultyLabel: 'The Longs (Yellow Baskets) · 18 Holes · Par 54 · 5,006 ft · De Soto, KS',
+    totalFeet: 5006,
+    overviewNote:
+      'Full 5,006-ft Yellow DISCatcher Pro layout at Riverfest Park in De Soto, KS along the Kansas River (Est. Oct 2025 · 4.4★ UDisc · Concrete tees · Free · Closed Sept 4th). Mix of tight forest (H1–H7), open river carries, marked OB, and a signature 410-ft Hole 14!',
+    holeGeometry: {}
   }
 };
 
@@ -2436,6 +2500,13 @@ export function getCourseHoleLayoutIntel(
     key = 'wyandotte_short';
   } else if (norm === 'wyandotte' || norm.includes('wyandotte')) {
     key = 'wyandotte';
+  } else if (
+    norm === 'riverfest_longs' ||
+    (norm.includes('riverfest') && (norm.includes('long') || norm.includes('yellow')))
+  ) {
+    key = 'riverfest_longs';
+  } else if (norm === 'riverfest_shorts' || norm.includes('riverfest')) {
+    key = 'riverfest_shorts';
   } else if (norm === 'wolfden' || norm.includes('wolf den')) {
     key = 'wolfden';
   } else if (norm === 'heritage_park' || norm.includes('heritage')) {
