@@ -1030,23 +1030,28 @@ export default function App() {
     void pushStateToCloud(nextPayload);
   }, [isReadOnlyShare, bag, deletedIds, buildCurrentExportPayload]);
 
-  // Core Two-Way Cloud Sync Runner (Stable reference -> zero infinite loops, guaranteed <= 2500ms completion)
+  // Core Two-Way Cloud Sync Runner (Stable reference -> zero infinite loops, honest offline/synced status)
   const handleCloudSyncNow = useCallback(
-    async (options?: { forcePush?: boolean; customPayload?: AppExportPayload }) => {
+    async (options?: { forcePush?: boolean; customPayload?: AppExportPayload }): Promise<boolean> => {
       if (syncInFlightRef.current) {
         if (!isReadOnlyShare && options?.forcePush && options.customPayload) {
-          void pushStateToCloud(options.customPayload);
+          const res = await pushStateToCloud(options.customPayload);
+          return res.ok;
         }
-        return;
+        return false;
       }
       syncInFlightRef.current = true;
       setCloudSyncStatus('syncing');
 
-      // Hard 2500ms safety watchdog so `Syncing...` ALWAYS finishes within 2.5 seconds
+      let syncSucceeded = false;
+      let timedOut = false;
+
+      // Hard 12s safety watchdog so slow cellular connections finish cleanly without hanging UI
       const watchdogTimer = setTimeout(() => {
+        timedOut = true;
         syncInFlightRef.current = false;
-        setCloudSyncStatus('synced');
-      }, 2500);
+        setCloudSyncStatus('offline');
+      }, 12000);
 
       try {
         await Promise.race([
@@ -1108,25 +1113,33 @@ export default function App() {
             }
 
             // Only push to cloud if NOT in read-only share mode AND explicitly requested or strictly different from cloud
+            let pushOk = true;
             if (!isReadOnlyShare && (options?.forcePush || pullResult.needsCloudPush)) {
-              await pushStateToCloud(merged);
+              const pushRes = await pushStateToCloud(merged);
+              pushOk = pushRes.ok;
             }
 
+            syncSucceeded = pullResult.ok && pushOk;
             lastSyncedFingerprintRef.current = mergedFp;
             initialPullDoneRef.current = true;
-            setLastCloudSyncTime(
-              new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            );
+            if (syncSucceeded) {
+              setLastCloudSyncTime(
+                new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+              );
+            }
           })(),
-          new Promise<void>((resolve) => setTimeout(resolve, 2500))
+          new Promise<void>((resolve) => setTimeout(resolve, 11800))
         ]);
       } catch {
-        // Ignore network errors and settle cleanly to synced
+        syncSucceeded = false;
       } finally {
         clearTimeout(watchdogTimer);
         syncInFlightRef.current = false;
-        setCloudSyncStatus('synced');
+        if (!timedOut) {
+          setCloudSyncStatus(syncSucceeded ? 'synced' : 'offline');
+        }
       }
+      return syncSucceeded;
     },
     [isReadOnlyShare]
   );
@@ -1139,36 +1152,40 @@ export default function App() {
     syncInFlightRef.current = true;
     const watchdogTimer = setTimeout(() => {
       syncInFlightRef.current = false;
-      setCloudSyncStatus('synced');
-    }, 2500);
+      setCloudSyncStatus('offline');
+    }, 12000);
+    let overwriteOk = false;
     try {
       const currentPayload = buildCurrentExportPayload();
       const res = await Promise.race([
         forceOverwriteCloudWithLocalState(currentPayload),
         new Promise<{ ok: boolean; overwrittenState: AppExportPayload }>((resolve) =>
           setTimeout(
-            () => resolve({ ok: true, overwrittenState: currentPayload }),
-            2500
+            () => resolve({ ok: false, overwrittenState: currentPayload }),
+            11800
           )
         )
       ]);
+      overwriteOk = res.ok;
       const updatedFp = computeDataFingerprint(res.overwrittenState);
       lastSyncedFingerprintRef.current = updatedFp;
       if (res.overwrittenState.deletedIds) {
         setDeletedIds(res.overwrittenState.deletedIds);
       }
       setHistory(sortRoundsChronologically(res.overwrittenState.history));
-      setLastCloudSyncTime(
-        new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      );
-      setSyncMenuNotice('Overwritten!');
-      setTimeout(() => setSyncMenuNotice(''), 3000);
+      if (overwriteOk) {
+        setLastCloudSyncTime(
+          new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        );
+        setSyncMenuNotice('Overwritten!');
+        setTimeout(() => setSyncMenuNotice(''), 3000);
+      }
     } catch {
-      // Ignore error
+      overwriteOk = false;
     } finally {
       clearTimeout(watchdogTimer);
       syncInFlightRef.current = false;
-      setCloudSyncStatus('synced');
+      setCloudSyncStatus(overwriteOk ? 'synced' : 'offline');
     }
   }, [buildCurrentExportPayload]);
 
@@ -1186,11 +1203,13 @@ export default function App() {
       lastAutoSyncAtRef.current = now;
       const hasPendingWifiPush =
         localStorage.getItem('jj_disc_golf_pending_wifi_sync') === 'true';
-      void handleCloudSyncNow({ forcePush: hasPendingWifiPush }).then(() => {
-        try {
-          localStorage.removeItem('jj_disc_golf_pending_wifi_sync');
-        } catch {
-          // Ignore storage errors
+      void handleCloudSyncNow({ forcePush: hasPendingWifiPush }).then((ok) => {
+        if (ok) {
+          try {
+            localStorage.removeItem('jj_disc_golf_pending_wifi_sync');
+          } catch {
+            // Ignore storage errors
+          }
         }
       });
     };
@@ -2044,13 +2063,17 @@ export default function App() {
                     void handleCloudSyncNow({ forcePush: true });
                   }}
                   title={
-                    lastCloudSyncTime
+                    cloudSyncStatus === 'offline'
+                      ? 'Sync could not reach cloud — tap to retry'
+                      : lastCloudSyncTime
                       ? `Last synced ${lastCloudSyncTime}. Click to Sync Now.`
                       : 'Click to Sync Now'
                   }
                   className={`px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn transition-all whitespace-nowrap shrink min-w-0 flex items-center gap-1 ${
                     cloudSyncStatus === 'syncing'
                       ? 'bg-[#00F0FF] text-slate-950'
+                      : cloudSyncStatus === 'offline'
+                      ? 'bg-[#FACC15] text-slate-950'
                       : 'bg-[#39FF14] text-slate-950'
                   }`}
                 >
@@ -2060,7 +2083,11 @@ export default function App() {
                     }`}
                   />
                   <span>
-                    {cloudSyncStatus === 'syncing' ? 'Syncing' : 'Synced'}
+                    {cloudSyncStatus === 'syncing'
+                      ? 'Syncing'
+                      : cloudSyncStatus === 'offline'
+                      ? 'Retry Sync'
+                      : 'Synced'}
                   </span>
                 </button>
 

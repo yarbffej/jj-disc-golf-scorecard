@@ -885,16 +885,10 @@ export function computeDataFingerprint(
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
 
-  const activeHoles = (payload.roundState?.holes || [])
-    .map((h) => `${h.number}:${h.scores?.jeffery || 0}-${h.scores?.jack || 0}`)
-    .join('|');
-
   return JSON.stringify({
     rounds,
     bags,
-    deletedIds: del,
-    activeCourse: payload.roundState?.courseKey || '',
-    activeHoles
+    deletedIds: del
   });
 }
 
@@ -1321,15 +1315,19 @@ function buildCompactDeltaPacket(state: AppExportPayload): CloudSyncDeltaPacket 
     builtInById.set(r.id, r);
   }
 
-  // Include all custom rounds plus any built-in rounds whose scores or transcripts were modified,
-  // excluding any round present in `deletedIds`
+  // Include all custom rounds plus any built-in rounds whose scores or transcripts were actually modified,
+  // excluding any round present in `deletedIds` (never re-upload unchanged built-in rounds!)
   const customRounds = (state.history || []).filter((r) => {
     if (isRoundDeleted(r, deletedSet)) return false;
     const builtIn = builtInById.get(r.id);
     if (!builtIn) return true;
     const bJ = builtIn.players.find((p) => p.id === 'jeffery')?.total;
     const rJ = r.players.find((p) => p.id === 'jeffery')?.total;
-    return bJ !== rJ || (r.updatedAt || 0) > 1_762_000_000_000;
+    const bK = builtIn.players.find((p) => p.id === 'jack')?.total;
+    const rK = r.players.find((p) => p.id === 'jack')?.total;
+    const bTrans = (builtIn.roundTranscript || '').trim();
+    const rTrans = (r.roundTranscript || '').trim();
+    return bJ !== rJ || bK !== rK || (rTrans.length > 0 && rTrans !== bTrans);
   });
 
   const builtInBagById = new Map<string, DiscItem>();
@@ -1354,35 +1352,53 @@ function buildCompactDeltaPacket(state: AppExportPayload): CloudSyncDeltaPacket 
       d.personalFlightNotes !== base.personalFlightNotes ||
       d.weightGrams !== base.weightGrams
     ) {
-      bagOverrides.push({
+      const entry: Partial<DiscItem> & { id: string; updatedAt?: number } = {
         id: d.id,
         archived: d.archived,
-        archivedAt: d.archivedAt,
-        personalFlightNotes: d.personalFlightNotes,
-        weightGrams: d.weightGrams,
         updatedAt: d.updatedAt
-      });
+      };
+      if (d.archivedAt) entry.archivedAt = d.archivedAt;
+      if (d.personalFlightNotes !== base.personalFlightNotes) {
+        entry.personalFlightNotes = d.personalFlightNotes;
+      }
+      if (d.weightGrams !== base.weightGrams) {
+        entry.weightGrams = d.weightGrams;
+      }
+      bagOverrides.push(entry);
     }
   }
 
-  return {
+  // Only include non-default hole pick overrides (omitting unchanged defaults saves ~10 KB per push!)
+  const verifiedHolePicksOverrides: Record<string, string> = {};
+  for (const [hk, discId] of Object.entries(state.verifiedHolePicks || {})) {
+    if (discId && DEFAULT_VERIFIED_HOLE_PICKS[hk] !== discId) {
+      verifiedHolePicksOverrides[hk] = discId;
+    }
+  }
+
+  const packet: CloudSyncDeltaPacket = {
     v: 1,
     channel: CLOUD_SYNC_CHANNEL,
     deviceId: state.deviceId || getOrCreateDeviceId(),
     updatedAt: state.updatedAt || Date.now(),
     customRounds,
-    allRoundIds: (state.history || [])
-      .filter((r) => !isRoundDeleted(r, deletedSet))
-      .map((r) => r.id),
-    roundState: state.roundState,
-    isRoundInProgress: state.isRoundInProgress,
-    bagOverrides,
-    verifiedHolePicks: state.verifiedHolePicks,
-    bgTheme: state.bgTheme,
-    deletedIds: combinedDeletedIds,
-    forceOverwrite: state.forceOverwrite,
-    forceOverwriteAt: state.forceOverwriteAt
+    ...(state.forceOverwrite
+      ? {
+          allRoundIds: (state.history || [])
+            .filter((r) => !isRoundDeleted(r, deletedSet))
+            .map((r) => r.id),
+          forceOverwrite: true,
+          forceOverwriteAt: state.forceOverwriteAt || Date.now()
+        }
+      : {}),
+    ...(bagOverrides.length > 0 ? { bagOverrides } : {}),
+    ...(Object.keys(verifiedHolePicksOverrides).length > 0
+      ? { verifiedHolePicks: verifiedHolePicksOverrides }
+      : {}),
+    ...(combinedDeletedIds.length > 0 ? { deletedIds: combinedDeletedIds } : {})
   };
+
+  return packet;
 }
 
 function expandDeltaPacketToPayload(delta: CloudSyncDeltaPacket): Partial<AppExportPayload> {
@@ -1426,14 +1442,45 @@ function expandDeltaPacketToPayload(delta: CloudSyncDeltaPacket): Partial<AppExp
   };
 }
 
+function shouldUseLocalApiSync(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1';
+}
+
 /**
- * Executes a network fetch wrapped with an AbortController timeout (default 2500ms)
+ * Splits a serialized delta JSON string into chunks guaranteed to produce
+ * `JSON.stringify(envelope).length <= 3850` (safely below ntfy.sh's 4096-byte cap).
+ */
+function splitDeltaIntoSafeNtfyChunks(serializedDelta: string): string[] {
+  const MAX_RAW_SLICE = 2600;
+  const MAX_ENVELOPE_BYTES = 3850;
+  const slices: string[] = [];
+  let cursor = 0;
+
+  while (cursor < serializedDelta.length) {
+    let end = Math.min(serializedDelta.length, cursor + MAX_RAW_SLICE);
+    let candidate = serializedDelta.slice(cursor, end);
+    // Shrink if heavy JSON quote/newline escaping pushes envelope near ntfy's 4096-byte limit
+    while (candidate.length > 400 && JSON.stringify(candidate).length + 220 > MAX_ENVELOPE_BYTES) {
+      end = cursor + Math.floor((end - cursor) * 0.8);
+      candidate = serializedDelta.slice(cursor, end);
+    }
+    slices.push(candidate);
+    cursor = end;
+  }
+
+  return slices.length > 0 ? slices : ['{}'];
+}
+
+/**
+ * Executes a network fetch wrapped with an AbortController timeout (default 6000ms)
  * and a try/finally block so slow or unreachable endpoints never hang Cloud Sync.
  */
 async function fetchWithTimeout(
   url: string,
   init: RequestInit = {},
-  timeoutMs = 2500
+  timeoutMs = 6000
 ): Promise<Response> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
@@ -1456,14 +1503,16 @@ async function fetchWithTimeout(
 
 /**
  * Pushes the latest merged state to:
- * 1. Local Vite/Express server endpoint `/api/sync` (persisted to `./cloud_sync_state.json`)
- * 2. Cross-device browser relay (`ntfy.sh/jbray-dg-199x-sync` chunked JSON packets + `bytebin` blob fallback)
+ * 1. Local Vite/Express server endpoint `/api/sync` (when running on localhost)
+ * 2. Cross-device browser relay (`ntfy.sh/jbray-dg-199x-sync` compact JSON packets — typically 1–2 requests!)
  */
 export async function pushStateToCloud(
   state: AppExportPayload
-): Promise<{ ok: boolean; syncedState?: AppExportPayload }> {
+): Promise<{ ok: boolean; syncedState?: AppExportPayload; chunksSent?: number }> {
   let serverMergedState: AppExportPayload | undefined;
-  let anySuccess = false;
+  let serverOk = false;
+  let relayOk = false;
+  let chunksSent = 0;
 
   const combinedDeletedIds = mergeDeletedIds(state.deletedIds);
   const deletedSet = new Set<string>(combinedDeletedIds);
@@ -1487,72 +1536,43 @@ export async function pushStateToCloud(
     deviceId: state.deviceId || getOrCreateDeviceId()
   };
 
-  // 1. Push to /api/sync server endpoint (with 2500ms AbortController timeout)
-  try {
-    const res = await fetchWithTimeout(
-      '/api/sync',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cleanState)
-      },
-      2500
-    );
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.state) {
-        serverMergedState = data.state as AppExportPayload;
+  // 1. Push to /api/sync ONLY on local dev servers (skip on GitHub Pages / static hosts to avoid wasted 404s)
+  if (shouldUseLocalApiSync()) {
+    try {
+      const res = await fetchWithTimeout(
+        '/api/sync',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cleanState)
+        },
+        3000
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.state) {
+          serverMergedState = data.state as AppExportPayload;
+        }
+        serverOk = true;
       }
-      anySuccess = true;
+    } catch {
+      // Server endpoint unavailable; proceed to cloud relay
     }
-  } catch {
-    // Server endpoint may be unavailable on static hosts; proceed to cloud relay
-  } finally {
-    // Completed /api/sync attempt
   }
 
-  // 2. Push compact delta packet to cross-device relay (ntfy.sh + bytebin pointer fallback)
+  // 2. Push compact delta packet directly to cross-device relay (ntfy.sh)
   try {
     const delta = buildCompactDeltaPacket(
       cleanState.forceOverwrite ? cleanState : serverMergedState || cleanState
     );
 
-    // Optional full blob upload to bytebin.lucko.me (CORS-enabled JSON store)
-    try {
-      const blobRes = await fetchWithTimeout(
-        'https://bytebin.lucko.me/post',
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(delta)
-        },
-        2500
-      );
-      if (blobRes.ok) {
-        const blobData = await blobRes.json();
-        if (blobData && blobData.key) {
-          delta.blobUrl = `https://bytebin.lucko.me/${blobData.key}`;
-        }
-      }
-    } catch {
-      // Ignore if bytebin is unreachable; chunked ntfy payload carries full delta
-    } finally {
-      // Completed bytebin attempt
-    }
-
     const serializedDelta = JSON.stringify(delta);
-    const MAX_CHUNK_SIZE = 2600;
-    const totalChunks = Math.max(
-      1,
-      Math.ceil(serializedDelta.length / MAX_CHUNK_SIZE)
-    );
+    const slices = splitDeltaIntoSafeNtfyChunks(serializedDelta);
+    const totalChunks = slices.length;
     const batchId = `${delta.updatedAt}-${Math.random().toString(36).slice(2, 6)}`;
 
+    let allChunksSucceeded = true;
     for (let i = 0; i < totalChunks; i++) {
-      const slice = serializedDelta.slice(
-        i * MAX_CHUNK_SIZE,
-        (i + 1) * MAX_CHUNK_SIZE
-      );
       const envelope: NtfyChunkEnvelope = {
         _dgSyncChunk: true,
         channel: CLOUD_SYNC_CHANNEL,
@@ -1561,28 +1581,49 @@ export async function pushStateToCloud(
         updatedAt: delta.updatedAt,
         chunkIndex: i,
         totalChunks,
-        data: slice
+        data: slices[i]
       };
-      const ntfyRes = await fetchWithTimeout(
-        `https://ntfy.sh/${CLOUD_SYNC_CHANNEL}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8',
-            Title: 'DG Cloud Sync'
-          },
-          body: JSON.stringify(envelope)
-        },
-        2500
-      );
-      if (ntfyRes.ok) {
-        anySuccess = true;
+
+      let chunkOk = false;
+      for (let attempt = 0; attempt < 2 && !chunkOk; attempt++) {
+        try {
+          const ntfyRes = await fetchWithTimeout(
+            `https://ntfy.sh/${CLOUD_SYNC_CHANNEL}`,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8',
+                Title: 'DG Cloud Sync'
+              },
+              body: JSON.stringify(envelope)
+            },
+            6000
+          );
+          if (ntfyRes.ok) {
+            chunkOk = true;
+          } else if (attempt === 0) {
+            await new Promise((r) => setTimeout(r, 450));
+          }
+        } catch {
+          if (attempt === 0) {
+            await new Promise((r) => setTimeout(r, 450));
+          }
+        }
+      }
+
+      if (chunkOk) {
+        chunksSent++;
+      } else {
+        allChunksSucceeded = false;
+        break;
       }
     }
+
+    relayOk = allChunksSucceeded && chunksSent === totalChunks;
   } catch {
     // Ignore network errors when offline
   } finally {
-    if (anySuccess) {
+    if (relayOk || serverOk) {
       try {
         localStorage.setItem(CLOUD_LAST_SYNC_KEY, new Date().toISOString());
       } catch {
@@ -1591,7 +1632,7 @@ export async function pushStateToCloud(
     }
   }
 
-  return { ok: anySuccess, syncedState: serverMergedState };
+  return { ok: relayOk || serverOk, syncedState: serverMergedState, chunksSent };
 }
 
 /**
@@ -1614,32 +1655,32 @@ export async function pullAndMergeFromCloud(
     deletedIds: mergeDeletedIds(currentLocalState.deletedIds)
   };
   let anyReachable = false;
-  let latestRemoteFp = initialLocalFp;
+  let latestRemoteFp: string | null = null;
 
-  // 1. Pull from local/container server endpoint `/api/sync`
+  // 1. Pull from local/container server endpoint `/api/sync` (localhost dev only)
   let serverState: AppExportPayload | null = null;
-  try {
-    const res = await fetchWithTimeout(
-      `/api/sync?t=${Date.now()}`,
-      {
-        method: 'GET',
-        headers: { Accept: 'application/json' },
-        cache: 'no-store'
-      },
-      2500
-    );
-    if (res.ok) {
-      anyReachable = true;
-      const data = await res.json();
-      if (data && data.state && Array.isArray(data.state.history)) {
-        serverState = data.state as AppExportPayload;
-        latestRemoteFp = computeDataFingerprint(serverState);
+  if (shouldUseLocalApiSync()) {
+    try {
+      const res = await fetchWithTimeout(
+        `/api/sync?t=${Date.now()}`,
+        {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store'
+        },
+        3000
+      );
+      if (res.ok) {
+        anyReachable = true;
+        const data = await res.json();
+        if (data && data.state && Array.isArray(data.state.history)) {
+          serverState = data.state as AppExportPayload;
+          latestRemoteFp = computeDataFingerprint(serverState);
+        }
       }
+    } catch {
+      // Ignore if server route is unavailable
     }
-  } catch {
-    // Ignore if server route is unavailable
-  } finally {
-    // Completed /api/sync pull attempt
   }
 
   // 2. Pull from cross-device ntfy.sh relay (`jbray-dg-199x-sync`)
@@ -1651,7 +1692,7 @@ export async function pullAndMergeFromCloud(
         method: 'GET',
         cache: 'no-store'
       },
-      2500
+      6000
     );
     if (ntfyRes.ok) {
       anyReachable = true;
@@ -1846,11 +1887,23 @@ export async function pullAndMergeFromCloud(
 
   const finalMergedFp = computeDataFingerprint(workingState);
 
+  // If the cloud relay is currently empty (e.g., after ntfy's 12h cache TTL), automatically
+  // push whenever this device has any local rounds/bag changes beyond the built-in baseline!
+  const builtInBaselineFp = computeDataFingerprint({
+    history: INITIAL_USER_EXPORT.history,
+    bag: INITIAL_DISC_BAG,
+    deletedIds: []
+  });
+  const needsCloudPush =
+    latestRemoteFp !== null
+      ? finalMergedFp !== latestRemoteFp
+      : finalMergedFp !== builtInBaselineFp;
+
   return {
     ok: anyReachable,
     mergedState: workingState,
     hasRemoteUpdates: finalMergedFp !== initialLocalFp,
-    needsCloudPush: finalMergedFp !== latestRemoteFp
+    needsCloudPush
   };
 }
 
