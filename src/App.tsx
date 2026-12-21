@@ -611,6 +611,10 @@ export default function App() {
             if (r.date === '2026-11-03' && courseNorm === 'harmon') {
               continue;
             }
+            // Collapse any raw device-scored duplicate of the canonical 2026-12-20 Art Nine doubleheader
+            if (r.date === '2026-12-20' && courseNorm === 'artnine') {
+              continue;
+            }
             const sigKey = `${r.date}::${courseNorm}::${r.players?.[0]?.total ?? ''}`;
             if (builtInCourseDateScoreKeys.has(sigKey)) {
               continue;

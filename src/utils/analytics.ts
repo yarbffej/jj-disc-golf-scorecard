@@ -3363,14 +3363,14 @@ export function buildLivePersonalFlightProfile(
       '"Don’t bend down—stay straight up when I release it" with a smooth chest-high pull-through.';
   } else if (disc.id === 'innova-star-mirage') {
     howItFliesForMe =
-      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): 172.1g Hot Pink Star Mirage [3|4|-3|0] with Black Samurai stamp. Ultra-shallow rim & zero fade make it an effortless wooded right-drifting approach disc and low-power tunnel finesse putter!';
+      '🌟 12/20 Art Nine Doubleheader Debut (5H · 1st Career Birdie!): 172.1g Hot Pink Star Mirage [3|4|-3|0] — ultra-shallow "narrow feeling in the hand" with crazy effortless glide ("went super far, barely any effort!"). Sealed your Bogey-Free 23 (-4) Art Nine Record tie on R2 H9 in the dark!';
     swingCue =
-      'Throw smooth at 60–75% power with a clean fan grip — let its -3 turn and 0 fade drift gently right without forcing it.';
+      'Throw smooth at 60–75% power with a clean fan grip — barely needs any effort to glide pin-high and drift right.';
   } else if (disc.id === 'innova-dx-stingray') {
     howItFliesForMe =
-      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): Max-weight 179.9g Hot Pink DX Stingray [4|5|-3|1] with emerald sparkle foil (Ltd Ed 012/500). Bridges Mako3 and Rollo for smooth, high-glide right-turning midranges and easy hyzer-flips!';
+      '🔥 12/20 Art Nine Debut — PERFECT 3/3 BIRDIES (100% · -3!!): Max-weight 179.9g Hot Pink DX Stingray [4|5|-3|1] (Ltd Ed 012/500). Parked R1 H7 to 5 ft (and self-putted it in!), parked R1 H8 right at the pin, and nailed R2 H7 to fuel back-to-back 23 (-4) Art Nine Course Records!';
     swingCue =
-      'Use a relaxed, level chest-high release on flat lines for effortless right drift, or slight hyzer to flip flat down wooded corridors.';
+      'Relaxed, low chest-high release — tracks dead-straight on low tunnel skids right up to the basket.';
   } else if (disc.id === 'innova-champion-lynx-it') {
     howItFliesForMe =
       '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): 175.2g Translucent Hot Pink Champion Lynx (IT) [7|6|-3|1] with blue sparkle Surfing Lynx foil. Brings back the beloved 6-glide IT mold in durable Champion plastic for laser hyzer-flips and smooth wooded S-curves!';
@@ -4018,9 +4018,9 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-hot-pink-archangel':
     '🪽 Brand-New Hot Pink DX Archangel [8|6|-4|1] — BACK IN THE BAG on 11/23 Black Hoof H2! Succeeds your vaulted 8-Birdie Royal Blue Archangel!',
   'innova-star-mirage':
-    '📦 Ordered 11/28 (En Route!) · 172.1g Hot Pink Samurai Star Mirage [3|4|-3|0] — Zero-fade understable touch putter & wooded right-drift approach specialist!',
+    '🌟 12/20 Art Nine Debut (5H · 1 Birdie)! Effortless zero-effort glide — sealed your Bogey-Free 23 (-4) Art Nine Record tie with its 1st career Birdie on R2 H9 in the dark!',
   'innova-dx-stingray':
-    '📦 Ordered 11/28 (En Route!) · 179.9g Hot Pink DX Stingray [4|5|-3|1] (Ltd 012/500) — High-glide understable midrange workhorse bridging Mako3 & Rollo!',
+    '🔥 12/20 Art Nine Debut — PERFECT 3/3 BIRDIES (100% · 2.00 Avg)! Parked R1 H7 (5ft self-putt!), R1 H8, & R2 H7 across back-to-back 23 (-4) Art Nine Course Records!',
   'innova-champion-lynx-it':
     '📦 Ordered 11/28 (En Route!) · 175.2g Hot Pink Champion Lynx (IT) [7|6|-3|1] — Surfing Lynx 6-glide understable fairway returning the IT mold to Cotton Candy!',
   'innova-proto-glow-dragon':
@@ -4034,7 +4034,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-it':
     '⭐ Pinpoint Fairway Favorite! Striped a dead-flat heavy-wind ace-run Birdie 2 on Sar-Ko H3 (11/11), 1ft park on H3 (11/05), 5ft past H7 (11/09) & SMP Wooded H6/H17 Pars.',
   'innova-mako3':
-    '🔄 BACK IN MAIN BAG 12/02! #1 Dead-Straight Midrange Workhorse — Bombed ~192ft on Prairie Pass H3 for Par 3 (11/15), 2ft park on Sar-Ko H6 (21 PB), 277ft SMP H13 laser & 12 Birdies!',
+    '🏆 12/20 Art Nine Comeback (3 Birdies in Back-to-Back 23 / -4 Records · 16 Career Birdies!) — "I think I like it better than the other one!" Plus Sar-Ko H6 2ft park (21 PB) & Prairie Pass H3 ~192ft Par!',
   'innova-rollo':
     '⭐ #1 Right-Turn & Uphill Weapon! Parked 208ft SMP Wooded H5 right under basket for Birdie 2 (11/17!), climbed 338ft H16 to 5ft, + Prairie Pass H2/H10 Pars & 6× Sar-Ko H9 Birdies!',
   'innova-roadrunner':
@@ -4066,7 +4066,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-firebird':
     '📦 Archived / Lost on Mize H1 (15 holes, 40% Birdies) — early headwind/skip workhorse before being lost in heavy rough.',
   'innova-proto-glow-aviar':
-    '🍬 Cotton Candy Debut 11/23! First throws on Black Hoof Championship (65 PB tie!) H2, H6, H11 & H14 ("Color Aviar") — beadless Mint Collector putter!',
+    '★ 12/20 Art Nine R2 H6 4-ft Park Birdie! Missed EVERY tree on an up-and-left gap ("That was perfect! Let it get the birdie!") during your Bogey-Free 23 (-4) Record + 11/23 Black Hoof 18 Debut!',
   'innova-yeti-pro-aviar':
     '🏆 Breakout Cotton Candy Putter [2|3|0|1]! Powered 11/22 BOGEY-FREE 24 (-3) Art Nine PB tie (H5 Birdie!), sealed 11/23 Black Hoof H17 Birdie, & saved Heritage H16 bush scramble!',
   'innova-sugar-glow-roc':

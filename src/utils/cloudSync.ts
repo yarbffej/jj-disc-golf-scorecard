@@ -556,6 +556,14 @@ export function mergeRoundHistories(
     // Filter out accidental 2026-11-03 Harmon Park flip (replaced by canonical 2026-11-03 Sar-Ko-Par round)
     let courseNorm = normalizeCourseSignature(candidate.courseName);
     if (candidate.date === '2026-11-03' && courseNorm === 'harmon') return;
+    // Collapse any raw device-scored duplicate of the canonical 2026-12-20 Art Nine doubleheader
+    if (
+      candidate.date === '2026-12-20' &&
+      courseNorm === 'artnine' &&
+      !CANONICAL_BUILT_IN_ROUND_IDS.has(candidate.id)
+    ) {
+      return;
+    }
 
     const candJ = candidate.players?.find((p) => p.id === 'jeffery')?.total ?? '';
     // Normalize 2026-11-08 Art Nine round (1794178980671) that was accidentally logged under default Sar-Ko-Par Trails on phone

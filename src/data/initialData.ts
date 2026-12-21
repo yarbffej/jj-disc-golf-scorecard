@@ -2158,11 +2158,11 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     cardImage: './assets/aistudio/card_star_mirage_pink.jpg',
     name: 'Star Mirage',
     brand: 'Innova',
-    slotCategory: 'Putter 6 (Cotton Candy · On Order 11/28) · Understable Touch Putt & Approach [3|4|-3|0]',
+    slotCategory: 'Putter 5 (Cotton Candy Active Bag) · Understable Touch Putt & Approach [3|4|-3|0]',
     plastic: 'Star',
     weightGrams: 172,
     colorStamp: 'Hot Pink Star · Black Samurai Foil Stamp (172.1g)',
-    orderNumber: 'Cotton Candy Bag Addition — Ordered Nov 28, 2026 (En Route)',
+    orderNumber: 'Cotton Candy Bag Addition — Ordered Nov 28, 2026 · Debuted Dec 20, 2026',
     type: 'Putter',
     speedTier: 'SPD 2-4',
     stabilitySlot: 'Understable',
@@ -2176,30 +2176,30 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     moldAndFlight:
       'Ultra-shallow, effortless understable touch putter & approach disc [3 | 4 | -3 | 0] in 172.1g Hot Pink Star plastic with Black Samurai stamp. Low-profile grip with zero fade (0) and silky right-drifting turnovers at low arm speed.',
     courseStrategy:
-      'Putter 6 in your 21-Disc Cotton Candy Main Bag (On Order 11/28): Effortless short right-drifting wooded approaches, standstill patent-pending scrambles, and straight low-power jump putts without any left fade.',
+      'Putter 5 in your 21-Disc Cotton Candy Main Bag: Effortless short right-drifting wooded approaches, standstill scrambles, and gliding wooded tee shots — barely needs any effort to cruise pin-high!',
     personalFlightNotes:
-      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): Hot Pink Samurai Star Mirage [3|4|-3|0] (172.1g) joins your Cotton Candy bag as your zero-fade understable finesse putter & wooded right-turn approach specialist.',
-    fieldTestRank: '📦 On Order 11/28 (En Route) · Understable Touch Putt & Approach [3|4|-3|0]',
+      '🌟 12/20 ART NINE DOUBLEHEADER DEBUT (5H · 1st Career Birdie on R2 H9 in the dark!): Shallow "narrow feeling in the hand" with crazy effortless glide ("went super far, barely any effort!"). Sealed your Bogey-Free 23 (-4) All-Time Art Nine Record tie on R2 H9 by kissing a 2-inch tree right beside the pin for Birdie 2!',
+    fieldTestRank: '🌟 12/20 Art Nine Debut · R2 H9 Closer Birdie in Bogey-Free 23 (-4) Record!',
     backComments:
-      'Innova Star Mirage [3 | 4 | -3 | 0] (172.1g · Hot Pink Star w/ Black Samurai stamp). Ordered Nov 28, 2026 — awaiting first on-course throw!',
+      'Innova Star Mirage [3 | 4 | -3 | 0] (172.1g · Hot Pink Star w/ Black Samurai stamp). Debuted 12/20 at The Art Nine @ SMP — closed out a Bogey-Free 23 (-4) All-Time Record tie with its 1st career Birdie on H9!',
     transcriptStats:
-      'Ordered 11/28/2026 (En Route) — Ready for debut in your 21-disc Cotton Candy bag!',
+      '12/20 Art Nine Debut (5H): 1st Career Birdie on R2 H9 to seal Bogey-Free 23 (-4) PB + effortless glide on H3/H4/H8!',
     caddieScenarios: ['calm', 'tailwind', 'cross_lr'],
     caddieRoleNote:
-      '172.1g Hot Pink Star Mirage — Understable Touch Putter & Zero-Fade Right-Drift Approach [3|4|-3|0] (Ordered 11/28)'
+      '172.1g Hot Pink Star Mirage — Understable Touch Putter & R2 H9 Record-Sealing Birdie Finisher [3|4|-3|0]'
   },
   {
     id: 'innova-dx-stingray',
     ownerId: 'jeffery',
-    cardNumber: '#09 OF 21',
+    cardNumber: '#08 OF 21',
     cardImage: './assets/aistudio/card_dx_stingray_hot_pink.jpg',
     name: 'DX Stingray',
     brand: 'Innova',
-    slotCategory: 'Midrange 3 (Cotton Candy · On Order 11/28) · Understable Midrange Workhorse [4|5|-3|1]',
+    slotCategory: 'Midrange 3 (Cotton Candy Active Bag) · Understable Midrange Workhorse [4|5|-3|1]',
     plastic: 'DX',
     weightGrams: 180,
     colorStamp: 'Hot Pink DX · Emerald Sparkle Foil Stingray Stamp (179.9g · Ltd Ed 012/500)',
-    orderNumber: 'Cotton Candy Bag Addition — Ordered Nov 28, 2026 (En Route)',
+    orderNumber: 'Cotton Candy Bag Addition — Ordered Nov 28, 2026 · Debuted Dec 20, 2026',
     type: 'Midrange',
     speedTier: 'SPD 2-4',
     stabilitySlot: 'Understable',
@@ -2211,19 +2211,19 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     idealMinFeet: 110,
     idealMaxFeet: 235,
     moldAndFlight:
-      'Classic large-diameter understable midrange workhorse [4 | 5 | -3 | 1] in max-weight 179.9g Hot Pink DX plastic with Emerald Sparkle foil Stingray stamp. Effortless 5-glide carry that tracks smoothly right on flat RHBH throws or hyzer-flips dead straight down tight tunnels.',
+      'Classic large-diameter understable midrange workhorse [4 | 5 | -3 | 1] in max-weight 179.9g Hot Pink DX plastic with Emerald Sparkle foil Stingray stamp. Effortless 5-glide carry that tracks dead straight on low tunnel skids or smooth right-drifting RHBH turns.',
     courseStrategy:
-      'Midrange 3 in your 21-Disc Cotton Candy Main Bag (On Order 11/28): Bridges your Proto Glow Mako3 [5|5|0|0] and Star Rollo [5|6|-4|1] — controllable gliding right-drifting wooded midranges, easy tailwind floaters, and low-effort tunnel hyzer-flips.',
+      'Midrange 3 in your 21-Disc Cotton Candy Main Bag: Instant Art Nine birdie weapon! Bridges your 176g Glow Mako3 [5|5|0|0] and Star Rollo [5|6|-4|1] — low controlled tunnel skids and effortless pin-seeking approaches.',
     personalFlightNotes:
-      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): Max-weight 179.9g Hot Pink DX Stingray [4|5|-3|1] with emerald sparkle foil (Limited Edition 012/500) adds a smooth, controllable right-turning midrange slot right between Mako3 and Rollo.',
-    fieldTestRank: '📦 On Order 11/28 (En Route) · Understable Midrange Workhorse [4|5|-3|1]',
+      '🔥 12/20 ART NINE DEBUT — 3-FOR-3 BIRDIE MACHINE (100% Birdie Rate · 2.00 Avg · -3!!): Instant love on first toss ("That was pretty nice, I like that Stingray!"). Parked R1 H7 to 5 ft left and putted with the Stingray itself for Birdie 2, parked R1 H8 right at the pin for back-to-back Birdie 2s (fueling 5 straight birdies in your 23 / -4 PB!), then nailed R2 H7 for 3-for-3 career Birdies!',
+    fieldTestRank: '🔥 12/20 Art Nine Debut · 3/3 Birdies (100% · 2.00 Avg) in Back-to-Back 23 (-4) PBs!',
     backComments:
-      'Innova DX Stingray [4 | 5 | -3 | 1] (179.9g · Hot Pink DX w/ Emerald Sparkle stamp · 012/500). Ordered Nov 28, 2026 — awaiting first on-course throw!',
+      'Innova DX Stingray [4 | 5 | -3 | 1] (179.9g · Hot Pink DX w/ Emerald Sparkle stamp · 012/500). Debuted 12/20 at The Art Nine @ SMP going a perfect 3-for-3 Birdies across back-to-back 23 (-4) All-Time Course Records!',
     transcriptStats:
-      'Ordered 11/28/2026 (En Route) — Ready for debut in your 21-disc Cotton Candy bag!',
+      '12/20 Art Nine Debut: PERFECT 3/3 BIRDIES (R1 H7 tee+putt 5ft, R1 H8 parked, R2 H7 birdie) = 2.00 Avg (-3)!',
     caddieScenarios: ['calm', 'tailwind', 'cross_lr'],
     caddieRoleNote:
-      '179.9g Hot Pink DX Stingray — Controllable Understable Midrange Workhorse & Smooth Right-Turn Shaper [4|5|-3|1] (Ordered 11/28)'
+      '179.9g Hot Pink DX Stingray — 3/3 (100%) Birdie Debut Midrange Workhorse & Low Tunnel Laser [4|5|-3|1]'
   },
   {
     id: 'innova-champion-lynx-it',
@@ -2474,12 +2474,12 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     courseStrategy:
       'Putter 2 in the Cotton Candy Sugar High Main Bag: Replaces Star Sync / Star Aviar for beadless 130–185ft tee shots (like Sar-Ko-Par H1 & Art Nine H7) and floaty Circle 2 touch putts.',
     personalFlightNotes:
-      '11/23 Black Hoof Championship Debut (4H): First logged throws in your 65 (+11) All-Time 18-Hole PB tie ("Color Aviar" on H2, H6, H11 around the tree & H14)—commit smoothly without holding back for straight beadless float!',
-    fieldTestRank: '🍬 11/23 Black Hoof 18 Debut · Beadless Driving & Touch Putter [2|3|0|1]',
+      '★ 12/20 ART NINE R2 H6 4-FT LASER PARK BIRDIE 2 (1st Career Birdie in Bogey-Free 23 / -4 Record!): Pulled from putter slot for an up-and-left wooded gap — missed EVERY tree and parked 4 ft from the pin ("That was perfect! Let it get the birdie!"). Also logged 11/23 Black Hoof 18 Debut (65 / +11 PB tie).',
+    fieldTestRank: '★ 12/20 Art Nine R2 H6 4ft Park Birdie! · Beadless Driving & Touch Putter [2|3|0|1]',
     backComments:
-      'Mint Collector Edition Innova Proto Glow Aviar [2 | 3 | 0 | 1]. Beadless putter feel with grippy Proto Glow polymer for straight short-hole tee drives and confident touch approaches.',
+      'Mint Collector Edition Innova Proto Glow Aviar [2 | 3 | 0 | 1]. Beadless putter feel with grippy Proto Glow polymer — pure 4-ft gap laser birdie on 12/20 Art Nine R2 H6 during your Bogey-Free 23 (-4) Record!',
     transcriptStats:
-      '11/23 Debut: Black Hoof Championship H2, H6, H11 & H14 in 65 (+11) 18-Hole PB tie!',
+      '12/20 Art Nine R2 H6: 4-ft parked laser Birdie 2 (missed every tree!) + 11/23 Black Hoof 18 Debut (65 PB tie)!',
     caddieScenarios: ['calm', 'tailwind', 'cross_lr'],
     caddieRoleNote:
       'Proto Glow Aviar — Sugar High Main Bag Beadless Driving & Touch Putter [2|3|0|1]'
@@ -3137,10 +3137,10 @@ const CORE_DISC_UPDATES_V86: Record<string, Partial<DiscItem>> = {
     orderNumber: '1010 Discs Order #277696 (Sep 30, 2026 · Restored to Main Bag Dec 2, 2026)',
     price: '$15.99',
     personalFlightNotes:
-      '🔄 BACK IN MAIN BAG 12/02 (Swapped in for Cotton Candy Proto Glow Mako3!) · 11/05 Sar-Ko-Par H6 (165ft) 2-FT PARKED BIRDIE 2 ★ (21 / -6 PB Round!) + 11/15 Prairie Pass H3 ~192ft Laser Par + 11/03 H2 (192ft) Birdie 2 ★!',
-    fieldTestRank: '🎯 Back In Main Bag 12/02 · Sar-Ko H6 (2ft Park!) & 12-Birdie Workhorse [5|5|0|0]',
+      '🔄 BACK IN MAIN BAG 12/02 & DOMINANT 12/20 ART NINE COMEBACK (3 Birdies across 6H, -3, 2.50 Avg in Back-to-Back 23 / -4 Course Records!): Sparked R1 5-birdie streak on H4 & H6, nearly aced/birdied H9 off top band ("I think I like it better than the other one!"), and nailed R2 H2 Birdie! Plus 11/05 Sar-Ko H6 2ft Park Birdie (21 PB)!',
+    fieldTestRank: '🏆 12/20 Art Nine Comeback (3 Birdies in 23/23 Records!) · 15-Birdie Workhorse [5|5|0|0]',
     transcriptStats:
-      'Restored 12/02 · 11/05 Sar-Ko-Par H6 (21 PB) 2ft Park Birdie + 11/15 Prairie Pass H3 ~192ft Par + 11/03 H2 Birdie!'
+      '12/20 Art Nine Comeback: 3 Birdies / 0 Bogeys across 6H (R1 H4, R1 H6, R2 H2) in back-to-back 23 (-4) PBs + 11/05 Sar-Ko H6 2ft Park!'
   },
   'innova-archangel': {
     cardImage: './assets/aistudio/card_dx_archangel_order_front_79dc09a3.jpg',
@@ -11553,6 +11553,481 @@ Hole-by-Hole Recap:
   ]
 };
 
+const ROUND_2026_12_20_ART_NINE_2: HistoricalRound = {
+  id: 1797809900002,
+  courseName: 'The Art Nine @ SMP',
+  totalHoles: 9,
+  date: '2026-12-20',
+  duration: '00:20:00',
+  par: 27,
+  weather: 'Dusk · Calm & Quiet',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '🏆🔥 BOGEY-FREE 23 (-4) ALL-TIME ART NINE RECORD TIE (Back-to-Back 23s · 4 Birdies, 5 Pars, 0 Bogeys!) — Jeffery finished his solo dusk doubleheader in near-darkness with a surgical Bogey-Free 23 (-4)! Highlights: 1st career Proto Glow Aviar Birdie 2 on H6 (missed EVERY tree to 4 ft!), DX Stingray stayed a PERFECT 3/3 Birdies on H7 (+ KC Pro Aviar putt!), and Hot Pink Star Mirage sealed the Bogey-Free 23 with its 1st career Birdie 2 on H9 (kissed a 2-inch tree right beside the pin!).',
+  roundTranscript: `The Art Nine @ SMP — Solo Dusk Doubleheader Round 2 (2026-12-20 · 9 Holes · Par 27 · 1,031 ft) — Jeffery 23 (-4 · BOGEY-FREE · 4 Birdies, 5 Pars, 0 Bogeys — TIES BRAND-NEW ALL-TIME ART NINE RECORD!!).
+Played immediately after Round 1's record 23 (-4) as dusk fell ("It's dark now — curious how I did!"), turning into a clean, bogey-free clinic showcasing the new Cotton Candy additions!
+🚀 BREAKOUT DISCS OF ROUND 2:
+- Proto Glow Aviar (H6): Pulled from the putter slot ("rarely ever throw that!") for an up-and-left wooded gap — missed every single tree and parked 4 feet from the basket for its 1st career Birdie 2!
+- DX Stingray (H7): Clipped a left guardian tree that stopped it right pin-high + KC Pro Aviar birdie putt → DX Stingray is now 3-for-3 (100% Birdie Rate!) in its career debut!
+- Star Mirage (H3, H4, H8, H9): Dialed in its effortless zero-effort glide all loop, survived a heartbreaker downhill Nova spit-out on H8, then clipped a tiny 2-inch tree right beside the H9 pin to drop in its 1st career Birdie 2 and seal the Bogey-Free 23 (-4)!
+- Original 176g Glow Mako3 (H1–H2): Opened Par 3 + Birdie 2 (drained comebacker after cruising past the H2 pin!).
+Hole-by-Hole Recap:
+- H1 (132ft, Par 3): Jeffery 3 (Par). Original 176g Glow Mako3 right down the middle (clipped a tree) + XT Glow Nova approach & putt for opening Par 3.
+- H2 (103ft, Par 3): Jeffery 2 (★ BIRDIE!). Switched from Stingray to 176g Glow Mako3 straight past the pin, drained the comebacker for Birdie 2!
+- H3 (100ft, Par 3): Jeffery 3 (Par). Hot Pink Star Mirage effortless glide turned pin-high 20 ft right ("Super far, barely any effort!"); birdie bid grazed top band → XT Glow Nova Par 3.
+- H4 (146ft, Par 3): Jeffery 3 (Par). Star Mirage threaded the gap with a nice skip (came up short) + soft XT Glow Nova drop ("like the way it drops") → Par 3.
+- H5 (111ft, Par 3): Jeffery 3 (Par). Halloween Star Sync tee drive (slightly late release off aim), saved Par 3.
+- H6 (116ft, Par 3): Jeffery 2 (★ 1ST CAREER PROTO GLOW AVIAR BIRDIE!). Up-and-left gap laser missed every tree and parked 4 ft away ("That was perfect! Let it get the birdie!") → Birdie 2!
+- H7 (84ft, Par 3): Jeffery 2 (★ 3-FOR-3 DX STINGRAY BIRDIE!). DX Stingray clipped a left tree pin-high + KC Pro Aviar drained the putt ("Bird. Bird.") → Birdie 2!
+- H8 (102ft, Par 3): Jeffery 3 (Par). Hot Pink Star Mirage tree kick right-then-left to 10 ft short ("It's pink — better be able to see that thing!"); downhill XT Glow Nova putt hit basket, wobbled & spit out → Par 3!
+- H9 (137ft, Par 3): Jeffery 2 (★ 1ST CAREER STAR MIRAGE BIRDIE — BOGEY-FREE 23!). Chose Star Mirage in the dusk dark — kissed a tiny 2-inch tree right beside the pin ("of any of the trees, probably the best!") → tapped in Birdie 2 for a Bogey-Free 23 (-4) All-Time Art Nine Record tie!`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 23 }
+  ],
+  holes: [
+    {
+      number: 1,
+      par: 3,
+      distance: 132,
+      scores: { jeffery: 3 },
+      voiceTranscript:
+        'Original 176g Glow Mako3 straight down the middle (clipped a tree) + XT Glow Nova approach & tap-in for opening Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '176g Glow Mako3 down the middle (clipped tree) + XT Glow Nova approach for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 103,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ BIRDIE 2! 176g Glow Mako3 dead-straight down the lane — cruised past the pin and drained the comebacker ("Nice! Birdie!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ 176g Glow Mako3 straight past pin + drained comebacker for Birdie 2!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 100,
+      scores: { jeffery: 3 },
+      voiceTranscript:
+        'Hot Pink Star Mirage effortless glide turned pin-high 20 ft right ("Super far — barely any effort!"); birdie run grazed top band → XT Glow Nova Par 3.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-star-mirage',
+          discUsed: 'Star Mirage',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 20,
+          voiceNote: 'Star Mirage effortless turn pin-high 20 ft right (bid hit top) + XT Glow Nova Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-star-mirage' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 146,
+      scores: { jeffery: 3 },
+      voiceTranscript:
+        'Star Mirage through the gap with a sweet skip ("That one likes to skip — I like that!"), came up short + soft XT Glow Nova drop ("like the way it drops") → Par 3.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-star-mirage',
+          discUsed: 'Star Mirage',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Star Mirage gap skip (short) + soft XT Glow Nova drop for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-star-mirage' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 111,
+      scores: { jeffery: 3 },
+      voiceTranscript:
+        'Halloween Star Sync tee drive (slightly late release off aim), scrambled clean to keep the bogey-free card alive with Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halloween-sync',
+          discUsed: 'Halloween Star Sync',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Halloween Star Sync slightly late release + clean Par 3 save',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 116,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ 1ST CAREER PROTO GLOW AVIAR BIRDIE 2 (4-FT PARK)! Pulled from putter slot ("rarely ever throw that!") up & left — missed EVERY tree and parked 4 ft from the pin ("That was perfect! Let it get the birdie!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-proto-glow-aviar',
+          discUsed: 'Proto Glow Aviar',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 4,
+          voiceNote: '★ Proto Glow Aviar pure gap laser — missed EVERY tree & parked 4 ft for Birdie 2!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-proto-glow-aviar' },
+            { shotType: 'putt', discId: 'innova-proto-glow-aviar' }
+          ]
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 84,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ 3-FOR-3 DX STINGRAY BIRDIE 2 (100% CAREER RATE)! DX Stingray clipped a left tree that stopped it right pin-high + KC Pro Aviar drained the putt ("Bird. Bird.")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-stingray',
+          discUsed: 'DX Stingray',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ DX Stingray tree-stop pin-high + KC Pro Aviar birdie putt (3/3 career Stingray birdies!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-stingray' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 3,
+      distance: 102,
+      scores: { jeffery: 3 },
+      voiceTranscript:
+        'Hot Pink Star Mirage bounced right-then-left off a tree to 10 ft short ("It\'s pink — better be able to see that thing!"); downhill XT Glow Nova putt hit basket, wobbled & spit out → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-star-mirage',
+          discUsed: 'Star Mirage',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 10,
+          voiceNote: 'Star Mirage tree bounce to 10 ft short + brutal downhill XT Glow Nova chain spit-out → Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-star-mirage' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 3,
+      distance: 137,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ 1ST CAREER STAR MIRAGE BIRDIE 2 — SEALS BOGEY-FREE 23 (-4) RECORD TIE! Dusk finale in the dark: Star Mirage kissed a tiny 2-inch tree right next to the pin ("of any of the trees, probably the best!") → tapped in Birdie 2!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-star-mirage',
+          discUsed: 'Star Mirage',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 5,
+          voiceNote: '★ Star Mirage 2-inch tree stop right beside pin → 1st career Mirage Birdie 2 (Bogey-Free 23 / -4 PB tie!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-star-mirage' },
+            { shotType: 'putt', discId: 'innova-star-mirage' }
+          ]
+        }
+      }
+    }
+  ]
+};
+
+const ROUND_2026_12_20_ART_NINE_1: HistoricalRound = {
+  id: 1797808000001,
+  courseName: 'The Art Nine @ SMP',
+  totalHoles: 9,
+  date: '2026-12-20',
+  duration: '00:22:00',
+  par: 27,
+  weather: 'Late Afternoon · Calm & Quiet',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '🏆🔥 NEW ALL-TIME ART NINE COURSE RECORD 23 (-4 · 5 STRAIGHT BIRDIES H4–H8!!) — After Mize fences were locked & Black Hoof 9 H1 had someone practicing stacks of putters, Jeffery pivoted to The Art Nine @ SMP and SHATTERED his 24 (-3) PB! Officially debuted BOTH DX Stingray (back-to-back H7 & H8 parked Birdie 2s, putting H7 with the Stingray itself!) & Star Mirage, while original 176g Glow Mako3 returned with H4 & H6 Birdies + an H9 top-band birdie bid for 22!',
+  roundTranscript: `The Art Nine @ SMP — Solo Doubleheader Round 1 (2026-12-20 · 9 Holes · Par 27 · 1,031 ft) — Jeffery 23 (-4 · NEW ALL-TIME ART NINE PB · 5 STRAIGHT BIRDIES H4–H8, 3 Pars, 1 Bogey!!).
+Backstory: Drove to Mize Elementary first — fences were locked! Pivoted to Black Hoof 9 — some guy camping on Hole #1 tossing a giant stack of practice putters into the basket! Pivoted to The Art Nine @ SMP and immediately shattered the all-time 24 (-3) course record!
+🚀 BREAKOUT DISCS OF ROUND 1:
+- DX Stingray (DEBUT — 2/2 Birdies on H7 & H8!): Instant click on first test toss on H2 ("Pretty nice, I like that Stingray!"). Then laced a super-low tunnel skid on H7 to 5 ft left and let the Stingray putt itself in for its 1st career Birdie 2, followed by parking H8 right at the pin for back-to-back Stingray Birdies!
+- Original 176g Glow Mako3 (COMEBACK — H4 & H6 Birdies + H9 top-band bid for 22!): Ignited the 5-hole birdie run on H4, audibled off Roc on H6 for a dead-straight Birdie 2 ("Birdie. Again."), and hit top band on H9 ("I think I like it better than the other one!").
+- DX Alien (H5): Pure Birdie 2 ("I can get it in two — Birdie!") to keep the 5-straight streak rolling.
+- Star Mirage (DEBUT on H2): First throw ever — narrow shallow feel in the hand, pin-high ~10–20 ft left!
+Hole-by-Hole Recap:
+- H1 (132ft, Par 3): Jeffery 3 (Par). DX Glow Roc clipped a tree off the tee ("It's been a while since I threw a disc!") + XT Glow Nova approach to the pin for opening Par 3.
+- H2 (103ft, Par 3): Jeffery 4 (+1). Debuted Star Mirage (narrow grip, ~10–20 ft left pin-high) + tested DX Stingray ("Pretty nice, I like that Stingray!"); hit basket cage for Bogey 4.
+- H3 (100ft, Par 3): Jeffery 3 (Par). Star Rollo threaded the trees and hit the basket ("Hit the basket!") → Par 3.
+- H4 (146ft, Par 3): Jeffery 2 (★ BIRDIE #1 OF 5 STRAIGHT!). Original 176g Glow Mako3 straight through the trees (clipped a branch & bounced clean) + XT Glow Nova birdie putt → Birdie 2!
+- H5 (111ft, Par 3): Jeffery 2 (★ BIRDIE #2 OF 5 STRAIGHT!). Pink DX Alien ("Okay, not bad — I can get it in two!") → Birdie 2!
+- H6 (116ft, Par 3): Jeffery 2 (★ BIRDIE #3 OF 5 STRAIGHT!). Switched off Roc to 176g Glow Mako3 ("Actually Mako, need it straighter!") → drained Birdie 2 ("Birdie. Again.").
+- H7 (84ft, Par 3): Jeffery 2 (★ 1ST CAREER DX STINGRAY BIRDIE — #4 OF 5 STRAIGHT!). Super-low DX Stingray skid to 5 ft left of the pin, then putted with the Stingray itself ("let you get the honor of making the birdie — I made it though!") → Birdie 2!
+- H8 (102ft, Par 3): Jeffery 2 (★ BACK-TO-BACK DX STINGRAY BIRDIE — 5 STRAIGHT H4–H8!). DX Stingray parked right at the pin ("Right there at the pin! Stingray, you might get 2 birdies!") → Birdie 2!
+- H9 (137ft, Par 3): Jeffery 3 (Par — SEALS NEW 23 / -4 PB!). Original 176g Glow Mako3 ("I think I like it better than the other one!") tapped two trees off the tee, still rang the birdie bid off the top band for 22, tapped in Par 3 for a NEW ALL-TIME ART NINE PB OF 23 (-4)!`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 23 }
+  ],
+  holes: [
+    {
+      number: 1,
+      par: 3,
+      distance: 132,
+      scores: { jeffery: 3 },
+      voiceTranscript:
+        'DX Glow Roc clipped a tree off the tee ("It\'s been a while since I threw a disc!") + XT Glow Nova approach to the pin for opening Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-glow-roc',
+          discUsed: 'DX Glow Roc',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'DX Glow Roc tree clip + XT Glow Nova pitch-up to pin for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-glow-roc' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 103,
+      scores: { jeffery: 4 },
+      voiceTranscript:
+        'Official course debut of Star Mirage (narrow shallow grip, pin-high 10–20 ft left); hit basket cage on the putt for Bogey 4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-star-mirage',
+          discUsed: 'Star Mirage',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          puttDistanceFeet: 15,
+          voiceNote: 'Star Mirage debut 10–20 ft left, hit basket cage for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-star-mirage' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 100,
+      scores: { jeffery: 3 },
+      voiceTranscript:
+        'Star Rollo threaded through the trees & hit the basket ("Hit the basket!") → tapped in Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo through the trees — hit the basket! Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 146,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ BIRDIE 2 (STARTS 5-STRAIGHT BIRDIE STREAK)! Original 176g Glow Mako3 straight through trees (bounced clean) + XT Glow Nova birdie putt!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ 176g Glow Mako3 through trees + XT Glow Nova drained Birdie 2 (#1 of 5 straight!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 111,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ BIRDIE 2 (#2 OF 5 STRAIGHT)! Pink DX Alien ("Okay, not bad — I can get it in two. Birdie!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-alien',
+          discUsed: 'DX Alien',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Pink DX Alien pure tee shot → drained Birdie 2 (#2 of 5 straight!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-alien' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 116,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ BIRDIE 2 (#3 OF 5 STRAIGHT)! Went straight-line with 176g Glow Mako3 ("Actually Mako, need it straighter!") → drained Birdie 2 ("Birdie. Again.")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ 176g Glow Mako3 straight at pin → Birdie 2 (#3 of 5 straight!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 84,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ 1ST CAREER DX STINGRAY BIRDIE 2 (#4 OF 5 STRAIGHT)! Super-low skid right to 5 ft left of the pin, then putted with the Stingray itself ("let you get the honor of making the birdie — I made it though!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-stingray',
+          discUsed: 'DX Stingray',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 5,
+          voiceNote: '★ DX Stingray low skid to 5 ft left + Stingray self-putt for 1st career Birdie 2 (#4 of 5 straight!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-stingray' },
+            { shotType: 'putt', discId: 'innova-dx-stingray' }
+          ]
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 3,
+      distance: 102,
+      scores: { jeffery: 2 },
+      voiceTranscript:
+        '★ 5TH STRAIGHT BIRDIE & BACK-TO-BACK DX STINGRAY BIRDIES! Parked right at the pin ("Right there at the pin! Stingray, you might get 2 birdies!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-stingray',
+          discUsed: 'DX Stingray',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 4,
+          voiceNote: '★ DX Stingray parked right at the pin for back-to-back Stingray Birdies (5 straight H4–H8!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-stingray' },
+            { shotType: 'putt', discId: 'innova-dx-stingray' }
+          ]
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 3,
+      distance: 137,
+      scores: { jeffery: 3 },
+      voiceTranscript:
+        '★ SEALS NEW ALL-TIME ART NINE RECORD 23 (-4)! Original 176g Glow Mako3 ("I think I like it better than the other one!") tapped two trees off tee, rang birdie putt off top band for 22 → tapped in Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: '176g Glow Mako3 ("like it better than the other one!") top-band bid for 22 → Par 3 seals 23 (-4) PB!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        }
+      }
+    }
+  ]
+};
+
 const ROUND_2026_11_29_CAL_TRAIL: HistoricalRound = {
   id: 1795989240000,
   courseName: 'California Trail MS',
@@ -12654,8 +13129,10 @@ Switched tee disc from Star Rollo to Cotton Candy Proto Glow Mako3 ("Put back my
 export const INITIAL_USER_EXPORT: AppExportPayload = {
   app: typedV65.app || 'Jeffery & Jack Disc Golf Scorecard',
   version: 'v118',
-  exportDate: '2026-11-28T00:25:00.000Z',
+  exportDate: '2026-12-20T23:55:00.000Z',
   history: [
+    ROUND_2026_12_20_ART_NINE_2,
+    ROUND_2026_12_20_ART_NINE_1,
     ROUND_2026_11_29_CAL_TRAIL,
     ROUND_2026_11_27_MIZE,
     ROUND_2026_11_26_BACKYARD_2,
@@ -12692,6 +13169,8 @@ export const INITIAL_USER_EXPORT: AppExportPayload = {
     ROUND_2026_10_25_MIZE,
     ...(typedV65.history || []).filter(
       (r) =>
+        r.id !== ROUND_2026_12_20_ART_NINE_2.id &&
+        r.id !== ROUND_2026_12_20_ART_NINE_1.id &&
         r.id !== ROUND_2026_11_29_CAL_TRAIL.id &&
         r.id !== ROUND_2026_11_27_MIZE.id &&
         r.id !== ROUND_2026_11_26_BACKYARD_2.id &&
