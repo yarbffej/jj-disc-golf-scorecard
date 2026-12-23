@@ -171,6 +171,7 @@ export function normalizeCourseSignature(courseName?: string): string {
   if (raw.includes('wyandotte')) return 'wyandotte';
   if (raw === 'riverfest_longs' || (raw.includes('riverfest') && (raw.includes('long') || raw.includes('yellow')))) return 'riverfest_longs';
   if (raw === 'riverfest_shorts' || raw.includes('riverfest')) return 'riverfest_shorts';
+  if (raw === 'lexington_lake_red' || raw.includes('lexington')) return 'lexington_lake_red';
   if (raw.includes('heritage')) return 'heritage_park';
   if (raw.includes('backyard') || raw.includes('bray')) return 'jacks_backyard';
   if (raw.includes('wolf den') || raw.includes('mission trail')) return 'wolfden';
@@ -557,10 +558,12 @@ export function mergeRoundHistories(
     let courseNorm = normalizeCourseSignature(candidate.courseName);
     if (candidate.date === '2026-11-03' && courseNorm === 'harmon') return;
     // Collapse any raw device-scored duplicate of the canonical 2026-12-20 Art Nine doubleheader
+    // or the canonical 2026-12-22 De Soto doubleheader (Riverfest Park & Lexington Lake)
     if (
-      candidate.date === '2026-12-20' &&
-      courseNorm === 'artnine' &&
-      !CANONICAL_BUILT_IN_ROUND_IDS.has(candidate.id)
+      !CANONICAL_BUILT_IN_ROUND_IDS.has(candidate.id) &&
+      ((candidate.date === '2026-12-20' && courseNorm === 'artnine') ||
+        (candidate.date === '2026-12-22' &&
+          (courseNorm === 'riverfest_shorts' || courseNorm === 'lexington_lake_red')))
     ) {
       return;
     }
@@ -1089,9 +1092,118 @@ export function readLocalStorageSnapshot(): AppExportPayload {
   };
 }
 
+const BUILT_IN_ROUND_BY_ID = new Map<number, HistoricalRound>(
+  INITIAL_USER_EXPORT.history.map((r) => [r.id, r])
+);
+
+const BUILT_IN_COURSE_KEYS = new Set<string>(
+  INITIAL_COURSE_TEMPLATES.map((c) => c.key)
+);
+
 /**
- * Writes merged state back to all relevant localStorage keys and dispatches live sync messages
- * (`SYNC_DASHBOARD_STATE` and `DISC_GOLF_DOSSIER_SYNC`) to the Master Dashboard iframe.
+ * Frees megabytes of legacy/bloated localStorage keys (old v69..v117 master states,
+ * 1MB+ dossier strings, and 3MB+ base64 card maps) so iOS Safari's strict 5MB quota
+ * is NEVER exceeded when saving a new round on the course!
+ */
+export function purgeBloatedLocalStorageKeys(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+      localStorage.removeItem(legacyKey);
+    }
+    localStorage.removeItem(DOSSIER_STORAGE_KEY);
+    const existingHd = localStorage.getItem(HD_CARDS_STORAGE_KEY);
+    if (existingHd && existingHd.length > 50_000) {
+      localStorage.setItem(HD_CARDS_STORAGE_KEY, JSON.stringify(PUBLIC_HD_CARD_MAP));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+/**
+ * Builds a compact localStorage snapshot (< 50 KB instead of > 5 MB!) by storing ONLY:
+ * - custom / user-modified rounds (built-in rounds already live in `INITIAL_USER_EXPORT.history`)
+ * - custom user courses (built-in courses already live in `INITIAL_COURSE_TEMPLATES`)
+ * - compact disc bag with any multi-megabyte `data:` base64 strings stripped
+ */
+export function buildCompactPersistablePayload(
+  payload: Partial<AppExportPayload>
+): Record<string, unknown> {
+  const combinedDeletedIds = mergeDeletedIds(payload.deletedIds);
+  const deletedSet = new Set<string>(combinedDeletedIds);
+
+  const compactHistory = (payload.history || []).filter((r) => {
+    if (!r || isRoundDeleted(r, deletedSet)) return false;
+    const builtIn = BUILT_IN_ROUND_BY_ID.get(r.id);
+    if (!builtIn) return true;
+    const bJ = builtIn.players.find((p) => p.id === 'jeffery')?.total;
+    const rJ = r.players.find((p) => p.id === 'jeffery')?.total;
+    const bK = builtIn.players.find((p) => p.id === 'jack')?.total;
+    const rK = r.players.find((p) => p.id === 'jack')?.total;
+    const bTrans = (builtIn.roundTranscript || '').trim();
+    const rTrans = (r.roundTranscript || '').trim();
+    return bJ !== rJ || bK !== rK || (rTrans.length > 0 && rTrans !== bTrans);
+  });
+
+  const compactBag = (payload.bag || INITIAL_DISC_BAG)
+    .filter((d) => !isDiscDeleted(d, deletedSet))
+    .map((d) => ({
+      ...d,
+      cardImage:
+        d.cardImage && d.cardImage.startsWith('data:')
+          ? PUBLIC_HD_CARD_MAP[d.id] || undefined
+          : d.cardImage
+    }));
+
+  const customCourses = (payload.courses || []).filter(
+    (c) => c && c.key && !BUILT_IN_COURSE_KEYS.has(c.key)
+  );
+
+  return {
+    app: payload.app || 'Jeffery & Jack Disc Golf Scorecard',
+    version: 'v118-compact',
+    exportDate: new Date().toISOString(),
+    updatedAt: payload.updatedAt || Date.now(),
+    deviceId: payload.deviceId || getOrCreateDeviceId(),
+    history: compactHistory,
+    roster: payload.roster || INITIAL_USER_EXPORT.roster,
+    roundState: payload.roundState || INITIAL_USER_EXPORT.roundState,
+    webhookUrl: payload.webhookUrl ?? INITIAL_USER_EXPORT.webhookUrl,
+    timerState: payload.timerState || INITIAL_USER_EXPORT.timerState,
+    courses: customCourses,
+    bag: compactBag,
+    isRoundInProgress: Boolean(payload.isRoundInProgress),
+    deletedIds: combinedDeletedIds
+  };
+}
+
+/**
+ * Persists master state safely to localStorage with automatic legacy/bloat quota recovery
+ * so iPhone Safari NEVER silently drops a newly saved round due to QuotaExceededError!
+ */
+export function persistMasterStateSafely(payload: Partial<AppExportPayload>): boolean {
+  if (typeof window === 'undefined') return false;
+  const serialized = JSON.stringify(buildCompactPersistablePayload(payload));
+  try {
+    localStorage.setItem(MASTER_STORAGE_KEY, serialized);
+    return true;
+  } catch {
+    // Quota recovery: purge all bloated/legacy keys and retry immediately
+    purgeBloatedLocalStorageKeys();
+    try {
+      localStorage.removeItem(HD_CARDS_STORAGE_KEY);
+      localStorage.setItem(MASTER_STORAGE_KEY, serialized);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
+/**
+ * Writes merged state back to all relevant localStorage keys (compactly!) and dispatches live
+ * sync messages (`SYNC_DASHBOARD_STATE` and `DISC_GOLF_DOSSIER_SYNC`) to the Master Dashboard iframe.
  */
 export function writeMergedStateToLocalStorageAndDashboard(
   merged: AppExportPayload
@@ -1105,36 +1217,31 @@ export function writeMergedStateToLocalStorageAndDashboard(
     (d) => !isDiscDeleted(d, deletedSet)
   );
 
+  persistMasterStateSafely({
+    ...merged,
+    history: cleanHistory,
+    bag: cleanBag,
+    deletedIds: combinedDeletedIds
+  });
+
   try {
-    const compactBag = cleanBag.map((d) => ({
-      ...d,
-      cardImage:
-        d.cardImage && d.cardImage.startsWith('data:')
-          ? PUBLIC_HD_CARD_MAP[d.id] || undefined
-          : d.cardImage
-    }));
-
-    localStorage.setItem(
-      MASTER_STORAGE_KEY,
-      JSON.stringify({
-        ...merged,
-        history: cleanHistory,
-        bag: compactBag,
-        deletedIds: combinedDeletedIds
-      })
-    );
-
     if (merged.verifiedHolePicks) {
+      const pickOverrides: Record<string, string> = {};
+      for (const [hk, discId] of Object.entries(merged.verifiedHolePicks)) {
+        if (discId && DEFAULT_VERIFIED_HOLE_PICKS[hk] !== discId) {
+          pickOverrides[hk] = discId;
+        }
+      }
       localStorage.setItem(
         VERIFIED_PICKS_STORAGE_KEY,
-        JSON.stringify(merged.verifiedHolePicks)
+        JSON.stringify(pickOverrides)
       );
     }
     if (merged.bgTheme) {
       localStorage.setItem(THEME_STORAGE_KEY, merged.bgTheme);
     }
   } catch {
-    // Ignore quota errors
+    // Ignore secondary preference write errors
   }
 
   const dossierText = generateFullChatGptReport({

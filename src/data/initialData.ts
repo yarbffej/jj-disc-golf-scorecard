@@ -11553,6 +11553,92 @@ Hole-by-Hole Recap:
   ]
 };
 
+const ROUND_2026_12_22_LEXINGTON: HistoricalRound = {
+  id: 1797974400002,
+  courseName: 'Lexington Lake (All Red)',
+  totalHoles: 9,
+  date: '2026-12-22',
+  duration: '00:32:18',
+  par: 27,
+  weather: 'De Soto Doubleheader · Calm',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '🏆🔥 DE SOTO DOUBLEHEADER ROUND 2 — JACK WINS AT LEXINGTON LAKE 29 (+2 · 7 PARS, 4 STRAIGHT CLOSING PARS!) vs Jeffery 31 (+4 · H3 Birdie 2, 4 Pars)! After both smashed their 18-hole PBs at Riverfest Park, Jack stayed locked in at Lexington Lake (All Red · 1,913 ft) with 7 Pars and closed Par-Par-Par-Par (H6–H9) to take the 2-stroke victory! (Transcript & disc throws ready to add once pasted.)',
+  roundTranscript: `Lexington Lake (All Red) — De Soto Doubleheader Round 2 (2026-12-22 · 00:32:18 · 9 Holes · Par 27 · 1,913 ft) — Jack 29 (+2 · 7 Pars — WINNER!) vs Jeffery 31 (+4 · 1 Birdie on H3, 4 Pars).
+Played right after the 18-hole debut at Riverfest Park in De Soto, KS! Jack put on a par clinic (7 Pars, zero doubles, 4 straight closing Pars on H6–H9) to edge Jeffery by 2 strokes; Jeffery carded a crisp Birdie 2 on 127ft H3 and 4 Pars.
+Hole-by-Hole Scorecard (from verified phone ledger):
+- H1 (288ft, Par 3): Jeffery 3 (Par) | Jack 4 (+1)
+- H2 (214ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par)
+- H3 (127ft, Par 3): Jeffery 2 (★ BIRDIE!) | Jack 3 (Par)
+- H4 (220ft, Par 3): Jeffery 4 (+1) | Jack 3 (Par)
+- H5 (207ft, Par 3): Jeffery 3 (Par) | Jack 4 (+1)
+- H6 (285ft, Par 3): Jeffery 4 (+1) | Jack 3 (Par)
+- H7 (170ft, Par 3): Jeffery 4 (+1) | Jack 3 (Par)
+- H8 (207ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par)
+- H9 (195ft, Par 3): Jeffery 5 (+2) | Jack 3 (Par — seals Jack's 29 / +2 win!)`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 31 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 29 }
+  ],
+  holes: [
+    { number: 1, par: 3, distance: 288, scores: { jeffery: 3, jack: 4 } },
+    { number: 2, par: 3, distance: 214, scores: { jeffery: 3, jack: 3 } },
+    { number: 3, par: 3, distance: 127, scores: { jeffery: 2, jack: 3 }, voiceTranscript: '★ Jeffery Birdie 2 on 127ft H3!' },
+    { number: 4, par: 3, distance: 220, scores: { jeffery: 4, jack: 3 } },
+    { number: 5, par: 3, distance: 207, scores: { jeffery: 3, jack: 4 } },
+    { number: 6, par: 3, distance: 285, scores: { jeffery: 4, jack: 3 } },
+    { number: 7, par: 3, distance: 170, scores: { jeffery: 4, jack: 3 } },
+    { number: 8, par: 3, distance: 207, scores: { jeffery: 3, jack: 3 } },
+    { number: 9, par: 3, distance: 195, scores: { jeffery: 5, jack: 3 }, voiceTranscript: '★ Jack closes with 4 straight Pars (H6–H9) for a 29 (+2) Lexington Lake debut victory!' }
+  ]
+};
+
+const ROUND_2026_12_22_RIVERFEST: HistoricalRound = {
+  id: 1797971100001,
+  courseName: 'Riverfest Park — The Shorts (Whites)',
+  totalHoles: 18,
+  date: '2026-12-22',
+  duration: '01:20:39',
+  par: 54,
+  weather: 'De Soto Debut · Calm',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '🏆🚀 RIVERFEST PARK DEBUT — DOUBLE ALL-TIME 18-HOLE PBs!! Jeffery 56 (+2 · F28/B28 · 2 Birdies on H1 & H16, 12 Pars, ZERO doubles — shatters previous 65 PB by 9 STROKES!) vs Jack 60 (+6 · F30/B30 · H13 Birdie 2, 11 Pars — beats previous 65 PB by 5 STROKES!). Played the White Short baskets (3,766 ft) in De Soto, KS! (Transcript & disc throws ready to add once pasted.)',
+  roundTranscript: `Riverfest Park — The Shorts (Whites) — 18-Hole Debut (2026-12-22 · 01:20:39 · 18 Holes · Par 54 · 3,766 ft) — Jeffery 56 (+2 · NEW ALL-TIME 18-HOLE PB BY 9 STROKES!) vs Jack 60 (+6 · NEW ALL-TIME 18-HOLE PB BY 5 STROKES!).
+First-ever visit to De Soto's brand-new Riverfest Park Disc Golf Course playing the White Short baskets!
+- Jeffery: Dead-even 28 (+1) Front 9 / 28 (+1) Back 9 = 56 (+2) with 2 Birdies (H1 opener & H16!), 12 Pars, 4 Bogeys (H3, H7, H14, H17), and ZERO double bogeys!
+- Jack: Balanced 30 (+3) Front 9 / 30 (+3) Back 9 = 60 (+6) with a clutch Birdie 2 on 140ft H13 and 11 Pars!
+Hole-by-Hole Scorecard (Jeffery all 18 & Jack H8–H18 verified from phone ledger; Jack's 2 Front-9 bogeys placed on H3 & H7 pending voice transcript):
+- Front 9 (1,821 ft, Par 27): Jeffery 28 (+1: 2-3-4-3-3-3-4-3-3) | Jack 30 (+3)
+- Back 9 (1,945 ft, Par 27): Jeffery 28 (+1: 3-3-3-3-4-3-2-4-3) | Jack 30 (+3: 4-3-3-2-5-3-3-3-4)`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 56 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 60 }
+  ],
+  holes: [
+    { number: 1, par: 3, distance: 185, scores: { jeffery: 2, jack: 3 }, voiceTranscript: '★ Opening Birdie 2 by Jeffery on Riverfest debut H1!' },
+    { number: 2, par: 3, distance: 170, scores: { jeffery: 3, jack: 3 } },
+    { number: 3, par: 3, distance: 234, scores: { jeffery: 4, jack: 4 } },
+    { number: 4, par: 3, distance: 158, scores: { jeffery: 3, jack: 3 } },
+    { number: 5, par: 3, distance: 177, scores: { jeffery: 3, jack: 3 } },
+    { number: 6, par: 3, distance: 215, scores: { jeffery: 3, jack: 3 } },
+    { number: 7, par: 3, distance: 200, scores: { jeffery: 4, jack: 4 } },
+    { number: 8, par: 3, distance: 202, scores: { jeffery: 3, jack: 4 } },
+    { number: 9, par: 3, distance: 280, scores: { jeffery: 3, jack: 3 } },
+    { number: 10, par: 3, distance: 222, scores: { jeffery: 3, jack: 4 } },
+    { number: 11, par: 3, distance: 203, scores: { jeffery: 3, jack: 3 } },
+    { number: 12, par: 3, distance: 214, scores: { jeffery: 3, jack: 3 } },
+    { number: 13, par: 3, distance: 140, scores: { jeffery: 3, jack: 2 }, voiceTranscript: '★ Jack Birdie 2 on 140ft H13!' },
+    { number: 14, par: 3, distance: 310, scores: { jeffery: 4, jack: 5 } },
+    { number: 15, par: 3, distance: 248, scores: { jeffery: 3, jack: 3 } },
+    { number: 16, par: 3, distance: 153, scores: { jeffery: 2, jack: 3 }, voiceTranscript: '★ Jeffery Birdie 2 on 153ft H16!' },
+    { number: 17, par: 3, distance: 229, scores: { jeffery: 4, jack: 3 } },
+    { number: 18, par: 3, distance: 226, scores: { jeffery: 3, jack: 4 }, voiceTranscript: '★ Double All-Time 18-Hole PBs sealed — Jeffery 56 (+2) & Jack 60 (+6)!' }
+  ]
+};
+
 const ROUND_2026_12_20_ART_NINE_2: HistoricalRound = {
   id: 1797809900002,
   courseName: 'The Art Nine @ SMP',
@@ -13129,8 +13215,10 @@ Switched tee disc from Star Rollo to Cotton Candy Proto Glow Mako3 ("Put back my
 export const INITIAL_USER_EXPORT: AppExportPayload = {
   app: typedV65.app || 'Jeffery & Jack Disc Golf Scorecard',
   version: 'v118',
-  exportDate: '2026-12-20T23:55:00.000Z',
+  exportDate: '2026-12-23T04:25:00.000Z',
   history: [
+    ROUND_2026_12_22_LEXINGTON,
+    ROUND_2026_12_22_RIVERFEST,
     ROUND_2026_12_20_ART_NINE_2,
     ROUND_2026_12_20_ART_NINE_1,
     ROUND_2026_11_29_CAL_TRAIL,
@@ -13169,6 +13257,8 @@ export const INITIAL_USER_EXPORT: AppExportPayload = {
     ROUND_2026_10_25_MIZE,
     ...(typedV65.history || []).filter(
       (r) =>
+        r.id !== ROUND_2026_12_22_LEXINGTON.id &&
+        r.id !== ROUND_2026_12_22_RIVERFEST.id &&
         r.id !== ROUND_2026_12_20_ART_NINE_2.id &&
         r.id !== ROUND_2026_12_20_ART_NINE_1.id &&
         r.id !== ROUND_2026_11_29_CAL_TRAIL.id &&

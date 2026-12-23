@@ -104,6 +104,7 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({
           (c.key === 'wyandotte_short' && nameLower.includes('wyandotte') && nameLower.includes('short')) ||
           (c.key === 'riverfest_shorts' && nameLower.includes('riverfest') && !nameLower.includes('long') && !nameLower.includes('yellow')) ||
           (c.key === 'riverfest_longs' && nameLower.includes('riverfest') && (nameLower.includes('long') || nameLower.includes('yellow'))) ||
+          (c.key === 'lexington_lake_red' && nameLower.includes('lexington')) ||
           (c.key === 'heritage_park' && nameLower.includes('heritage'))
         ) {
           counts[c.key] = (counts[c.key] || 0) + 1;

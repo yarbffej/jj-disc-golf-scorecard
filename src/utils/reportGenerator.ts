@@ -401,11 +401,11 @@ export function generateFullChatGptReport(input: FullReportInput): string {
 
 export function syncDossierToDashboard(dossierText: string): void {
   if (typeof window === 'undefined' || !dossierText) return;
+  // Never write the 1MB+ dossier string to localStorage (causes QuotaExceededError on iOS Safari 5MB limit!)
   try {
-    localStorage.setItem('jj_disc_golf_latest_dossier_v1', dossierText);
     localStorage.setItem('jj_disc_golf_last_sync_time', new Date().toLocaleString());
   } catch {
-    // Ignore storage quota errors
+    // Ignore storage errors
   }
   try {
     // Direct exact match for window.frames['analytics-dashboard']?.postMessage(...)

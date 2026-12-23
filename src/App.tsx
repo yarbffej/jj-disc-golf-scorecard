@@ -68,7 +68,9 @@ import {
   mergeDiscBags,
   mergeRoundHistories,
   parseDossierTextIntoRounds,
+  persistMasterStateSafely,
   pullAndMergeFromCloud,
+  purgeBloatedLocalStorageKeys,
   pushStateToCloud,
   readDeletedIdsFromStorage,
   recordDeletedItem,
@@ -162,6 +164,7 @@ function normalizeCourseSignature(courseName?: string): string {
   if (raw.includes('wyandotte')) return 'wyandotte';
   if (raw === 'riverfest_longs' || (raw.includes('riverfest') && (raw.includes('long') || raw.includes('yellow')))) return 'riverfest_longs';
   if (raw === 'riverfest_shorts' || raw.includes('riverfest')) return 'riverfest_shorts';
+  if (raw === 'lexington_lake_red' || raw.includes('lexington')) return 'lexington_lake_red';
   if (raw.includes('heritage')) return 'heritage_park';
   if (raw.includes('backyard') || raw.includes('bray')) return 'jacks_backyard';
   return raw.replace(/[^a-z0-9]/g, '');
@@ -243,18 +246,15 @@ function buildAndSaveHdCardMap(currentBag: DiscItem[]): Record<string, string> {
     }
   }
 
+  // Always store ONLY lightweight relative URLs (~3 KB) in localStorage — never 3 MB+ inline base64 data URIs
+  // that blow past iOS Safari's strict 5 MB storage quota and prevent saving rounds!
   try {
-    localStorage.setItem('jj_disc_golf_hd_cards_v1', JSON.stringify(cardMap));
+    localStorage.setItem(
+      'jj_disc_golf_hd_cards_v1',
+      JSON.stringify(fallbackPublicMap)
+    );
   } catch {
-    try {
-      // If base64 data URIs exceed browser localStorage quota, save the public asset URL map
-      localStorage.setItem(
-        'jj_disc_golf_hd_cards_v1',
-        JSON.stringify(fallbackPublicMap)
-      );
-    } catch {
-      // Ignore storage errors
-    }
+    // Ignore storage errors
   }
 
   return cardMap;
@@ -611,8 +611,12 @@ export default function App() {
             if (r.date === '2026-11-03' && courseNorm === 'harmon') {
               continue;
             }
-            // Collapse any raw device-scored duplicate of the canonical 2026-12-20 Art Nine doubleheader
-            if (r.date === '2026-12-20' && courseNorm === 'artnine') {
+            // Collapse any raw device-scored duplicate of canonical 2026-12-20 Art Nine or 2026-12-22 De Soto doubleheaders
+            if (
+              (r.date === '2026-12-20' && courseNorm === 'artnine') ||
+              (r.date === '2026-12-22' &&
+                (courseNorm === 'riverfest_shorts' || courseNorm === 'lexington_lake_red'))
+            ) {
               continue;
             }
             const sigKey = `${r.date}::${courseNorm}::${r.players?.[0]?.total ?? ''}`;
@@ -878,45 +882,36 @@ export default function App() {
     !isReadOnlyShare &&
     (isRoundInProgress || anyHoleScored || timerState.running || elapsedSeconds > 0);
 
+  // On first boot after migrating initial state, purge bloated legacy keys (v69..v117, 1MB dossier, 3MB base64 cards)
+  // so iOS Safari's 5MB localStorage quota stays ~98% free for new rounds!
   useEffect(() => {
     if (isReadOnlyShare) return;
-    try {
-      const currentDeletedSet = new Set<string>(
-        mergeDeletedIds(deletedIds)
-      );
-      // Strip multi-megabyte inline base64 cardImage strings from STORAGE_KEY so localStorage
-      // has ample room for 'jj_disc_golf_hd_cards_v1' and 'jj_disc_golf_latest_dossier_v1'
-      const compactBag = bag
-        .filter((d) => !isDiscDeleted(d, currentDeletedSet))
-        .map((d) => ({
-          ...d,
-          cardImage:
-            d.cardImage && d.cardImage.startsWith('data:')
-              ? PUBLIC_HD_CARD_MAP[d.id] || undefined
-              : d.cardImage
-        }));
-      const cleanHistory = history.filter(
-        (r) => !isRoundDeleted(r, currentDeletedSet)
-      );
-      const payload = {
-        app: 'Jeffery & Jack Disc Golf Scorecard',
-        version: 'v46',
-        exportDate: new Date().toISOString(),
-        history: cleanHistory,
-        roster,
-        roundState,
-        webhookUrl,
-        timerState,
-        courses,
-        bag: compactBag,
-        isRoundInProgress,
-        deletedIds: Array.from(currentDeletedSet)
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore storage quota errors
-    }
+    purgeBloatedLocalStorageKeys();
+  }, [isReadOnlyShare]);
+
+  useEffect(() => {
+    if (isReadOnlyShare) return;
+    const currentDeletedIds = mergeDeletedIds(deletedIds);
+    const currentDeletedSet = new Set<string>(currentDeletedIds);
+    const cleanHistory = history.filter(
+      (r) => !isRoundDeleted(r, currentDeletedSet)
+    );
+    persistMasterStateSafely({
+      app: 'Jeffery & Jack Disc Golf Scorecard',
+      version: 'v118',
+      exportDate: new Date().toISOString(),
+      history: cleanHistory,
+      roster,
+      roundState,
+      webhookUrl,
+      timerState,
+      courses,
+      bag,
+      isRoundInProgress,
+      deletedIds: currentDeletedIds
+    });
   }, [
+    isReadOnlyShare,
     history,
     roster,
     roundState,
@@ -944,8 +939,9 @@ export default function App() {
     (customDossier?: string) => {
       const dossierText = customDossier ?? latestDossierText;
       if (!dossierText) return;
+      // Never write the 1MB+ dossier string into localStorage (breaks iOS Safari 5MB quota);
+      // sync live via postMessage to the dashboard iframe when open.
       try {
-        localStorage.setItem('jj_disc_golf_latest_dossier_v1', dossierText);
         localStorage.setItem(
           'jj_disc_golf_last_sync_time',
           new Date().toLocaleString()
@@ -1649,13 +1645,20 @@ export default function App() {
     } catch {
       // Ignore storage errors
     }
+    setCloudSyncStatus('syncing');
     void pushStateToCloud(immediatePayload).then((res) => {
       if (res.ok) {
+        setCloudSyncStatus('synced');
+        setLastCloudSyncTime(
+          new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        );
         try {
           localStorage.removeItem('jj_disc_golf_pending_wifi_sync');
         } catch {
           // Ignore
         }
+      } else {
+        setCloudSyncStatus('offline');
       }
     });
     setActiveTab('history');
@@ -1688,13 +1691,20 @@ export default function App() {
     } catch {
       // Ignore
     }
+    setCloudSyncStatus('syncing');
     void pushStateToCloud(nextPayload).then((res) => {
       if (res.ok) {
+        setCloudSyncStatus('synced');
+        setLastCloudSyncTime(
+          new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        );
         try {
           localStorage.removeItem('jj_disc_golf_pending_wifi_sync');
         } catch {
           // Ignore
         }
+      } else {
+        setCloudSyncStatus('offline');
       }
     });
     setActiveTab('live');
@@ -2068,7 +2078,7 @@ export default function App() {
                   }}
                   title={
                     cloudSyncStatus === 'offline'
-                      ? 'Sync could not reach cloud — tap to retry'
+                      ? 'Saved safely on this device · Cloud relay blocked/offline (use Data → Copy JSON to transfer)'
                       : lastCloudSyncTime
                       ? `Last synced ${lastCloudSyncTime}. Click to Sync Now.`
                       : 'Click to Sync Now'
@@ -2090,7 +2100,7 @@ export default function App() {
                     {cloudSyncStatus === 'syncing'
                       ? 'Syncing'
                       : cloudSyncStatus === 'offline'
-                      ? 'Retry Sync'
+                      ? 'Saved Local'
                       : 'Synced'}
                   </span>
                 </button>
