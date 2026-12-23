@@ -3373,7 +3373,7 @@ export function buildLivePersonalFlightProfile(
       'Relaxed, low chest-high release — tracks dead-straight on low tunnel skids right up to the basket.';
   } else if (disc.id === 'innova-champion-lynx-it') {
     howItFliesForMe =
-      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): 175.2g Translucent Hot Pink Champion Lynx (IT) [7|6|-3|1] with blue sparkle Surfing Lynx foil. Brings back the beloved 6-glide IT mold in durable Champion plastic for laser hyzer-flips and smooth wooded S-curves!';
+      '🌊 12/22 Riverfest Park Debut (56 / +2 18-Hole PB!): 175.2g Translucent Hot Pink Champion Lynx (IT) [7|6|-3|1] with blue sparkle Surfing Lynx foil. Officially debuted on Riverfest H7 (200ft wooded tunnel) + H1 warm-up!';
     swingCue =
       'Keep your elbow at 90° chest-high with a smooth flat or slight-hyzer pull and nose down so its massive 6-glide carries straight and far.';
   } else if (disc.id === 'innova-proto-glow-dragon') {
@@ -4022,7 +4022,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-dx-stingray':
     '🔥 12/20 Art Nine Debut — PERFECT 3/3 BIRDIES (100% · 2.00 Avg)! Parked R1 H7 (5ft self-putt!), R1 H8, & R2 H7 across back-to-back 23 (-4) Art Nine Course Records!',
   'innova-champion-lynx-it':
-    '📦 Ordered 11/28 (En Route!) · 175.2g Hot Pink Champion Lynx (IT) [7|6|-3|1] — Surfing Lynx 6-glide understable fairway returning the IT mold to Cotton Candy!',
+    '🌊 12/22 Riverfest Park Debut (56 / +2 18-Hole PB!) · 175.2g Hot Pink Champion Lynx (IT) [7|6|-3|1] — Surfing Lynx 6-glide fairway debut on H7 (200ft) & H1!',
   'innova-proto-glow-dragon':
     '📦 Ordered 11/28 (En Route!) · 164.3g Mint Proto Glow DX Dragon [8|5|-2|2] — FLOATS IN WATER! Water-carry & glow-round fairway driver awaiting debut!',
   'innova-sync':
@@ -4040,7 +4040,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-roadrunner':
     '🔥 #1 Distance & Pin-High Workhorse! Parked 192ft Sar-Ko H2 3ft left (11/16), threaded SMP Wooded H3 <5ft (11/17), & striped 200ft Prairie Pass H4!',
   'innova-mamba':
-    '🔄 BACK IN MAIN BAG 12/02! Featherlight 152g max-glide bomber [11|6|-5|1] — bombs 300+ ft open fairways (Cal Trail, Mize, Prairie Center) & parked Sar-Ko H7 to 6–15ft!',
+    '🚀 12/22 Riverfest Comeback (225–250ft Bombs in 56 PB!) · Featherlight 152g max-glide bomber [11|6|-5|1] — "That Mamba felt amazing!" H9 ~230ft Par, H14 ~250ft bomb + Sar-Ko H7 parks!',
   'innova-jay':
     '⭐ Clutch Back-9 Midrange! Locked in Par 3s on SMP Wooded H15 (10ft glide loop) & H17 headwind ("It was perfect!"), plus Cal Trail H5 4ft park.',
   'innova-xt-glow-nova':

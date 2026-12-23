@@ -2232,11 +2232,11 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     cardImage: './assets/aistudio/card_champion_lynx_it_pink.jpg',
     name: 'Champion Lynx (IT)',
     brand: 'Innova',
-    slotCategory: 'Fairway 4 (Cotton Candy · On Order 11/28) · High-Glide Understable Fairway [7|6|-3|1]',
+    slotCategory: 'Fairway 4 (Cotton Candy Active Bag) · High-Glide Understable Fairway [7|6|-3|1]',
     plastic: 'Champion',
     weightGrams: 175,
     colorStamp: 'Translucent Hot Pink Champion · Blue Sparkle Surfing Lynx & Green Innova Stamp (175.2g)',
-    orderNumber: 'Cotton Candy Bag Addition — Ordered Nov 28, 2026 (En Route)',
+    orderNumber: 'Cotton Candy Bag Addition — Ordered Nov 28, 2026 · Debuted Dec 22, 2026',
     type: 'Fairway Driver',
     speedTier: 'SPD 7-11',
     stabilitySlot: 'Understable',
@@ -2250,17 +2250,17 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     moldAndFlight:
       'High-glide understable 7-speed fairway driver (IT mold · [7 | 6 | -3 | 1]) in durable 175.2g Translucent Hot Pink Champion plastic with Blue Sparkle Surfing Lynx & Green Innova stamp. Convex lower rim delivers effortless 6-glide carry and laser-straight hyzer-flips through tight wooded fairways.',
     courseStrategy:
-      'Fairway 4 in your 21-Disc Cotton Candy Main Bag (On Order 11/28): Brings back the beloved 6-glide IT mold in indestructible Hot Pink Champion plastic! Effortless wooded S-curves, dead-straight hyzer-flips, and easy-turn 175–300ft fairways with your 90° chest-high release.',
+      'Fairway 4 in your 21-Disc Cotton Candy Main Bag: Brings back the beloved 6-glide IT mold in indestructible Hot Pink Champion plastic! Effortless wooded S-curves, dead-straight hyzer-flips, and easy-turn 175–300ft fairways with your 90° chest-high release.',
     personalFlightNotes:
-      '📦 Ordered Nov 28, 2026 (En Route — Awaiting Debut!): Translucent Hot Pink Surfing Lynx Champion IT [7|6|-3|1] (175.2g) brings the 6-glide IT magic back into your Cotton Candy lineup with durable Champion stability.',
-    fieldTestRank: '📦 On Order 11/28 (En Route) · High-Glide Understable Fairway [7|6|-3|1]',
+      '🌊 12/22 RIVERFEST PARK DEBUT: Officially debuted in your 56 (+2) All-Time 18-Hole PB at Riverfest Park (H7 200ft wooded fairway — clipped a tree on a great line, plus H1 warm-up toss)! Durable 6-glide Champion IT mold built for effortless tunnel lines.',
+    fieldTestRank: '🌊 12/22 Riverfest Park Debut (56 / +2 18-Hole PB!) · High-Glide Fairway [7|6|-3|1]',
     backComments:
-      'Innova Champion Lynx (IT) [7 | 6 | -3 | 1] (175.2g · Hot Pink Champion Surfing Lynx stamp). Ordered Nov 28, 2026 — awaiting first on-course throw!',
+      'Innova Champion Lynx (IT) [7 | 6 | -3 | 1] (175.2g · Hot Pink Champion Surfing Lynx stamp). Debuted Dec 22, 2026 at Riverfest Park during your 56 (+2) All-Time 18-Hole PB!',
     transcriptStats:
-      'Ordered 11/28/2026 (En Route) — Ready for debut in your 21-disc Cotton Candy bag!',
+      '12/22 Riverfest Park Debut (56 PB): H7 200ft wooded line (clipped tree) + H1 warm-up toss ("the IT, changed names to the Lynx!")!',
     caddieScenarios: ['calm', 'tailwind', 'cross_lr'],
     caddieRoleNote:
-      '175.2g Hot Pink Champion Lynx (IT) — High-Glide Understable 7-Speed Wooded S-Curve Fairway [7|6|-3|1] (Ordered 11/28)'
+      '175.2g Hot Pink Champion Lynx (IT) — High-Glide Understable 7-Speed Wooded S-Curve Fairway [7|6|-3|1] (12/22 Riverfest Debut!)'
   },
   {
     id: 'innova-proto-glow-dragon',
@@ -3169,10 +3169,10 @@ const CORE_DISC_UPDATES_V86: Record<string, Partial<DiscItem>> = {
     orderNumber: '1010 Discs Order #279091 (Oct 10, 2026 · Restored to Main Bag Dec 2, 2026)',
     price: '$15.99',
     personalFlightNotes:
-      '🔄 BACK IN MAIN BAG 12/02! Featherlight 152g max-glide open-fairway bomber [11|6|-5|1] — parked Sar-Ko-Par H7 to 10–15ft on 10/30 & 6–7ft on 10/29 ("Mamba\'s perfect on this one!") + crushed 300–460ft fairways at Mize, Cal Trail & Prairie Center!',
-    fieldTestRank: '🚀 Back In Main Bag 12/02 · Featherlight 152g Open-Fairway Bomber [11|6|-5|1]',
+      '🚀 BACK IN MAIN BAG 12/02 & 12/22 RIVERFEST PARK BOMBS (225–250 FT IN 56 / +2 18-HOLE PB!): Crushed ~225–230ft on 280ft H9 for Par 3 ("That Mamba felt amazing, I\'m glad I brought the Mamba back!") and bombed ~250ft on 310ft H14 (hit the basket on par bid!). Plus Sar-Ko H7 6–15ft parks & Mize/Cal Trail bombs!',
+    fieldTestRank: '🚀 12/22 Riverfest 225–250ft Comeback Bomber (56 PB!) · Featherlight 152g [11|6|-5|1]',
     transcriptStats:
-      'Restored 12/02 · 10/30 Sar-Ko H7 10–15ft Birdie + 10/29 H3/H7 Birdies + Mize & Cal Trail distance drives!'
+      '12/22 Riverfest (56 PB): H9 ~230ft Par + H14 ~250ft bomb (hit basket!) + 10/30 Sar-Ko H7 Birdie!'
   },
   'innova-aviar': {
     slotCategory: 'Putter 2 (Top Pocket) · Beadless Driving Putter & Touch Upshots',
@@ -11601,41 +11601,561 @@ const ROUND_2026_12_22_RIVERFEST: HistoricalRound = {
   date: '2026-12-22',
   duration: '01:20:39',
   par: 54,
-  weather: 'De Soto Debut · Calm',
-  windCondition: 'calm',
+  weather: '1:00 PM · Fall Foliage Cleared · Light Headwind',
+  windCondition: 'headwind',
   gameMode: 'stroke',
   notes:
-    '🏆🚀 RIVERFEST PARK DEBUT — DOUBLE ALL-TIME 18-HOLE PBs!! Jeffery 56 (+2 · F28/B28 · 2 Birdies on H1 & H16, 12 Pars, ZERO doubles — shatters previous 65 PB by 9 STROKES!) vs Jack 60 (+6 · F30/B30 · H13 Birdie 2, 11 Pars — beats previous 65 PB by 5 STROKES!). Played the White Short baskets (3,766 ft) in De Soto, KS! (Transcript & disc throws ready to add once pasted.)',
-  roundTranscript: `Riverfest Park — The Shorts (Whites) — 18-Hole Debut (2026-12-22 · 01:20:39 · 18 Holes · Par 54 · 3,766 ft) — Jeffery 56 (+2 · NEW ALL-TIME 18-HOLE PB BY 9 STROKES!) vs Jack 60 (+6 · NEW ALL-TIME 18-HOLE PB BY 5 STROKES!).
-First-ever visit to De Soto's brand-new Riverfest Park Disc Golf Course playing the White Short baskets!
-- Jeffery: Dead-even 28 (+1) Front 9 / 28 (+1) Back 9 = 56 (+2) with 2 Birdies (H1 opener & H16!), 12 Pars, 4 Bogeys (H3, H7, H14, H17), and ZERO double bogeys!
-- Jack: Balanced 30 (+3) Front 9 / 30 (+3) Back 9 = 60 (+6) with a clutch Birdie 2 on 140ft H13 and 11 Pars!
-Hole-by-Hole Scorecard (Jeffery all 18 & Jack H8–H18 verified from phone ledger; Jack's 2 Front-9 bogeys placed on H3 & H7 pending voice transcript):
-- Front 9 (1,821 ft, Par 27): Jeffery 28 (+1: 2-3-4-3-3-3-4-3-3) | Jack 30 (+3)
-- Back 9 (1,945 ft, Par 27): Jeffery 28 (+1: 3-3-3-3-4-3-2-4-3) | Jack 30 (+3: 4-3-3-2-5-3-3-3-4)`,
+    '🏆🚀 RIVERFEST PARK DEBUT — DOUBLE ALL-TIME 18-HOLE PBs!! Jeffery 56 (+2 · F28/B28 · 2 Birdies on H1 & H16, 12 Pars, ZERO doubles — shatters previous 65 PB by 9 STROKES!) vs Jack 60 (+6 · F30/B30 · H13 Birdie 2, 11 Pars — beats previous 65 PB by 5 STROKES!). Highlights: DX Stingray opened with H1 Birdie 2 (4/4 straight career birdies to start!), Champion Lynx (IT) officially debuted on H7, 152g Star Mamba returned with 225–250ft bombs on H9 & H14 ("Glad I brought the Mamba back!"), Halo Wraith went 3/3 Pars (H10 220ft headwind pin-high, H12, H15), Halloween Star Sync + KC Pro Aviar drained H16 Birdie 2, and Star Roadrunner went 2/2 Pars (H8 & H18)!',
+  roundTranscript: `Riverfest Park — The Shorts (Whites) — 18-Hole Debut (2026-12-22 · 1:00 PM · 01:20:39 · 18 Holes · Par 54 · 3,766 ft) — Jeffery 56 (+2 · NEW ALL-TIME 18-HOLE PB BY 9 STROKES!) vs Jack 60 (+6 · NEW ALL-TIME 18-HOLE PB BY 5 STROKES!).
+First-ever visit to De Soto's brand-new Riverfest Park along the Kansas River ("This is a good course, I like this one — very flat, no leaves!"). Restrooms closed for winter.
+🚀 BREAKOUT DISCS OF THE DAY:
+- 152g Star Mamba (COMEBACK BOMBS!): Crushed ~225–230ft on 280ft H9 for Par 3 ("That Mamba felt amazing, I'm glad I brought the Mamba back!") and bombed ~250ft on 310ft H14 (hit the basket on par bid!).
+- DX Stingray: Opened with H1 Birdie 2 (25ft putt — extending its career start to 4 straight birdies!), played H3 & H13 (KC Pro birdie bid bounced out!).
+- Halo Wraith (3/3 Pars!): Pin-high 220ft into headwind on H10, twig-skip Par on H12, and 248ft H15 Par!
+- Halloween Star Sync + KC Pro Aviar: Parked 153ft H16 pin-high 15ft right and drained Birdie #2!
+- Star Roadrunner (2/2 Pars!): Headwind skip Par on H8 & birdie-look closing drive on H18 ("Great Roadrunner shot!").
+- Champion Lynx (IT) (OFFICIAL DEBUT!): Warm-up toss on H1 & official tee shot on 200ft H7 (clipped a tree on a great line!).
+- Jack's Highlights: Crushed his 18-hole PB by 5 strokes (60 / +6), parked tree-guarded 140ft H13 for a solo Birdie 2 ("Look at that, that's awesome Jack!"), and drained a clutch Par 3 on river-edge H17!
+Hole-by-Hole Recap:
+- H1 (185ft, Par 3): Jeffery 2 (★ BIRDIE!) | Jack 4. Two-off-the-first warm-up (tested Champion Lynx (IT) & DX Stingray); played DX Stingray and drained ~25ft Birdie 2!
+- H2 (170ft, Par 3 · Wooded): Jeffery 3 (Par) | Jack 3 (Par). Star Mirage pin-high (5ft short, 25ft left) + XT Glow Nova approach → Double Par!
+- H3 (234ft, Par 3 · Wooded): Jeffery 4 | Jack 4. DX Stingray tee + XT Glow Nova approach (tree bounce) → matched Bogey 4s.
+- H4 (158ft, Par 3 · Peaceful Woods): Jeffery 3 (Par) | Jack 3 (Par). Halloween Star Sync ~30ft short + XT Glow Nova → Double Par!
+- H5 (177ft, Par 3 · River View): Jeffery 3 (Par) | Jack 3 (Par). Star Rollo turned right pin-high ~30ft right + XT Glow Nova → Double Par!
+- H6 (215ft, Par 3 · Marked OB): Jeffery 3 (Par) | Jack 3 (Par). Glow Leopard3 clean S-curve right-then-left staying safely inside OB + KC Pro Aviar → Double Par!
+- H7 (200ft, Par 3 · Wooded): Jeffery 4 | Jack 3 (Par). Champion Lynx (IT) official debut — clipped a tree on a great line + XT Glow Nova for 4; Jack stayed clean for Par 3!
+- H8 (202ft, Par 3 · Headwind): Jeffery 3 (Par) | Jack 4. Star Roadrunner low skip into headwind between two guardian trees → Par 3!
+- H9 (280ft, Par 3 · Mando Tree): Jeffery 3 (Par · F28!) | Jack 3 (Par · F30!). 152g Star Mamba comeback bomb ~225–230ft ("That Mamba felt amazing!") + XT Glow Nova → Double Par!
+- H10 (222ft, Par 3 · Headwind Pie-Pan Green): Jeffery 3 (Par) | Jack 4 (robbed on elevated basket!). Halo Wraith 220ft pin-high into headwind + XT Glow Nova → Par 3!
+- H11 (203ft, Par 3 · Flat): Jeffery 3 (Par) | Jack 3 (Par). Star Rollo 200ft pin-high turnover & roll back left + XT Glow Nova from 20ft → Double Par! ("Beautiful Jack, gorgeous!")
+- H12 (214ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). Halo Wraith curved left (clipped a twig, clean skip) + XT Glow Nova → Double Par!
+- H13 (140ft, Par 3 · Tree-Surrounded): Jeffery 3 (Par) | Jack 2 (★ BIRDIE!). Jack threw right through the guardian trees to the pin for Birdie 2! Jeffery's DX Stingray + KC Pro Aviar birdie putt bounced out for Par 3.
+- H14 (310ft, Par 3 · Longest Hole): Jeffery 4 | Jack 5. 152g Star Mamba bombed ~250ft & hit the basket on par bid for 4!
+- H15 (248ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). Halo Wraith drive + XT Glow Nova parked right at the pin → Double Par!
+- H16 (153ft, Par 3): Jeffery 2 (★ BIRDIE #2!) | Jack 3 (Par). Halloween Star Sync pin-high ~150–155ft (15ft right) + KC Pro Aviar drained Birdie 2!
+- H17 (229ft, Par 3 · Water Edge / OB): Jeffery 4 | Jack 3 (Par). Star Rollo slipped off tee near OB/water edge + Glow Leopard3 recovery near closed bathroom for 4; Jack stayed crisp for Par 3!
+- H18 (226ft, Par 3 · Closer): Jeffery 3 (Par · B28 = 56 PB!) | Jack 4 (B30 = 60 PB!). Star Roadrunner birdie-look drive ("Great Roadrunner shot!") → Par 3 seals double All-Time 18-Hole PBs!`,
   players: [
     { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 56 },
     { id: 'jack', name: 'Jack', tag: 'J2', total: 60 }
   ],
   holes: [
-    { number: 1, par: 3, distance: 185, scores: { jeffery: 2, jack: 3 }, voiceTranscript: '★ Opening Birdie 2 by Jeffery on Riverfest debut H1!' },
-    { number: 2, par: 3, distance: 170, scores: { jeffery: 3, jack: 3 } },
-    { number: 3, par: 3, distance: 234, scores: { jeffery: 4, jack: 4 } },
-    { number: 4, par: 3, distance: 158, scores: { jeffery: 3, jack: 3 } },
-    { number: 5, par: 3, distance: 177, scores: { jeffery: 3, jack: 3 } },
-    { number: 6, par: 3, distance: 215, scores: { jeffery: 3, jack: 3 } },
-    { number: 7, par: 3, distance: 200, scores: { jeffery: 4, jack: 4 } },
-    { number: 8, par: 3, distance: 202, scores: { jeffery: 3, jack: 4 } },
-    { number: 9, par: 3, distance: 280, scores: { jeffery: 3, jack: 3 } },
-    { number: 10, par: 3, distance: 222, scores: { jeffery: 3, jack: 4 } },
-    { number: 11, par: 3, distance: 203, scores: { jeffery: 3, jack: 3 } },
-    { number: 12, par: 3, distance: 214, scores: { jeffery: 3, jack: 3 } },
-    { number: 13, par: 3, distance: 140, scores: { jeffery: 3, jack: 2 }, voiceTranscript: '★ Jack Birdie 2 on 140ft H13!' },
-    { number: 14, par: 3, distance: 310, scores: { jeffery: 4, jack: 5 } },
-    { number: 15, par: 3, distance: 248, scores: { jeffery: 3, jack: 3 } },
-    { number: 16, par: 3, distance: 153, scores: { jeffery: 2, jack: 3 }, voiceTranscript: '★ Jeffery Birdie 2 on 153ft H16!' },
-    { number: 17, par: 3, distance: 229, scores: { jeffery: 4, jack: 3 } },
-    { number: 18, par: 3, distance: 226, scores: { jeffery: 3, jack: 4 }, voiceTranscript: '★ Double All-Time 18-Hole PBs sealed — Jeffery 56 (+2) & Jack 60 (+6)!' }
+    {
+      number: 1,
+      par: 3,
+      distance: 185,
+      scores: { jeffery: 2, jack: 4 },
+      voiceTranscript:
+        '★ OPENING BIRDIE 2 (185 FT)! Played 2nd warm-up tee shot with DX Stingray and drained ~25-ft Birdie 2 (extending DX Stingray to 4 straight birdies to start its career)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-stingray',
+          discUsed: 'DX Stingray',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 25,
+          voiceNote: '★ DX Stingray tee + 25-ft birdie putt on Riverfest debut opener!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-stingray' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          voiceNote: 'Opened Riverfest debut with Bogey 4'
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 170,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Wooded 170ft dogleg right: Star Mirage flew pin-high (5ft short, 25ft left) + XT Glow Nova safe approach → Double Par 3–3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-star-mirage',
+          discUsed: 'Star Mirage',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 25,
+          voiceNote: 'Star Mirage pin-high (25ft left) + XT Glow Nova approach for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-star-mirage' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Clean wooded Par 3 ("Good job, Jack! Heck yeah!")'
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 234,
+      scores: { jeffery: 4, jack: 4 },
+      voiceTranscript:
+        'Tough 234ft wooded lane: DX Stingray tee + XT Glow Nova upshot (nice tree bounce!) → matched Bogey 4–4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-stingray',
+          discUsed: 'DX Stingray',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'DX Stingray tee + XT Glow Nova upshot for Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-stingray' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          voiceNote: 'Matched Bogey 4 on tough wooded H3'
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 158,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Peaceful 158ft woods: Halloween Star Sync came up ~30ft short + XT Glow Nova saved Par 3 ("Jack got a par too — good job, dude!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halloween-sync',
+          discUsed: 'Halloween Star Sync',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 30,
+          voiceNote: 'Halloween Star Sync 30ft short + XT Glow Nova save for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halloween-sync' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Clean Par 3!'
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 177,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Kansas River overlook (177ft): Star Rollo turned right on cue to pin-high ~30ft right + XT Glow Nova → Double Par 3–3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 30,
+          voiceNote: 'Star Rollo right turnover pin-high ~30ft right + XT Glow Nova for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Nice tee shot ("That\'s a nice one, Jack!") → Par 3!'
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 215,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Marked OB 215ft fairway: Glow Leopard3 laced a textbook S-curve right-then-left safely inside OB ("Yep, that\'s what I wanted!") + KC Pro Aviar → Double Par 3–3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-glow-leopard3',
+          discUsed: 'Glow Leopard3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Glow Leopard3 clean right-then-left S-curve inside OB + KC Pro Aviar for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-glow-leopard3' },
+            { shotType: 'approach', discId: 'innova-kc-pro-aviar' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: '3rd straight Par 3 safely inside OB!'
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 200,
+      scores: { jeffery: 4, jack: 3 },
+      voiceTranscript:
+        '★ CHAMPION LYNX (IT) OFFICIAL DEBUT (200 FT)! Clipped a wooded tree on a great line ("Hit a tree, it would have been good!") + XT Glow Nova for 4; Jack stayed clean for 4th straight Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-champion-lynx-it',
+          discUsed: 'Champion Lynx (IT)',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Champion Lynx (IT) official debut — clipped tree on strong line + XT Glow Nova for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-champion-lynx-it' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: '4th straight Par 3 ("Nice! That was a nice one!")'
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 3,
+      distance: 202,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        'Headwind 202ft with pin tucked between two trees: Star Roadrunner punched low with a sweet skip → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-roadrunner',
+          discUsed: 'Star Roadrunner',
+          scenarioUsed: 'headwind',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Star Roadrunner low headwind skip between guardian trees for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-roadrunner' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'headwind',
+          voiceNote: 'Battled headwind for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 3,
+      distance: 280,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ 152G STAR MAMBA COMEBACK BOMB (~225–230 FT)! "That Mamba felt amazing, I\'m glad I brought the Mamba back!" + XT Glow Nova → Double Par 3–3 (Jeffery F28 / Jack F30)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mamba',
+          discUsed: 'Mamba',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ 152g Star Mamba comeback bomb ~225–230ft ("Felt amazing!") + XT Glow Nova for Par 3 (F28!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mamba' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          fairwayHit: true,
+          voiceNote: 'Solid Par 3 to turn at F30 (+3)!'
+        }
+      }
+    },
+    {
+      number: 10,
+      par: 3,
+      distance: 222,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        'Headwind 222ft to elevated "pie pan" basket: Halo Wraith drilled 220ft pin-high left into headwind + XT Glow Nova → Par 3! Jack got robbed on the high pan for 4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'headwind',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Halo Wraith 220ft pin-high into headwind + XT Glow Nova for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'headwind',
+          voiceNote: 'Got robbed on the elevated basket ("You got robbed!") for 4'
+        }
+      }
+    },
+    {
+      number: 11,
+      par: 3,
+      distance: 203,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Flat 203ft: Star Rollo turned right, rolled & curled back left pin-high ~200ft + XT Glow Nova from 20ft → Double Par 3–3 ("Beautiful Jack, that is gorgeous!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 20,
+          voiceNote: 'Star Rollo 200ft turnover & roll pin-high + XT Glow Nova from 20ft for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: 'Gorgeous tee shot ("Beautiful Jack, that is gorgeous!") → Par 3!'
+        }
+      }
+    },
+    {
+      number: 12,
+      par: 3,
+      distance: 214,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Halo Wraith curved left (clipped a twig, clean skip) + XT Glow Nova → Double Par 3–3 (5 straight Pars for Jeffery)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Halo Wraith left fade (clipped twig, clean skip) + XT Glow Nova for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: 'Back-to-back clean Par 3!'
+        }
+      }
+    },
+    {
+      number: 13,
+      par: 3,
+      distance: 140,
+      scores: { jeffery: 3, jack: 2 },
+      voiceTranscript:
+        '★ JACK BIRDIE 2 (140 FT TREE-GUARDED PIN)! Jack laced it right through the trees next to the pin ("Look at that, that\'s awesome Jack!")! Jeffery\'s DX Stingray + KC Pro Aviar birdie putt bounced out for 6th straight Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-stingray',
+          discUsed: 'DX Stingray',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'DX Stingray tee + KC Pro Aviar birdie bid bounced out → Par 3 (6 straight Pars!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-stingray' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ CLUTCH RIVERFEST BIRDIE 2 right through the guardian trees ("That\'s awesome, Jack!")!'
+        }
+      }
+    },
+    {
+      number: 14,
+      par: 3,
+      distance: 310,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        'Longest hole on Shorts (310ft): 152g Star Mamba crushed ~250ft ("That was good, that was far — 250 probably again!") + hit the basket on par bid for Bogey 4!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mamba',
+          discUsed: 'Mamba',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '152g Star Mamba ~250ft bomb + hit the basket on par bid for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mamba' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          voiceNote: 'Toughest hole (310ft) — 5'
+        }
+      }
+    },
+    {
+      number: 15,
+      par: 3,
+      distance: 248,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '248ft Par 3: Halo Wraith solid tee shot + XT Glow Nova point-and-shoot right at the pin → Double Par 3–3 (Halo Wraith 3/3 Pars on the day)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Halo Wraith drive + XT Glow Nova parked right at pin for Par 3 (Wraith 3/3 Pars!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          fairwayHit: true,
+          voiceNote: 'Bounced right back with Par 3!'
+        }
+      }
+    },
+    {
+      number: 16,
+      par: 3,
+      distance: 153,
+      scores: { jeffery: 2, jack: 3 },
+      voiceTranscript:
+        '★ JEFFERY BIRDIE #2 (153 FT)! Halloween Star Sync parked pin-high 150–155ft (15ft right) + KC Pro Aviar drained the 15-ft Birdie 2 ("Bird! Bird number 2!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halloween-sync',
+          discUsed: 'Halloween Star Sync',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 15,
+          voiceNote: '★ Halloween Star Sync pin-high 15ft right + KC Pro Aviar drained 15-ft Birdie 2!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: '2nd straight Par 3!'
+        }
+      }
+    },
+    {
+      number: 17,
+      par: 3,
+      distance: 229,
+      scores: { jeffery: 4, jack: 3 },
+      voiceTranscript:
+        'River/water-edge 229ft: Star Rollo slipped off tee near OB/water edge + Glow Leopard3 recovery near closed bathroom for Bogey 4; Jack stayed cool for 3rd straight Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo tee slip near OB/water + Glow Leopard3 recovery for Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-glow-leopard3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: '3rd straight Par 3 safely clear of water/OB!'
+        }
+      }
+    },
+    {
+      number: 18,
+      par: 3,
+      distance: 226,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ DOUBLE ALL-TIME 18-HOLE PBs SEALED (56 / 60)! Star Roadrunner striped deep left with a birdie look ("Great Roadrunner shot!") → Par 3 finishes Jeffery 56 (+2 · F28/B28) & Jack 60 (+6 · F30/B30)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-roadrunner',
+          discUsed: 'Star Roadrunner',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Star Roadrunner birdie-look closer ("Great Roadrunner shot!") → Par 3 seals 56 (+2) 18-Hole PB!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-roadrunner' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          voiceNote: 'Seals Jack\'s 60 (+6) NEW ALL-TIME 18-HOLE PB (5 strokes better than 65)!'
+        }
+      }
+    }
   ]
 };
 
