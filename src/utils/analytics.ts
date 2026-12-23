@@ -4066,7 +4066,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-firebird':
     '📦 Archived / Lost on Mize H1 (15 holes, 40% Birdies) — early headwind/skip workhorse before being lost in heavy rough.',
   'innova-proto-glow-aviar':
-    '★ 12/20 Art Nine R2 H6 4-ft Park Birdie! Missed EVERY tree on an up-and-left gap ("That was perfect! Let it get the birdie!") during your Bogey-Free 23 (-4) Record + 11/23 Black Hoof 18 Debut!',
+    '★ 2 Birdies in 2 Sessions! 12/22 Lexington Lake H3 left-curve park Birdie 2 ("Color Glow gets the bird!") + 12/20 Art Nine R2 H6 4-ft laser park Birdie 2 (Bogey-Free 23 Record)!',
   'innova-yeti-pro-aviar':
     '🏆 Breakout Cotton Candy Putter [2|3|0|1]! Powered 11/22 BOGEY-FREE 24 (-3) Art Nine PB tie (H5 Birdie!), sealed 11/23 Black Hoof H17 Birdie, & saved Heritage H16 bush scramble!',
   'innova-sugar-glow-roc':

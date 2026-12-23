@@ -2474,12 +2474,12 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     courseStrategy:
       'Putter 2 in the Cotton Candy Sugar High Main Bag: Replaces Star Sync / Star Aviar for beadless 130–185ft tee shots (like Sar-Ko-Par H1 & Art Nine H7) and floaty Circle 2 touch putts.',
     personalFlightNotes:
-      '★ 12/20 ART NINE R2 H6 4-FT LASER PARK BIRDIE 2 (1st Career Birdie in Bogey-Free 23 / -4 Record!): Pulled from putter slot for an up-and-left wooded gap — missed EVERY tree and parked 4 ft from the pin ("That was perfect! Let it get the birdie!"). Also logged 11/23 Black Hoof 18 Debut (65 / +11 PB tie).',
-    fieldTestRank: '★ 12/20 Art Nine R2 H6 4ft Park Birdie! · Beadless Driving & Touch Putter [2|3|0|1]',
+      '★ BACK-TO-BACK BIRDIE PUTTER (2 Birdies in 2 Sessions!!): 12/22 Lexington Lake H3 (127ft) pure left-curving Birdie 2 ("Color Glow gets the bird! Really learn your putter good!") + 12/20 Art Nine R2 H6 4-ft laser park Birdie 2 (missed EVERY tree in Bogey-Free 23 / -4 Record)! Also 11/23 Black Hoof 18 Debut (65 PB tie).',
+    fieldTestRank: '★ 2 Birdies in 2 Days (12/22 Lexington H3 & 12/20 Art Nine H6 4ft Park!) · [2|3|0|1]',
     backComments:
-      'Mint Collector Edition Innova Proto Glow Aviar [2 | 3 | 0 | 1]. Beadless putter feel with grippy Proto Glow polymer — pure 4-ft gap laser birdie on 12/20 Art Nine R2 H6 during your Bogey-Free 23 (-4) Record!',
+      'Mint Collector Edition Innova Proto Glow Aviar [2 | 3 | 0 | 1]. Beadless putter feel with grippy Proto Glow polymer — drained back-to-back session Birdies on 12/20 Art Nine R2 H6 (4ft park) & 12/22 Lexington Lake H3 ("Color Glow gets the bird!")!',
     transcriptStats:
-      '12/20 Art Nine R2 H6: 4-ft parked laser Birdie 2 (missed every tree!) + 11/23 Black Hoof 18 Debut (65 PB tie)!',
+      '12/22 Lexington Lake H3 Birdie 2 + 12/20 Art Nine R2 H6 4-ft park Birdie 2 + 11/23 Black Hoof 18 Debut (65 PB tie)!',
     caddieScenarios: ['calm', 'tailwind', 'cross_lr'],
     caddieRoleNote:
       'Proto Glow Aviar — Sugar High Main Bag Beadless Driving & Touch Putter [2|3|0|1]'
@@ -11560,37 +11560,289 @@ const ROUND_2026_12_22_LEXINGTON: HistoricalRound = {
   date: '2026-12-22',
   duration: '00:32:18',
   par: 27,
-  weather: 'De Soto Doubleheader · Calm',
-  windCondition: 'calm',
+  weather: 'De Soto Doubleheader · Tall Grass & Light Headwind',
+  windCondition: 'headwind',
   gameMode: 'stroke',
   notes:
-    '🏆🔥 DE SOTO DOUBLEHEADER ROUND 2 — JACK WINS AT LEXINGTON LAKE 29 (+2 · 7 PARS, 4 STRAIGHT CLOSING PARS!) vs Jeffery 31 (+4 · H3 Birdie 2, 4 Pars)! After both smashed their 18-hole PBs at Riverfest Park, Jack stayed locked in at Lexington Lake (All Red · 1,913 ft) with 7 Pars and closed Par-Par-Par-Par (H6–H9) to take the 2-stroke victory! (Transcript & disc throws ready to add once pasted.)',
+    '🏆🔥 DE SOTO DOUBLEHEADER ROUND 2 — JACK WINS AT LEXINGTON LAKE 29 (+2 · 7 PARS, 4 STRAIGHT CLOSING PARS!) vs Jeffery 31 (+4 · Proto Glow Aviar H3 Birdie 2, 4 Pars)! Highlights: Jack impressed a friendly spectator on H6 ("You really have a good arm! He rocks it!") and closed Par-Par-Par-Par (H6–H9) for the 2-stroke victory; Proto Glow Aviar ("Color Glow") drained its 2nd Birdie in 2 days on H3; Halo Wraith stayed 4-for-4 Pars on 12/22 (H1 288ft); Hot Pink Archangel soared pin-high on H5; and trees/thorns bit Jeffery on H9 ("I don\'t even think I got a 5 on Riverfest — you beat me!").',
   roundTranscript: `Lexington Lake (All Red) — De Soto Doubleheader Round 2 (2026-12-22 · 00:32:18 · 9 Holes · Par 27 · 1,913 ft) — Jack 29 (+2 · 7 Pars — WINNER!) vs Jeffery 31 (+4 · 1 Birdie on H3, 4 Pars).
-Played right after the 18-hole debut at Riverfest Park in De Soto, KS! Jack put on a par clinic (7 Pars, zero doubles, 4 straight closing Pars on H6–H9) to edge Jeffery by 2 strokes; Jeffery carded a crisp Birdie 2 on 127ft H3 and 4 Pars.
-Hole-by-Hole Scorecard (from verified phone ledger):
-- H1 (288ft, Par 3): Jeffery 3 (Par) | Jack 4 (+1)
-- H2 (214ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par)
-- H3 (127ft, Par 3): Jeffery 2 (★ BIRDIE!) | Jack 3 (Par)
-- H4 (220ft, Par 3): Jeffery 4 (+1) | Jack 3 (Par)
-- H5 (207ft, Par 3): Jeffery 3 (Par) | Jack 4 (+1)
-- H6 (285ft, Par 3): Jeffery 4 (+1) | Jack 3 (Par)
-- H7 (170ft, Par 3): Jeffery 4 (+1) | Jack 3 (Par)
-- H8 (207ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par)
-- H9 (195ft, Par 3): Jeffery 5 (+2) | Jack 3 (Par — seals Jack's 29 / +2 win!)`,
+Played immediately after both smashed their 18-hole PBs at Riverfest Park in De Soto, KS! Lots of tall grass lining the fairways, playing all Red (short) baskets with Blue long baskets noted for next visit.
+🚀 HIGHLIGHTS OF THE ROUND:
+- Jack's Victory Clinic (29 / +2 · 7 Pars!): Beat Jeffery by 2 strokes with zero doubles and 4 straight closing Pars (H6–H9)! Even drew praise from a friendly local spectator from Minnesota/Lenexa on H6 ("You really have a good arm! He rocks it!").
+- Proto Glow Aviar ("Color Glow"): 2nd Birdie in 2 days! Curved left right up to the 127ft H3 basket ("Really learn your putter good — Color Glow gets the bird!").
+- Halo Wraith (H1): Clean fairway laser avoiding the tall grass + KC Pro Aviar right to the pin → 4-for-4 Pars on 12/22!
+- Hot Pink Archangel (H5 & H6): Soared flat pin-high 25ft right on 207ft H5 for Par 3 ("Beauty!"), then clipped a tree on downhill 285ft H6.
+Hole-by-Hole Recap:
+- H1 (288ft, Par 3 · Tall Grass): Jeffery 3 (Par) | Jack 4. Halo Wraith straight down fairway safely clear of tall grass + KC Pro Aviar right to the pin → Par 3!
+- H2 (214ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). Original 176g Glow Mako3 + XT Glow Nova → Double Par! ("Great shot, man!" to Jack's purple disc.)
+- H3 (127ft, Par 3 · ★ BIRDIE!): Jeffery 2 (★ PROTO GLOW AVIAR BIRDIE 2!) | Jack 3 (Par). Proto Glow Aviar curved way left right up to the basket ("Color Glow gets the bird!") — 2nd Birdie in 2 sessions!
+- H4 (220ft, Par 3 · Woods/Water): Jeffery 4 | Jack 3 (Par). Star Rollo didn't flip right + Proto Glow Aviar drop approach → Bogey 4; Jack stayed crisp for Par 3!
+- H5 (207ft, Par 3): Jeffery 3 (Par) | Jack 4. Hot Pink Archangel flat soaring drive ("Beauty!") pin-high 25ft right + XT Glow Nova → Par 3!
+- H6 (285ft, Par 3 · Fun Downhill · Headwind): Jeffery 4 | Jack 3 (Par). Hot Pink Archangel clipped a tree on a great downhill line + Halloween Star Sync approach for 4. Chatted with a friendly visitor who cheered Jack's throw ("You really have a good arm!") as Jack nailed Par 3!
+- H7 (170ft, Par 3): Jeffery 4 | Jack 3 (Par). 176g Glow Mako3 cleared the guardian tree + KC Pro Aviar / XT Glow Nova for 4; Jack stayed clean for Par 3!
+- H8 (207ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). 176g Glow Mako3 ~15–20ft short right + XT Glow Nova → Double Par!
+- H9 (195ft, Par 3 · Wooded Thorns Closer): Jeffery 5 | Jack 3 (Par — ★ JACK WINS 29–31!). Star Roadrunner kicked into trees & thorns (got stuck in a tree!) for Jeffery's only 5 of the entire De Soto doubleheader; Jack calmly closed with his 4th straight Par 3 for a 29 (+2) victory!`,
   players: [
     { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 31 },
     { id: 'jack', name: 'Jack', tag: 'J2', total: 29 }
   ],
   holes: [
-    { number: 1, par: 3, distance: 288, scores: { jeffery: 3, jack: 4 } },
-    { number: 2, par: 3, distance: 214, scores: { jeffery: 3, jack: 3 } },
-    { number: 3, par: 3, distance: 127, scores: { jeffery: 2, jack: 3 }, voiceTranscript: '★ Jeffery Birdie 2 on 127ft H3!' },
-    { number: 4, par: 3, distance: 220, scores: { jeffery: 4, jack: 3 } },
-    { number: 5, par: 3, distance: 207, scores: { jeffery: 3, jack: 4 } },
-    { number: 6, par: 3, distance: 285, scores: { jeffery: 4, jack: 3 } },
-    { number: 7, par: 3, distance: 170, scores: { jeffery: 4, jack: 3 } },
-    { number: 8, par: 3, distance: 207, scores: { jeffery: 3, jack: 3 } },
-    { number: 9, par: 3, distance: 195, scores: { jeffery: 5, jack: 3 }, voiceTranscript: '★ Jack closes with 4 straight Pars (H6–H9) for a 29 (+2) Lexington Lake debut victory!' }
+    {
+      number: 1,
+      par: 3,
+      distance: 288,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        'Tall-grass 288ft opener: Halo Wraith stayed clean & straight clear of tall grass + KC Pro Aviar parked right at the pin → Par 3 (Halo Wraith 4/4 Pars on 12/22)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Halo Wraith fairway laser clear of tall grass + KC Pro Aviar right to pin for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-kc-pro-aviar' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          voiceNote: 'Opened long 288ft tall-grass hole with Bogey 4'
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 214,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'All-Red 214ft: 176g Glow Mako3 cruised straight past the blue pin + XT Glow Nova → Double Par 3–3 ("Great shot, man!" to Jack)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '176g Glow Mako3 straight drive + XT Glow Nova for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: 'Great drive ("Great shot, man!") → Par 3!'
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 127,
+      scores: { jeffery: 2, jack: 3 },
+      voiceTranscript:
+        '★ PROTO GLOW AVIAR BIRDIE 2 (2ND BIRDIE IN 2 DAYS!) — Curved way left right up to the 127ft basket ("That was awesome — Color Glow gets the bird!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-proto-glow-aviar',
+          discUsed: 'Proto Glow Aviar',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 5,
+          voiceNote: '★ Proto Glow Aviar left-curving park right up to basket → 2nd Birdie in 2 days!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-proto-glow-aviar' },
+            { shotType: 'putt', discId: 'innova-proto-glow-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Clean Par 3!'
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 220,
+      scores: { jeffery: 4, jack: 3 },
+      voiceTranscript:
+        'Wooded 220ft: Star Rollo didn\'t flip right + Proto Glow Aviar drop-dead approach → Bogey 4; Jack stayed crisp for 3rd straight Par 3 ("Good job, Jack!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo tee + Proto Glow Aviar drop approach for Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-proto-glow-aviar' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: '3rd straight Par 3 ("Good job, Jack!")!'
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 207,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        'Hot Pink Archangel return (207ft): Flat, soaring drive pin-high 25ft right ("Beauty! That soared well, flat!") + XT Glow Nova → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-hot-pink-archangel',
+          discUsed: 'Hot Pink Archangel',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 25,
+          voiceNote: 'Hot Pink Archangel flat soaring drive pin-high 25ft right + XT Glow Nova for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-hot-pink-archangel' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          voiceNote: 'Bogey 4 on 207ft wooded H5'
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 285,
+      scores: { jeffery: 4, jack: 3 },
+      voiceTranscript:
+        'Fun 285ft downhill in headwind: Hot Pink Archangel clipped a tree on a great line + Halloween Star Sync approach for 4. Friendly spectator watched Jack crush it ("You really have a good arm! He rocks it!") → Jack Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-hot-pink-archangel',
+          discUsed: 'Hot Pink Archangel',
+          scenarioUsed: 'headwind',
+          puttDistance: 'C1',
+          voiceNote: 'Hot Pink Archangel downhill headwind tree clip + Halloween Star Sync approach for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-hot-pink-archangel' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-cicada',
+          discUsed: 'Cicada',
+          scenarioUsed: 'headwind',
+          fairwayHit: true,
+          voiceNote: '★ Gallery cheer ("You really have a good arm! He rocks it!") → starts 4-par closing streak!'
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 170,
+      scores: { jeffery: 4, jack: 3 },
+      voiceTranscript:
+        '170ft guardian tree: 176g Glow Mako3 cleared the tree + KC Pro Aviar / XT Glow Nova for Bogey 4; Jack stayed locked in for Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: '176g Glow Mako3 cleared guardian tree + KC Pro Aviar / XT Glow Nova for 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'approach', discId: 'innova-kc-pro-aviar' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Steady Par 3 to build the lead!'
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 3,
+      distance: 207,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '207ft Par 3: 176g Glow Mako3 landed ~15–20ft short right + XT Glow Nova → Double Par 3–3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 18,
+          voiceNote: '176g Glow Mako3 15–20ft short right + XT Glow Nova for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: '3rd straight Par 3!'
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 3,
+      distance: 195,
+      scores: { jeffery: 5, jack: 3 },
+      voiceTranscript:
+        '★ JACK WINS 29 (+2) TO 31 (+4)! Star Roadrunner caught trees & thorns (got stuck in a tree!) for Jeffery\'s only 5 all day; Jack closed with 4 straight Pars (7 Pars total!) for the 2-stroke Lexington Lake victory!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-roadrunner',
+          discUsed: 'Star Roadrunner',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Star Roadrunner caught trees & thorns (stuck in a tree!) for 5 — only 5 all day!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-roadrunner' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: '★ 4th straight closing Par 3 (7 Pars!) seals Jack\'s 29 (+2) victory over Jeffery!'
+        }
+      }
+    }
   ]
 };
 
