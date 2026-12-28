@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jj-disc-golf-course-cache-v39';
+const CACHE_NAME = 'jj-disc-golf-course-cache-v40';
 
 const PRECACHE_URLS = [
   './',
@@ -76,8 +76,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Never cache local/cloud sync API calls or Vite HMR websockets
-  if (url.pathname.includes('/api/')) return;
+  // Never cache local/cloud sync API calls, Netlify Functions, or Vite HMR websockets
+  if (url.pathname.includes('/api/') || url.pathname.includes('/.netlify/functions/')) return;
 
   // Cache-first for collector card images and course map assets
   if (

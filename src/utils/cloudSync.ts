@@ -93,6 +93,7 @@ export const HD_CARDS_STORAGE_KEY = 'jj_disc_golf_hd_cards_v1';
 export const CLOUD_DEVICE_ID_KEY = 'jj_disc_golf_cloud_device_id';
 export const CLOUD_LAST_SYNC_KEY = 'jj_disc_golf_cloud_last_sync';
 export const CLOUD_SYNC_CHANNEL = 'jbray-dg-199x-sync';
+export const CLOUD_SYNC_API_URL = 'https://jj-disc-golf.netlify.app/.netlify/functions/sync';
 export const DELETED_IDS_STORAGE_KEY = 'dg_deleted_ids';
 
 export type CloudSyncStatus = 'synced' | 'syncing' | 'offline' | 'idle';
@@ -113,17 +114,6 @@ export interface CloudSyncDeltaPacket {
   deletedIds?: string[];
   forceOverwrite?: boolean;
   forceOverwriteAt?: number;
-}
-
-interface NtfyChunkEnvelope {
-  _dgSyncChunk: true;
-  channel: string;
-  batchId: string;
-  deviceId: string;
-  updatedAt: number;
-  chunkIndex: number;
-  totalChunks: number;
-  data: string;
 }
 
 export function getOrCreateDeviceId(): string {
@@ -1564,38 +1554,13 @@ function shouldUseLocalApiSync(): boolean {
 }
 
 /**
- * Splits a serialized delta JSON string into chunks guaranteed to produce
- * `JSON.stringify(envelope).length <= 3850` (safely below ntfy.sh's 4096-byte cap).
- */
-function splitDeltaIntoSafeNtfyChunks(serializedDelta: string): string[] {
-  const MAX_RAW_SLICE = 2600;
-  const MAX_ENVELOPE_BYTES = 3850;
-  const slices: string[] = [];
-  let cursor = 0;
-
-  while (cursor < serializedDelta.length) {
-    let end = Math.min(serializedDelta.length, cursor + MAX_RAW_SLICE);
-    let candidate = serializedDelta.slice(cursor, end);
-    // Shrink if heavy JSON quote/newline escaping pushes envelope near ntfy's 4096-byte limit
-    while (candidate.length > 400 && JSON.stringify(candidate).length + 220 > MAX_ENVELOPE_BYTES) {
-      end = cursor + Math.floor((end - cursor) * 0.8);
-      candidate = serializedDelta.slice(cursor, end);
-    }
-    slices.push(candidate);
-    cursor = end;
-  }
-
-  return slices.length > 0 ? slices : ['{}'];
-}
-
-/**
- * Executes a network fetch wrapped with an AbortController timeout (default 6000ms)
+ * Executes a network fetch wrapped with an AbortController timeout (default 8000ms)
  * and a try/finally block so slow or unreachable endpoints never hang Cloud Sync.
  */
 async function fetchWithTimeout(
   url: string,
   init: RequestInit = {},
-  timeoutMs = 6000
+  timeoutMs = 8000
 ): Promise<Response> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
@@ -1619,7 +1584,8 @@ async function fetchWithTimeout(
 /**
  * Pushes the latest merged state to:
  * 1. Local Vite/Express server endpoint `/api/sync` (when running on localhost)
- * 2. Cross-device browser relay (`ntfy.sh/jbray-dg-199x-sync` compact JSON packets — typically 1–2 requests!)
+ * 2. Persistent Netlify Blobs Cloud Sync API (`https://jj-disc-golf.netlify.app/.netlify/functions/sync`)
+ *    in a single fast CORS JSON request (~200ms, zero chunking, never expires!)
  */
 export async function pushStateToCloud(
   state: AppExportPayload
@@ -1627,7 +1593,6 @@ export async function pushStateToCloud(
   let serverMergedState: AppExportPayload | undefined;
   let serverOk = false;
   let relayOk = false;
-  let chunksSent = 0;
 
   const combinedDeletedIds = mergeDeletedIds(state.deletedIds);
   const deletedSet = new Set<string>(combinedDeletedIds);
@@ -1671,70 +1636,42 @@ export async function pushStateToCloud(
         serverOk = true;
       }
     } catch {
-      // Server endpoint unavailable; proceed to cloud relay
+      // Server endpoint unavailable; proceed to persistent cloud sync API
     }
   }
 
-  // 2. Push compact delta packet directly to cross-device relay (ntfy.sh)
+  // 2. Push compact delta packet directly to persistent Netlify Blobs Cloud Sync API (1 request!)
   try {
     const delta = buildCompactDeltaPacket(
       cleanState.forceOverwrite ? cleanState : serverMergedState || cleanState
     );
 
-    const serializedDelta = JSON.stringify(delta);
-    const slices = splitDeltaIntoSafeNtfyChunks(serializedDelta);
-    const totalChunks = slices.length;
-    const batchId = `${delta.updatedAt}-${Math.random().toString(36).slice(2, 6)}`;
-
-    let allChunksSucceeded = true;
-    for (let i = 0; i < totalChunks; i++) {
-      const envelope: NtfyChunkEnvelope = {
-        _dgSyncChunk: true,
-        channel: CLOUD_SYNC_CHANNEL,
-        batchId,
-        deviceId: delta.deviceId,
-        updatedAt: delta.updatedAt,
-        chunkIndex: i,
-        totalChunks,
-        data: slices[i]
-      };
-
-      let chunkOk = false;
-      for (let attempt = 0; attempt < 2 && !chunkOk; attempt++) {
-        try {
-          const ntfyRes = await fetchWithTimeout(
-            `https://ntfy.sh/${CLOUD_SYNC_CHANNEL}`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'text/plain;charset=utf-8',
-                Title: 'DG Cloud Sync'
-              },
-              body: JSON.stringify(envelope)
+    for (let attempt = 0; attempt < 2 && !relayOk; attempt++) {
+      try {
+        const apiRes = await fetchWithTimeout(
+          CLOUD_SYNC_API_URL,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+              'X-DG-Sync-Key': CLOUD_SYNC_CHANNEL
             },
-            6000
-          );
-          if (ntfyRes.ok) {
-            chunkOk = true;
-          } else if (attempt === 0) {
-            await new Promise((r) => setTimeout(r, 450));
-          }
-        } catch {
-          if (attempt === 0) {
-            await new Promise((r) => setTimeout(r, 450));
-          }
+            body: JSON.stringify(delta)
+          },
+          8000
+        );
+        if (apiRes.ok) {
+          relayOk = true;
+        } else if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 450));
+        }
+      } catch {
+        if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 450));
         }
       }
-
-      if (chunkOk) {
-        chunksSent++;
-      } else {
-        allChunksSucceeded = false;
-        break;
-      }
     }
-
-    relayOk = allChunksSucceeded && chunksSent === totalChunks;
   } catch {
     // Ignore network errors when offline
   } finally {
@@ -1747,12 +1684,13 @@ export async function pushStateToCloud(
     }
   }
 
-  return { ok: relayOk || serverOk, syncedState: serverMergedState, chunksSent };
+  return { ok: relayOk || serverOk, syncedState: serverMergedState, chunksSent: relayOk ? 1 : 0 };
 }
 
 /**
- * Pulls remote state from both `/api/sync` (`./cloud_sync_state.json`) and the cross-device
- * `ntfy.sh/jbray-dg-199x-sync` relay, merging all rounds, scores, and bags non-destructively.
+ * Pulls remote state from both `/api/sync` (localhost) and the persistent Netlify Blobs
+ * Cloud Sync API (`https://jj-disc-golf.netlify.app/.netlify/functions/sync`), merging all
+ * rounds, scores, and bags non-destructively.
  * Strictly respects `deletedIds` tombstones and `forceOverwriteAt` checkpoints, and never
  * triggers `hasRemoteUpdates` unless the actual data fingerprint changed.
  */
@@ -1798,92 +1736,30 @@ export async function pullAndMergeFromCloud(
     }
   }
 
-  // 2. Pull from cross-device ntfy.sh relay (`jbray-dg-199x-sync`)
+  // 2. Pull from persistent Netlify Blobs Cloud Sync API (1 request, strong consistency!)
   const decodedDeltas: CloudSyncDeltaPacket[] = [];
   try {
-    const ntfyRes = await fetchWithTimeout(
-      `https://ntfy.sh/${CLOUD_SYNC_CHANNEL}/json?poll=1&since=72h`,
+    const apiRes = await fetchWithTimeout(
+      `${CLOUD_SYNC_API_URL}?channel=${encodeURIComponent(CLOUD_SYNC_CHANNEL)}&t=${Date.now()}`,
       {
         method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'X-DG-Sync-Key': CLOUD_SYNC_CHANNEL
+        },
         cache: 'no-store'
       },
-      6000
+      8000
     );
-    if (ntfyRes.ok) {
+    if (apiRes.ok) {
       anyReachable = true;
-      const text = await ntfyRes.text();
-      const lines = text
-        .split('\n')
-        .map((l) => l.trim())
-        .filter(Boolean);
-
-      const batches = new Map<
-        string,
-        {
-          updatedAt: number;
-          totalChunks: number;
-          chunks: Map<number, string>;
-        }
-      >();
-
-      for (const line of lines) {
-        try {
-          const eventObj = JSON.parse(line);
-          if (eventObj.event !== 'message' || typeof eventObj.message !== 'string') {
-            continue;
-          }
-          const env = JSON.parse(eventObj.message) as NtfyChunkEnvelope;
-          if (!env || !env._dgSyncChunk || env.channel !== CLOUD_SYNC_CHANNEL) {
-            continue;
-          }
-          if (!batches.has(env.batchId)) {
-            batches.set(env.batchId, {
-              updatedAt: env.updatedAt || 0,
-              totalChunks: env.totalChunks || 1,
-              chunks: new Map()
-            });
-          }
-          batches.get(env.batchId)!.chunks.set(env.chunkIndex, env.data);
-        } catch {
-          // Skip non-JSON messages
-        }
-      }
-
-      const completeBatches = Array.from(batches.values())
-        .filter((b) => b.chunks.size === b.totalChunks)
-        .sort((a, b) => a.updatedAt - b.updatedAt);
-
-      for (const batch of completeBatches) {
-        try {
-          let fullJson = '';
-          for (let i = 0; i < batch.totalChunks; i++) {
-            fullJson += batch.chunks.get(i) || '';
-          }
-          let delta = JSON.parse(fullJson) as CloudSyncDeltaPacket;
-
-          // Only fetch blobUrl if customRounds is not an array (an empty [] is valid!)
-          if (delta.blobUrl && !Array.isArray(delta.customRounds)) {
-            try {
-              const bRes = await fetchWithTimeout(delta.blobUrl, {}, 2500);
-              if (bRes.ok) {
-                delta = (await bRes.json()) as CloudSyncDeltaPacket;
-              }
-            } catch {
-              // Use inline delta
-            } finally {
-              // Completed blobUrl fetch
-            }
-          }
-          decodedDeltas.push(delta);
-        } catch {
-          // Ignore malformed batch
-        }
+      const data = await apiRes.json();
+      if (data && data.ok && data.state && typeof data.state === 'object') {
+        decodedDeltas.push(data.state as CloudSyncDeltaPacket);
       }
     }
   } catch {
     // Ignore if offline
-  } finally {
-    // Completed ntfy pull attempt
   }
 
   // 3. Pre-pass: Union ALL deletedIds across local, serverState, and all ntfy batches FIRST!
