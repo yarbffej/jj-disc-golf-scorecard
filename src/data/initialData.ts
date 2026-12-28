@@ -2067,10 +2067,10 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     courseStrategy:
       'Fairway 2 in the Main Compartment: Overstable fairway workhorse (Eagle-X rim) that fights headwinds and hooks left. Bites hard at the end of its flight for dependable hyzer finishes and precise forehand flex lines.',
     personalFlightNotes:
-      '11/05 Sar-Ko-Par R2 H6 30ft Left Hyzer Test · Sugar High 2-Foil Collector Series (Order #2093): Threw a side-by-side comparison on 11/05 Round 2 Hole #6 (165ft) after parking the Mako3—confirmed its strong +3 left hyzer finish ("Eagle goes left—went 30 feet left of the pin"). Your premier Overstable Fairway Driver [7|4|-1|3] for Kansas headwinds and dogleg-left fairways.',
-    fieldTestRank: '11/05 Sar-Ko-Par H6 Tested · Premier Overstable Fairway Driver [7|4|-1|3]',
+      '★ 12/28 SAR-KO-PAR R1 H8 FLAT-LEFT BIRDIE 2 (3rd Career Birdie!) + 11/16 H8 5–7ft Park Birdie (Bogey-Free 24)! Aim flat & left on Sar-Ko H8 (204ft) and let the Eagle-X +3 fade settle right by the pin!',
+    fieldTestRank: '⭐ 12/28 Sar-Ko H8 Birdie Machine (3 Career Birdies!) · Overstable Fairway [7|4|-1|3]',
     transcriptStats:
-      '11/05 Sar-Ko-Par R2 H6: Confirmed 30ft left hyzer finish · 175g Champion Eagle [7|4|-1|3] headwind & flex control.',
+      '12/28 Sar-Ko R1 H8 Birdie 2 + 11/16 H8 5–7ft Park Birdie (Bogey-Free 24) · Premier overstable headwind & left-fade fairway!',
     caddieScenarios: ['headwind', 'cross_rl', 'calm'],
     caddieRoleNote:
       '175g Champion Eagle — Overstable Control Fairway Driver [7|4|-1|3] for Headwinds, Hyzers & Forehand Flexes'
@@ -2103,12 +2103,12 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     courseStrategy:
       'Putter 5 in your 100% Complete 17-Disc Main Bag: Brand-new Halloween Edition Hot Pink Star Sync replacing your original Vault Sync! Laser-straight 100–195ft wooded tee drives, tunnel chutes, and clutch Par approaches.',
     personalFlightNotes:
-      '11/27 Mize H6 Pin-Hit & 11/23 Black Hoof Debut (2/2 Pars · 0.00 avg!): Hit the pin from long range on Mize H6 ("Proud of that one!"), right after threading EVERY tree on 105ft Black Hoof H13 (grazing basket top!) & draining 10ft H10 Par!',
-    fieldTestRank: '🎃 11/23–11/27 Precision Sniper (H6 Pin-Hit + 2/2 Black Hoof Pars) [3|3|0|1]',
+      '🎃 BACK-TO-BACK H1 BIRDIE SNIPER (3 Career Birdies!!): Self-putted BOTH 12/28 Sar-Ko-Par H1 Birdie 2s ("Sync gets the honor!" — R1 24 & R2 Bogey-Free 22!) right after 12/22 Riverfest H16 Birdie 2 (15ft right)! Plus Cal Trail H9 30→4ft park & Mize H6 pin-hit!',
+    fieldTestRank: '🎃 3 Career Birdies (12/28 Sar-Ko H1 ×2 & 12/22 Riverfest H16!) [3|3|0|1]',
     backComments:
-      'Halloween Edition Hot Pink Sparkle Star Sync [3 | 3 | 0 | 1] (173–175g · Precision Throwing Putter). Bride of Frankenstein limited archway stamp in neon pink matching the Cotton Candy bag!',
+      'Halloween Edition Hot Pink Sparkle Star Sync [3 | 3 | 0 | 1] (173–175g · Precision Throwing Putter). Swept both 12/28 Sar-Ko-Par H1 Birdies ("Sync gets the honor!") + 12/22 Riverfest H16 Birdie!',
     transcriptStats:
-      '11/27 Mize H6 pin-hit + 11/23 Black Hoof Debut: 2/2 Pars (0.00 avg — H13 basket graze + H10 Par)!',
+      '12/28 Sar-Ko H1 ×2 Birdies (R1 24 & R2 Bogey-Free 22!) + 12/22 Riverfest H16 Birdie + Mize H6 pin-hit!',
     caddieScenarios: ['calm', 'headwind', 'cross_lr', 'cross_rl'],
     caddieRoleNote:
       '174g Halloween Edition Hot Pink Star Sync — Precision Throwing Putter [3|3|0|1] (11/23 Debut: 2/2 Pars, H13 Tree-Threader!)'
@@ -2141,12 +2141,12 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     courseStrategy:
       'Fairway 4 in your 100% Complete 17-Disc Main Bag: Brand-new Hot Pink DX replacement matching your Cotton Candy bag! Massive 6-glide floaty fairway driver for tailwinds, wooded hallways, and easy-turn distance with a smooth upright 90° chest-high release.',
     personalFlightNotes:
-      '11/27 Mize Elementary H1 (218ft) Pin-High Straight Bomb: Flew dead-straight pin-high (~218ft) cleanly inside the new field fence ("That did go pretty far... same distance as the pin!"), following its 11/23 Black Hoof H2 debut!',
-    fieldTestRank: '🪽 11/27 Mize H1 218ft Pin-High · Hot Pink DX Fairway [8|6|-4|1]',
+      '🪽★ 1ST CAREER BIRDIE ON 12/28 SAR-KO-PAR R2 H2 (Bogey-Free 22 / -5 Round!!): Rolled cleanly down the hill to 10 ft behind the pin + KC Pro Aviar Birdie 2! Follows 12/22 Lexington Lake H5 pin-high Par & 11/27 Mize H1 218ft pin-high bomb!',
+    fieldTestRank: '🪽★ 12/28 Sar-Ko R2 H2 1st Career Birdie (Bogey-Free 22!) · Hot Pink DX [8|6|-4|1]',
     backComments:
-      'Hot Pink DX Archangel [8 | 6 | -4 | 1] (170–172g · High-Glide Understable Fairway). Fresh neon-pink replacement matching the Cotton Candy lineup — effortless 6-glide carry!',
+      'Hot Pink DX Archangel [8 | 6 | -4 | 1] (170–172g · High-Glide Understable Fairway). Unlocked its 1st career Birdie on 12/28 Sar-Ko-Par R2 H2 (10ft downhill roll park) during your Bogey-Free 22 (-5)!',
     transcriptStats:
-      '11/27 Mize H1 ~218ft pin-high straight drive + 11/23 Black Hoof H2 debut!',
+      '12/28 Sar-Ko R2 H2 1st Career Birdie (Bogey-Free 22!) + 12/22 Lexington H5 Par + 11/27 Mize H1 218ft pin-high!',
     caddieScenarios: ['calm', 'tailwind'],
     caddieRoleNote:
       '171g Hot Pink DX Archangel — High-Glide Understable Fairway [8|6|-4|1] (11/23 Bag Return!)'
@@ -2659,12 +2659,12 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
     courseStrategy:
       'Fairway 1 in the Cotton Candy Sugar High Main Bag: Brings back the Leopard3 mold (+15ft "double-lift glide" winner from your 10/28 field test!) in premium Color Glow Champion plastic, filling the Halo Star IT [7|6|-2|1] slot on Sar-Ko-Par H2/H3 & wooded tunnels.',
     personalFlightNotes:
-      '11/23 Black Hoof Championship H3 & H6: Unlocked your new hip-rotation swing cue ("Swing your hips—belly button at the target!") with clean skip-skip-skip carries on H3 (206ft) in your 65 (+11) PB tie!',
-    fieldTestRank: '🍬 11/23 Black Hoof H3 Hip-Rotation Breakthrough · Hyzer-Flip Fairway [7|5|-2|1]',
+      '🔥★ BACK-TO-BACK 1ST & 2ND CAREER BIRDIES ON 12/28 SAR-KO-PAR H6 (R1 24 & R2 Bogey-Free 22!!): Floated past every tree on R2 H6 ("Look at all those trees it missed — just soared and floated!") to 10–15ft + KC Pro Aviar Birdie 2! Plus Cal Trail H1 crosswind Par & Black Hoof H3 skip drives!',
+    fieldTestRank: '🔥 12/28 Sar-Ko H6 ×2 Breakout Birdies (Bogey-Free 22!) · Color Glow [7|5|-2|1]',
     backComments:
-      'Prism Holo Collector Card — Innova Color Glow Champion Leopard3 [7 | 5 | -2 | 1]. Flat-topped 7-speed control fairway built for dead-straight wooded hyzer-flips and smooth turnover lines.',
+      'Prism Holo Collector Card — Innova Color Glow Champion Leopard3 [7 | 5 | -2 | 1]. Unlocked its 1st & 2nd career Birdies back-to-back on 12/28 Sar-Ko-Par H6 (R1 24 & R2 Bogey-Free 22)!',
     transcriptStats:
-      '11/23 Black Hoof 65 PB Tie: H3 hip-rotation skip drive & H6 + 11/22 SMP Wooded debut!',
+      '12/28 Sar-Ko H6 ×2 Birdies (R1 24 & R2 Bogey-Free 22!) + 12/22 Riverfest H6 OB S-curve Par + 11/29 Cal Trail H1 Par!',
     caddieScenarios: ['calm', 'tailwind', 'cross_lr'],
     caddieRoleNote:
       'Glow Leopard3 — Sugar High Main Bag Color Glow Hyzer-Flip & Tunnel Fairway [7|5|-2|1]'
@@ -11553,6 +11553,653 @@ Hole-by-Hole Recap:
   ]
 };
 
+const ROUND_2026_12_28_SARKO_2: HistoricalRound = {
+  id: 1798492634426,
+  courseName: 'Sar-Ko-Par Trails',
+  totalHoles: 9,
+  date: '2026-12-28',
+  duration: '00:27:45',
+  par: 27,
+  weather: 'Chilly w/ Hand Warmers · Light Sprinkles at Finish',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '🔥🏆 BOGEY-FREE 22 (-5 · 1 STROKE OFF ALL-TIME 21 PB!! · 5 BIRDIES, 4 PARS, 0 BOGEYS!) — Jeffery caught fire on Round 2 of the Dec 28th Anniversary Doubleheader (1st date w/ Mommy: Dec 28, 2003!), finishing right before the rain sprinkles! Highlights: Halloween Star Sync self-putt Birdie 2 on H1, 1ST CAREER HOT PINK ARCHANGEL BIRDIE 2 on H2 (rolled down hill to 10ft!), 3-STRAIGHT BIRDIES H5–H7 (DX Alien bullseye <5ft on black mat, Glow Leopard3 tree-dodging floater, & 176g Glow Mako3 ace-run!), and Star Mirage pin-high Par 3 closer! Jack broke in his brand-new Christmas Dynamic Discs set from Uncle Ryan (Escape, Truth & Judge).',
+  roundTranscript: `Sar-Ko-Par Trails — Dec 28th Anniversary Doubleheader Round 2 (2026-12-28 · 00:27:45 · 9 Holes · Par 27 · 1,414 ft) — Jeffery 22 (-5 · BOGEY-FREE · 5 Birdies, 4 Pars, 0 Bogeys — 1 STROKE OFF ALL-TIME 21 PB!!) vs Jack 30 (+3 · breaking in brand-new Christmas Dynamic Discs Escape, Truth & Judge from Uncle Ryan!).
+Played right after Round 1's 24 (-3) with hand warmers running hot, beating the light rain sprinkles right on H9!
+🚀 BREAKOUT DISCS OF ROUND 2:
+- Hot Pink Archangel (H2 — 1ST CAREER BIRDIE!!): Rolled cleanly down the hill to 10ft behind the pin on flat ground + KC Pro Aviar Birdie 2!
+- DX Alien (H5 — BULLSEYE!): Parked on the black mat < 5 feet from the pin ("Bullseye — less than 5 feet away!") to ignite 3 straight birdies (H5–H7)!
+- Glow Leopard3 (H6 — 2ND STRAIGHT H6 BIRDIE!): Missed every tree ("just soared and floated!") to 10–15ft + KC Pro Aviar Birdie 2!
+- 176g Glow Mako3 (H7 — ACE RUN!): Nearly aced H7 ("Hole in one?! 10ft left, 2–3ft short!") for Birdie #5 (-5 through 7)!
+- Halloween Star Sync (H1 — 2/2 H1 BIRDIES!): Self-putted Birdie 2 ("Sync gets the honor of the birdie!").
+- Star Mirage (H9 — REDEMPTION PAR!): Clean pin-high right-drifting throw + XT Glow Nova Par 3 to lock in Bogey-Free 22 (-5)!
+Hole-by-Hole Recap:
+- H1 (128ft, Par 3): Jeffery 2 (★ BIRDIE!) | Jack 3 (Par). Halloween Star Sync curved back around & self-putted Birdie 2 ("Sync gets the honor of the birdie!").
+- H2 (197ft, Par 3): Jeffery 2 (★ 1ST CAREER HOT PINK ARCHANGEL BIRDIE!) | Jack 3 (Par). Hot Pink Archangel rolled down the hill to 10ft flat behind pin + KC Pro Aviar Birdie 2!
+- H3 (167ft, Par 3): Jeffery 3 (Par) | Jack 4. 176g Glow Mako3 dead straight (trees saved it from the ravine!) + chain-saving XT Glow Nova Par 3 ("Saved by the chains!").
+- H4 (165ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). DX Glow Roc + XT Glow Nova right to the pin → Double Par! (Shoutout to Jack's new Christmas Dynamic Discs Escape, Truth & Judge from Uncle Ryan!)
+- H5 (131ft, Par 3): Jeffery 2 (★ BULLSEYE DX ALIEN BIRDIE!) | Jack 3 (Par). DX Alien parked < 5ft on the black bullseye mat → Birdie 2 (starts 3 straight!).
+- H6 (125ft, Par 3): Jeffery 2 (★ GLOW LEOPARD3 BIRDIE!) | Jack 3 (Par). Glow Leopard3 soared & floated past every tree to 10–15ft + KC Pro Aviar Birdie 2!
+- H7 (139ft, Par 3): Jeffery 2 (★ 176G GLOW MAKO3 NEAR-ACE BIRDIE — 3 STRAIGHT!) | Jack 4. Ace-run Mako3 parked 10ft left, 2–3ft short → Birdie #5 (-5 through 7)!
+- H8 (204ft, Par 3): Jeffery 3 (Par) | Jack 4. Glow Leopard3 short + XT Glow Nova clean Par 3!
+- H9 (121ft, Par 3): Jeffery 3 (Par — SEALS BOGEY-FREE 22 / -5!) | Jack 3 (Par). Star Mirage pin-high right-drift redemption + XT Glow Nova Par 3 right as sprinkles started ("One away from my best!").`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 22 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 30 }
+  ],
+  holes: [
+    {
+      number: 1,
+      par: 3,
+      distance: 128,
+      scores: { jeffery: 2, jack: 3 },
+      voiceTranscript:
+        '★ HALLOWEEN STAR SYNC BIRDIE 2 (2/2 H1 BIRDIES ON 12/28)! Flew clean, rolled & curved right back around — self-putted Birdie 2 ("Sync gets the honor of the birdie!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halloween-sync',
+          discUsed: 'Halloween Star Sync',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Halloween Star Sync tee + self-putt Birdie 2 ("gets the honor of the birdie!")',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Clean opening Par 3!'
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 197,
+      scores: { jeffery: 2, jack: 3 },
+      voiceTranscript:
+        '★ 1ST CAREER HOT PINK ARCHANGEL BIRDIE 2! Rolled cleanly down the hill to 10ft behind the pin on flat ground + KC Pro Aviar Birdie 2 ("Two!!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-hot-pink-archangel',
+          discUsed: 'Hot Pink Archangel',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 10,
+          voiceNote: '★ Hot Pink Archangel downhill roll to 10ft flat behind pin + KC Pro Aviar 1st career Birdie 2!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-hot-pink-archangel' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: 'Nice Par 3 ("Nice, nice Jack!")!'
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 167,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '176g Glow Mako3 dead-on straight (trees stopped it before the ravine!) + clutch chain-saving XT Glow Nova putt ("Saved by the chains!") → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: '176g Glow Mako3 straight into trees + XT Glow Nova "saved by the chains" Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          voiceNote: 'Tree scramble for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 165,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'DX Glow Roc + XT Glow Nova right up to the pin → Double Par 3–3! (Break-in talk about Jack\'s new Christmas Dynamic Discs Escape, Truth & Judge from Uncle Ryan!)',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-glow-roc',
+          discUsed: 'DX Glow Roc',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'DX Glow Roc + XT Glow Nova parked for Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-glow-roc' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: 'Clean Par 3 breaking in new Christmas Dynamic Discs (Escape / Truth / Judge)!'
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 131,
+      scores: { jeffery: 2, jack: 3 },
+      voiceTranscript:
+        '★ BULLSEYE DX ALIEN BIRDIE 2 (< 5 FT ON BLACK MAT — STARTS 3 STRAIGHT BIRDIES)! "Butte! Look at that Jack — on the black stuff, bullseye less than 5 feet away!"',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-alien',
+          discUsed: 'DX Alien',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 4,
+          voiceNote: '★ DX Alien bullseye park (< 5ft on black mat!) → Birdie 2 (#1 of 3 straight!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-alien' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Back-to-back Par 3!'
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 125,
+      scores: { jeffery: 2, jack: 3 },
+      voiceTranscript:
+        '★ GLOW LEOPARD3 BIRDIE 2 (2ND STRAIGHT H6 BIRDIE & #2 OF 3 STRAIGHT)! "Look at all those trees it missed — just soared and floated!" to 10–15ft + KC Pro Aviar Birdie 2!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-glow-leopard3',
+          discUsed: 'Glow Leopard3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 12,
+          voiceNote: '★ Glow Leopard3 tree-dodging floater to 10–15ft + KC Pro Aviar Birdie 2!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-glow-leopard3' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: '3rd straight Par 3 ("Liked how it just stopped for you!")'
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 139,
+      scores: { jeffery: 2, jack: 4 },
+      voiceTranscript:
+        '★ 176G GLOW MAKO3 ACE-RUN BIRDIE 2 (3 STRAIGHT H5–H7 · -5 THROUGH 7!!)! "Hole in one?! 10ft left, 2–3ft short!" → Birdie #5!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 10,
+          voiceNote: '★ 176g Glow Mako3 ace-run park (10ft left, 2–3ft short!) → Birdie #5 (-5!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          voiceNote: 'Bogey 4 on 139ft H7'
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 3,
+      distance: 204,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '204ft H8: Glow Leopard3 came up a touch short + XT Glow Nova clean Par 3 to stay Bogey-Free at -5!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-glow-leopard3',
+          discUsed: 'Glow Leopard3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Glow Leopard3 slightly short + XT Glow Nova clean Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-glow-leopard3' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          voiceNote: 'Into trees on long H8 for 4'
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 3,
+      distance: 121,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ BOGEY-FREE 22 (-5) SEALED — 1 STROKE OFF ALL-TIME 21 PB! Star Mirage pin-high right-drift redemption + XT Glow Nova Par 3 right as rain sprinkles started ("One away from my best!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-star-mirage',
+          discUsed: 'Star Mirage',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Star Mirage pin-high redemption + XT Glow Nova Par 3 seals Bogey-Free 22 (-5)!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-star-mirage' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Closing Par 3 ("Good job, Jack! Good one, dude!") → 30 (+3)!'
+        }
+      }
+    }
+  ]
+};
+
+const ROUND_2026_12_28_SARKO_1: HistoricalRound = {
+  id: 1798490813514,
+  courseName: 'Sar-Ko-Par Trails',
+  totalHoles: 9,
+  date: '2026-12-28',
+  duration: '00:29:30',
+  par: 27,
+  weather: 'Chilly · Layers & Hand Warmers',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '❄️🎯 DEC 28TH ANNIVERSARY DOUBLEHEADER ROUND 1 (1st date w/ Mommy: Dec 28, 2003!) — Jeffery 24 (-3 · 4 Birdies on H1, H3, H6 & H8!) vs Jack 28 (+1 · 2 Birdies including H1 Ace-Run & H5!). Highlights: Opening Double Birdie on H1 (Jack nearly aced it & Halloween Star Sync self-putted Birdie 2!), hilarious H5 realization that Jeffery had been throwing Star Rollo on H2–H4 thinking it was his Roc (including H3 Birdie 2!), Glow Leopard3 1st career Birdie on H6, and Champion Eagle flat-left Birdie 2 on 204ft H8!',
+  roundTranscript: `Sar-Ko-Par Trails — Dec 28th Anniversary Doubleheader Round 1 (2026-12-28 · 00:29:30 · 9 Holes · Par 27 · 1,414 ft) — Jeffery 24 (-3 · 4 Birdies, 4 Pars, 1 Bogey) vs Jack 28 (+1 · 2 Birdies on H1 & H5!).
+Chilly December 28th afternoon (23rd anniversary of Jeffery & Mommy's first date on Dec 28, 2003!) bundled up in hoodies & hand warmers.
+🚀 HIGHLIGHTS OF ROUND 1:
+- Opening Double Birdie (H1): Jack nearly ACED H1 ("Look at that, hole in one! I thought it was gonna be!"), and Jeffery self-putted Halloween Star Sync ("Sync gets the honor!") for matching Birdie 2s!
+- Funniest Moment of the Year (H2–H5): Jeffery loved how his "Roc" flew on H2 (pin-high 15ft uphill Par), H3 (10–15ft Birdie 2!), and H4 — then realized on H5: "I was actually throwing my Rollo, Jack! Thinking it was the Roc — that's why I like it!"
+- Glow Leopard3 (H6 — 1ST CAREER BIRDIE!): Drained 15–20ft XT Glow Nova putt for Glow Leopard3's 1st career Birdie 2!
+- Champion Eagle (H8 — 3RD CAREER BIRDIE!): Flat-left Eagle laser + KC Pro Aviar Birdie 2 on 204ft H8!
+- Jack's 28 (+1): Two birdies (H1 ace-run & H5 bounce-back birdie!) and clutch long par putt on H7 ("You're good at the putts!").
+Hole-by-Hole Recap:
+- H1 (128ft, Par 3): Jeffery 2 (★ DOUBLE BIRDIE!) | Jack 2 (★ ACE-RUN BIRDIE!). Jack nearly aced H1; Jeffery's Halloween Star Sync parked & self-putted for Birdie 2!
+- H2 (197ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). Star Rollo (thought it was Roc!) pin-high 15ft uphill left + XT Glow Nova → Double Par!
+- H3 (167ft, Par 3): Jeffery 2 (★ STAR ROLLO BIRDIE!) | Jack 3 (Par). Star Rollo to 10–15ft + XT Glow Nova Birdie 2!
+- H4 (165ft, Par 3): Jeffery 3 (Par) | Jack 4. Star Rollo hit tree + DX Stingray recovery approach → clutch Par 3!
+- H5 (131ft, Par 3): Jeffery 3 (Par) | Jack 2 (★ JACK BIRDIE!). Realized H2–H4 were Star Rollo, threw DX Glow Roc for the 1st time + XT Glow Nova Par 3; Jack drained Birdie 2!
+- H6 (125ft, Par 3): Jeffery 2 (★ 1ST CAREER GLOW LEOPARD3 BIRDIE!) | Jack 4. Glow Leopard3 + 15–20ft XT Glow Nova Birdie 2!
+- H7 (139ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). 176g Glow Mako3 + XT Glow Nova Par 3; Jack drained a longer putt ("You're good at the putts!").
+- H8 (204ft, Par 3): Jeffery 2 (★ CHAMPION EAGLE BIRDIE!) | Jack 3 (Par). Champion Eagle flat & left + KC Pro Aviar → Birdie 2!
+- H9 (121ft, Par 3): Jeffery 4 | Jack 4. Star Mirage low (~20ft short) + XT Glow Nova rollaway → Bogey 4 (24 / -3 vs Jack 28 / +1).`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 24 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 28 }
+  ],
+  holes: [
+    {
+      number: 1,
+      par: 3,
+      distance: 128,
+      scores: { jeffery: 2, jack: 2 },
+      voiceTranscript:
+        '★ OPENING DOUBLE BIRDIE 2–2! Jack nearly ACED H1 ("Look at that, hole in one!"); Jeffery parked Halloween Star Sync and self-putted ("Sync gets the honor!") for matching Birdie 2s!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halloween-sync',
+          discUsed: 'Halloween Star Sync',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Halloween Star Sync tee + self-putt Birdie 2 ("Sync gets the honor!")',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ NEAR ACE!! ("Look at that, hole in one! I thought it was gonna be!") → Birdie 2!'
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 197,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Star Rollo flew pin-high 15ft uphill left + XT Glow Nova close bid → Double Par 3–3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 15,
+          voiceNote: 'Star Rollo pin-high 15ft uphill left + XT Glow Nova Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: 'Clean uphill Par 3 ("Good job, Jack — right there!")'
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 167,
+      scores: { jeffery: 2, jack: 3 },
+      voiceTranscript:
+        '★ STAR ROLLO BIRDIE 2! Parked 10–15ft away + XT Glow Nova drained Birdie 2 ("Bird!"); Jack tapped in Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 12,
+          voiceNote: '★ Star Rollo to 10–15ft + XT Glow Nova drained Birdie 2!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: 'Solid Par 3!'
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 165,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        'Star Rollo clipped a tree off tee + DX Stingray clutch recovery upshot → saved Par 3 ("Good recovery!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo tree clip + DX Stingray recovery approach for clutch Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-dx-stingray' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          voiceNote: 'Tree trouble for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 131,
+      scores: { jeffery: 3, jack: 2 },
+      voiceTranscript:
+        '★ JACK BOUNCE-BACK BIRDIE 2! Jeffery threw DX Glow Roc (tree stop) + XT Glow Nova Par 3 ("Beautiful par!"); Jack immediately bounced back from H4 bogey with Birdie 2!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-glow-roc',
+          discUsed: 'DX Glow Roc',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'DX Glow Roc (saved by tree!) + XT Glow Nova Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-glow-roc' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ 2ND BIRDIE OF THE ROUND ("There\'s your birdie! Recovered from that bogey!")!'
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 125,
+      scores: { jeffery: 2, jack: 4 },
+      voiceTranscript:
+        '★ 1ST CAREER GLOW LEOPARD3 BIRDIE 2! Glow Leopard3 tee + drained 15–20ft XT Glow Nova putt ("You got it, nice!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-glow-leopard3',
+          discUsed: 'Glow Leopard3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 18,
+          voiceNote: '★ Glow Leopard3 + 15–20ft XT Glow Nova putt for 1st career Glow Leopard3 Birdie 2!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-glow-leopard3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          voiceNote: 'Bogey 4 on wooded H6'
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 139,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '176g Glow Mako3 ("Very good!") + XT Glow Nova stick-putt → Par 3! Jack drained a longer putt ("You\'re good at the putts — farther than me and made it!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '176g Glow Mako3 clean line + XT Glow Nova Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          fairwayHit: true,
+          voiceNote: 'Clutch longer par putt ("You\'re good at the putts!") → Par 3!'
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 3,
+      distance: 204,
+      scores: { jeffery: 2, jack: 3 },
+      voiceTranscript:
+        '★ CHAMPION EAGLE BIRDIE 2 (204 FT · 3RD CAREER BIRDIE)! Flat & left Champion Eagle ("Yes! Good, good, good!") + KC Pro Aviar → Birdie 2!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-champion-eagle',
+          discUsed: 'Champion Eagle',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Champion Eagle flat-left laser + KC Pro Aviar Birdie 2 on 204ft H8!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-champion-eagle' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-buzzz-ss',
+          discUsed: 'Buzzz SS',
+          fairwayHit: true,
+          voiceNote: 'Clean Par 3 on 204ft H8!'
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 3,
+      distance: 121,
+      scores: { jeffery: 4, jack: 4 },
+      voiceTranscript:
+        'Star Mirage came out low (~20ft short) + XT Glow Nova rollaway down the hill for closing Bogey 4 (Jeffery 24 / -3 vs Jack 28 / +1!).',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-star-mirage',
+          discUsed: 'Star Mirage',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          puttDistanceFeet: 20,
+          voiceNote: 'Star Mirage low 20ft short + XT Glow Nova downhill rollaway → Bogey 4 (24 / -3)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-star-mirage' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'discraft-roach',
+          discUsed: 'Roach',
+          voiceNote: 'Finished strong 28 (+1) round with 2 Birdies!'
+        }
+      }
+    }
+  ]
+};
+
+const ROUND_2026_12_25_BACKYARD_2: HistoricalRound = {
+  id: 1798230278071,
+  courseName: "Jack's Backyard Course",
+  totalHoles: 9,
+  date: '2026-12-25',
+  duration: '00:20:16',
+  par: 27,
+  weather: 'Christmas Day · Calm',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '🎄🏆 CHRISTMAS DAY DOUBLEHEADER ROUND 2 — JACK TIES ALL-TIME BACKYARD RECORD WITH A BOGEY-FREE 25 (-2) VICTORY!! Jack went spotless (H5 & H9 Birdie 2s, 7 Pars, 0 Bogeys!) to beat Jeffery\'s Bogey-Free 26 (-1 · H8 Birdie 2, 8 Pars, 0 Bogeys!) — ZERO bogeys from either player all round!',
+  roundTranscript: `Jack's Backyard Course — Christmas Day Doubleheader Round 2 (2026-12-25 · 00:20:16 · 9 Holes · Par 27 · 1,106 ft) — Jack 25 (-2 · BOGEY-FREE · TIES ALL-TIME BACKYARD COURSE RECORD!!) vs Jeffery 26 (-1 · BOGEY-FREE · 1 Birdie, 8 Pars!).
+Zero bogeys from either player across all 9 holes! Jack carded Birdie 2s on H5 (95ft) & the H9 closer (131ft) to walk off with a 25 (-2) Christmas win tying Jeffery's 11/26 course record!`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 26 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 25 }
+  ],
+  holes: [
+    { number: 1, par: 3, distance: 128, scores: { jeffery: 3, jack: 3 } },
+    { number: 2, par: 3, distance: 168, scores: { jeffery: 3, jack: 3 } },
+    { number: 3, par: 3, distance: 120, scores: { jeffery: 3, jack: 3 } },
+    { number: 4, par: 3, distance: 110, scores: { jeffery: 3, jack: 3 } },
+    { number: 5, par: 3, distance: 95, scores: { jeffery: 3, jack: 2 }, voiceTranscript: '★ Jack Birdie 2 on 95ft H5!' },
+    { number: 6, par: 3, distance: 119, scores: { jeffery: 3, jack: 3 } },
+    { number: 7, par: 3, distance: 120, scores: { jeffery: 3, jack: 3 } },
+    { number: 8, par: 3, distance: 115, scores: { jeffery: 2, jack: 3 }, voiceTranscript: '★ Jeffery Birdie 2 on 115ft H8 to tie it up going to H9!' },
+    { number: 9, par: 3, distance: 131, scores: { jeffery: 3, jack: 2 }, voiceTranscript: '★ WALK-OFF CHRISTMAS BIRDIE 2 BY JACK — BOGEY-FREE 25 (-2) ALL-TIME BACKYARD RECORD TIE!' }
+  ]
+};
+
+const ROUND_2026_12_25_BACKYARD_1: HistoricalRound = {
+  id: 1798228912049,
+  courseName: "Jack's Backyard Course",
+  totalHoles: 9,
+  date: '2026-12-25',
+  duration: '00:22:42',
+  par: 27,
+  weather: 'Christmas Day · Calm',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '🎄 CHRISTMAS DAY DOUBLEHEADER ROUND 1 — Jeffery 26 (-1 · BOGEY-FREE · H7 Birdie 2, 8 Pars!) vs Jack 29 (+2 · 7 Pars) at Jack\'s Backyard Course (1,106 ft)!',
+  roundTranscript: `Jack's Backyard Course — Christmas Day Doubleheader Round 1 (2026-12-25 · 00:22:42 · 9 Holes · Par 27 · 1,106 ft) — Jeffery 26 (-1 · BOGEY-FREE · H7 Birdie 2, 8 Pars) vs Jack 29 (+2 · 7 Pars).`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 26 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 29 }
+  ],
+  holes: [
+    { number: 1, par: 3, distance: 128, scores: { jeffery: 3, jack: 3 } },
+    { number: 2, par: 3, distance: 168, scores: { jeffery: 3, jack: 4 } },
+    { number: 3, par: 3, distance: 120, scores: { jeffery: 3, jack: 3 } },
+    { number: 4, par: 3, distance: 110, scores: { jeffery: 3, jack: 3 } },
+    { number: 5, par: 3, distance: 95, scores: { jeffery: 3, jack: 3 } },
+    { number: 6, par: 3, distance: 119, scores: { jeffery: 3, jack: 3 } },
+    { number: 7, par: 3, distance: 120, scores: { jeffery: 2, jack: 3 }, voiceTranscript: '★ Jeffery Birdie 2 on 120ft H7 for a Bogey-Free 26 (-1) Christmas opener!' },
+    { number: 8, par: 3, distance: 115, scores: { jeffery: 3, jack: 4 } },
+    { number: 9, par: 3, distance: 131, scores: { jeffery: 3, jack: 3 } }
+  ]
+};
+
 const ROUND_2026_12_22_LEXINGTON: HistoricalRound = {
   id: 1797974400002,
   courseName: 'Lexington Lake (All Red)',
@@ -13987,8 +14634,12 @@ Switched tee disc from Star Rollo to Cotton Candy Proto Glow Mako3 ("Put back my
 export const INITIAL_USER_EXPORT: AppExportPayload = {
   app: typedV65.app || 'Jeffery & Jack Disc Golf Scorecard',
   version: 'v118',
-  exportDate: '2026-12-23T04:25:00.000Z',
+  exportDate: '2026-12-28T23:59:00.000Z',
   history: [
+    ROUND_2026_12_28_SARKO_2,
+    ROUND_2026_12_28_SARKO_1,
+    ROUND_2026_12_25_BACKYARD_2,
+    ROUND_2026_12_25_BACKYARD_1,
     ROUND_2026_12_22_LEXINGTON,
     ROUND_2026_12_22_RIVERFEST,
     ROUND_2026_12_20_ART_NINE_2,
@@ -14029,6 +14680,10 @@ export const INITIAL_USER_EXPORT: AppExportPayload = {
     ROUND_2026_10_25_MIZE,
     ...(typedV65.history || []).filter(
       (r) =>
+        r.id !== ROUND_2026_12_28_SARKO_2.id &&
+        r.id !== ROUND_2026_12_28_SARKO_1.id &&
+        r.id !== ROUND_2026_12_25_BACKYARD_2.id &&
+        r.id !== ROUND_2026_12_25_BACKYARD_1.id &&
         r.id !== ROUND_2026_12_22_LEXINGTON.id &&
         r.id !== ROUND_2026_12_22_RIVERFEST.id &&
         r.id !== ROUND_2026_12_20_ART_NINE_2.id &&

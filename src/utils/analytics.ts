@@ -4014,9 +4014,9 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-roc3':
     '🏆 #1 Birdie-Rate Midrange! Money right-to-left hyzer finish on Sar-Ko H4/H5/H7 & Art Nine H5—including 11/13 H4 Birdie 2 while dialing the straight pull-through tee-kettle low cue!',
   'innova-halloween-sync':
-    '🎃 Halloween Hot Pink Star Sync [3|3|0|1] — Parked Cal Trail H9 from 30ft to 4ft in wind (11/29!), hit pin on Mize H6 (11/27), & went 2/2 Pars in 11/23 Black Hoof debut!',
+    '🎃 3 Career Birdies! Swept BOTH 12/28 Sar-Ko-Par H1 Birdies ("Sync gets the honor!" — R1 24 & R2 Bogey-Free 22!) + 12/22 Riverfest H16 Birdie + Cal Trail H9 4ft park!',
   'innova-hot-pink-archangel':
-    '🪽 Brand-New Hot Pink DX Archangel [8|6|-4|1] — BACK IN THE BAG on 11/23 Black Hoof H2! Succeeds your vaulted 8-Birdie Royal Blue Archangel!',
+    '🪽★ 1ST CAREER BIRDIE on 12/28 Sar-Ko-Par R2 H2 (downhill roll to 10ft in Bogey-Free 22 / -5!) + 12/22 Lexington H5 pin-high Par & 11/27 Mize H1 218ft bomb!',
   'innova-star-mirage':
     '🌟 12/20 Art Nine Debut (5H · 1 Birdie)! Effortless zero-effort glide — sealed your Bogey-Free 23 (-4) Art Nine Record tie with its 1st career Birdie on R2 H9 in the dark!',
   'innova-dx-stingray':
@@ -4048,7 +4048,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-toro':
     '⚠️ Pulled from Physical Bag before 11/15 Prairie Pass — dumps hard left (+3 fade) if thrown like a normal mid.',
   'innova-champion-eagle':
-    '⭐ Breakout Cotton Candy Fairway [7|4|-1|3]! Parked Sar-Ko H8 5–7ft under the pin for Birdie 2 (11/16 bogey-free 24 / -3!), plus clean H8/H4 Pars & left skips.',
+    '⭐ Sar-Ko H8 Birdie Machine (3 Career Birdies!) — Flat-left laser Birdie 2 on 12/28 Sar-Ko R1 H8 (204ft!) + 11/16 H8 5–7ft park Birdie in Bogey-Free 24!',
   'innova-dx-alien':
     '⭐ Low-Skip Birdie & Approach Laser! Set up Art Nine H6 20ft Birdie (11/17), skipped pin-high on Sar-Ko H5 for Birdie 2 (11/16), & fired 150ft Prairie Pass H13 laser!',
   'innova-classic-glow-roc':
@@ -4076,7 +4076,7 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
   'innova-sugar-star-rollo':
     '🏆 #1 COTTON CANDY MVP [5|6|-4|1]!! Threaded tiniest tree gap on 278ft Heritage H11 Par (11/25!) + Black Hoof H17 Birdie 2 ("IT DID IT!! Rollo is my disc!") & 4 Pars!',
   'innova-glow-leopard3':
-    '🍬 Cotton Candy Color Glow Fairway [7|5|-2|1] — Laced Cal Trail H1 227ft L→R crosswind Par 3 (11/29!) + Heritage H18 closer & Black Hoof H3/H6 skips!',
+    '🔥 Back-to-Back 1st & 2nd Career Birdies on 12/28 Sar-Ko-Par H6 (R1 24 & R2 Bogey-Free 22 — "just soared and floated!") + Riverfest H6 OB S-curve Par & Cal Trail H1 Par!',
   'innova-glow-teebird':
     '🏆 Breakout Cotton Candy Fairway [7|5|0|2]! Striped a snake S-glide on 315ft Black Hoof H5 for Monster Par 3 (11/23 65 PB tie!) + Heritage H5 & SMP H1!',
   'innova-sugar-star-roadrunner':
