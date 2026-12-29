@@ -2887,12 +2887,12 @@ const JACK_DYNAMIC_DISCS: DiscItem[] = [
     courseStrategy:
       "Jack's #1 putting putter & short tee ace-runner (0–175 ft), replacing his vaulted Discraft Roach. Built for Circle 1/Circle 2 chain bids, Sar-Ko-Par short pins, The Art Nine, and Jack's Backyard Course!",
     personalFlightNotes:
-      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Debuted on 12/28 at Sar-Ko-Par Trails: NEARLY ACED Hole 1 in Round 1 ("Look at that, hole in one!") for Birdie 2, bounced back with a Birdie 2 on H5, and buried a clutch longer Par putt on H7 ("You\'re good at the putts!")!',
-    fieldTestRank: "🎯 Jack's #1 Putter (12/28 Debut: H1 Near-Ace Birdie & H5 Birdie!) [2|4|0|1]",
+      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Debuted on 12/28 at Sar-Ko-Par (H1 Near-Ace Birdie 2, H5 Birdie 2 & clutch H7 Par putt!) and powered Jack’s 12/29 Black Hoof 18-hole PB 64 (+10 · H13 Par)!',
+    fieldTestRank: "🎯 Jack's #1 Putter (12/28 Sar-Ko 2B + 12/29 Black Hoof 64 PB!) [2|4|0|1]",
     backComments:
       'Cosmic Pink Collector Card — Dynamic Discs Prime Burst Judge [2 | 4 | 0 | 1]. Christmas gift from Uncle Ryan (Dec 2026) — straight beaded chain laser with lofty 4-glide!',
     transcriptStats:
-      '12/28 Sar-Ko-Par Debut: R1 H1 Near-Ace Birdie 2 + H5 Birdie 2 + clutch H7 Par putt!',
+      '12/28 Sar-Ko-Par (H1 Near-Ace Birdie & H5 Birdie!) + 12/29 Black Hoof 18 PB (64 / +10)!',
     caddieScenarios: ['calm', 'tailwind', 'cross_lr'],
     caddieRoleNote:
       "Prime Burst Judge — Jack's Active Putter & Short Ace-Run Specialist [2|4|0|1]"
@@ -2924,12 +2924,12 @@ const JACK_DYNAMIC_DISCS: DiscItem[] = [
     courseStrategy:
       "Jack's go-to workhorse midrange (155–245 ft), replacing his vaulted Discraft Buzzz SS. Perfect for tight wooded lines, Sar-Ko-Par H2–H4, Black Hoof tunnels, and controlled approach shots.",
     personalFlightNotes:
-      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Debuted on 12/28 at Sar-Ko-Par Trails, locking in clean Pars on H2 (197ft), H3 (167ft) & H4 (165ft) ("Good job, Jack — right there!") while breaking in Jack\'s brand-new Dynamic Discs lineup!',
-    fieldTestRank: "⭐ Jack's Workhorse Midrange (12/28 Debut: Clean H2–H4 Pars!) [5|5|-1|1]",
+      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Point-and-shoot straightest disc in Jack’s bag ("Your purple one tends to stay straighter!")! Locked in 12/28 Sar-Ko Pars (H2–H4) AND anchored Jack’s 12/29 Black Hoof 18 PB 64 (+10 · won H14 outright w/ Par 3 + H1/H3/H4/H8/H9 Pars)!',
+    fieldTestRank: "⭐ Jack's Straightest Midrange (12/29 Black Hoof 64 PB · H14 Win!) [5|5|-1|1]",
     backComments:
       'Cosmic Violet Collector Card — Dynamic Discs Prime Burst Truth [5 | 5 | -1 | 1]. Christmas gift from Uncle Ryan (Dec 2026) — straight-flying 5-glide woods & fairway workhorse!',
     transcriptStats:
-      '12/28 Sar-Ko-Par Debut: Clean Pars on H2 (197ft), H3 (167ft) & H4 (165ft)!',
+      '12/29 Black Hoof 64 PB (H14 Win + 5 Pars!) + 12/28 Sar-Ko H2–H4 Pars!',
     caddieScenarios: ['calm', 'tailwind', 'cross_lr', 'headwind'],
     caddieRoleNote:
       "Prime Burst Truth — Jack's Active Straight-to-Fade Midrange Workhorse [5|5|-1|1]"
@@ -2961,12 +2961,12 @@ const JACK_DYNAMIC_DISCS: DiscItem[] = [
     courseStrategy:
       "Jack's #1 distance & fairway bomber (225–350+ ft), replacing his lost Discraft Cicada. Pull this on open tee shots at Mize, California Trail, Riverfest Park, Prairie Center, and Sar-Ko-Par's longest 204 ft Hole #8!",
     personalFlightNotes:
-      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Replaces Jack\'s lost Discraft Cicada as his new Speed-9 flagship bomber! Debuted on 12/28 at Sar-Ko-Par Trails ("Escape — that\'s his stable fairway driver!") with a clean Par 3 on 204ft H8!',
-    fieldTestRank: "🚀 Jack's Speed-9 Fairway Bomber (Replaces Lost Cicada!) [9|5|-1|2]",
+      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Replaces Jack’s lost Discraft Cicada as his fiery orange Speed-9 bomber ("If you need to go left, your orange one is better!")! Powered Jack’s 12/29 Black Hoof 18 PB 64 (+10 — won H7 & H17 outright + skipped H15 for Par 3!) plus 12/28 Sar-Ko H8 Par!',
+    fieldTestRank: "🚀 Jack's Speed-9 Bomber (12/29 Black Hoof 64 PB · H7 & H17 Wins!) [9|5|-1|2]",
     backComments:
       'Solar Flare Collector Card — Dynamic Discs Prime Burst Escape [9 | 5 | -1 | 2]. Christmas gift from Uncle Ryan (Dec 2026) — fiery red/orange sunburst Speed-9 fairway bomber!',
     transcriptStats:
-      '12/28 Sar-Ko-Par Debut: Clean Par 3 on 204ft H8 (replacing lost Cicada)!',
+      '12/29 Black Hoof 64 PB (H7 & H17 Wins + H15 Skip Par!) + 12/28 Sar-Ko H8 Par!',
     caddieScenarios: ['calm', 'headwind', 'tailwind', 'cross_rl'],
     caddieRoleNote:
       "Prime Burst Escape — Jack's Active Speed-9 Stable Fairway Bomber [9|5|-1|2]"
@@ -3429,19 +3429,19 @@ const BLACK_HOOF_18_COURSE: CourseTemplate = {
     { number: 3, par: 3, distance: 206, hint: '206 ft Par 3 · Glow Leopard3 skip line (swing hips—belly button at target!) + XT Glow Nova.' },
     { number: 4, par: 3, distance: 197, hint: '197 ft Par 3 · DX Glow Roc skip line around trees + Yeti Pro Aviar.' },
     { number: 5, par: 3, distance: 315, hint: '315 ft Par 3 (Curves LEFT — map is flipped!) · ★ 11/23 MONSTER PAR: Glow Teebird snake S-glide + XT Glow Nova 5ft under pin!' },
-    { number: 6, par: 3, distance: 310, hint: '310 ft Par 3 · Watch left tree early; keep Glow Leopard3 / Glow Teebird straight down middle fairway.' },
-    { number: 7, par: 3, distance: 382, hint: '382 ft Par 3 (Longest Hole on White!) · Hot Pink Star Roadrunner hip-twist drive + blind tree upshot (11/23 proud 4!).' },
-    { number: 8, par: 3, distance: 236, hint: '236 ft Par 3 (Sheltered Sunny Corridor) · ★ 11/23 DOUBLE PAR: Proto Glow Mako3 + XT Glow Nova!' },
-    { number: 9, par: 3, distance: 206, hint: '206 ft Par 3 · ★ 11/23 DOUBLE PAR: Cotton Candy DX Glow Roc + XT Glow Nova!' },
-    { number: 10, par: 3, distance: 294, hint: '294 ft Par 3 · ★ 11/23 3RD STRAIGHT PAR: Cotton Candy Star Rollo + Halloween Star Sync 10ft closer!' },
-    { number: 11, par: 3, distance: 221, hint: '221 ft Downhill Par 3 · Proto Glow Mako3 straight past early tree + Proto Glow Aviar around obstacle.' },
-    { number: 12, par: 3, distance: 252, hint: '252 ft Wooded Par 3 · Star Roadrunner / Glow Teebird center gap (11/23 Pink DX Alien UFO tree-dodge scramble!).' },
-    { number: 13, par: 3, distance: 105, hint: '105 ft Tight Trees (Shortest Ace Run!) · ★ 11/23 NEAR-BIRDIE PAR: Halloween Star Sync threaded every tree & grazed basket top!' },
-    { number: 14, par: 3, distance: 185, hint: '185 ft Par 3 · Proto Glow Mako3 straight (watch late release right) + Proto Glow Aviar.' },
-    { number: 15, par: 3, distance: 237, hint: '237 ft Downhill Par 3 · ★ 11/23 DOUBLE PAR: Cotton Candy Star Rollo flipped & bombed 237+ ft to blue pin + XT Glow Nova!' },
-    { number: 16, par: 3, distance: 260, hint: '260 ft Par 3 · Proto Glow Mako3 / Star Rollo + XT Glow Nova (watch high nose-up pulls left).' },
-    { number: 17, par: 3, distance: 201, hint: '201 ft Dogleg Right (2nd Shortest!) · ★ 11/23 BIRDIE 2: Cotton Candy Star Rollo flip-up ("IT DID IT! Rollo is my disc!")!' },
-    { number: 18, par: 3, distance: 178, hint: '178 ft Uphill Closer · ★ 11/23 CLUTCH PAR (65 PB TIE!): Cotton Candy Star Rollo uphill + XT Glow Nova!' }
+    { number: 6, par: 3, distance: 310, hint: '310 ft Par 3 · ★ 12/29 PB 60 GEM: Halo Wraith "best shot I\'ve ever done here" + XT Glow Nova pin-high 7–9ft left for Monster Par 3!' },
+    { number: 7, par: 3, distance: 382, hint: '382 ft Par 3 (Longest Hole on White!) · Keep nose flat (avoid Mamba tombstone/hyzer in mud); Hot Pink Star Roadrunner hip-twist + controlled 2nd shot.' },
+    { number: 8, par: 3, distance: 236, hint: '236 ft Par 3 (Sheltered Sunny Corridor) · ★ 2× DOUBLE PAR (11/23 & 12/29): 176g Glow Mako3 + XT Glow Nova right under pin!' },
+    { number: 9, par: 3, distance: 206, hint: '206 ft Par 3 · ★ 2× DOUBLE PAR (11/23 & 12/29): DX Glow Roc or Pink DX Alien scramble recovery ("Alien gets the par!")!' },
+    { number: 10, par: 3, distance: 294, hint: '294 ft Par 3 · ★ 2× PAR LOCK (11/23 & 12/29): Cotton Candy Star Rollo + DX Stingray / Halloween Star Sync pin-high!' },
+    { number: 11, par: 3, distance: 221, hint: '221 ft Downhill Par 3 · ★ 12/29 NEMESIS CONQUERED: 176g Glow Mako3 missed the early guardian tree cleanly + XT Glow Nova Par 3!' },
+    { number: 12, par: 3, distance: 252, hint: '252 ft Wooded Par 3 · ★ 12/29 5TH STRAIGHT PAR: Cotton Candy Star Rollo slight right turn + XT Glow Nova!' },
+    { number: 13, par: 3, distance: 105, hint: '105 ft Tight Trees (Shortest Ace Run!) · ★ 2× PAR LOCK: Halloween Star Sync or DX Stingray + Proto Glow Aviar (6th straight Par on 12/29!).' },
+    { number: 14, par: 3, distance: 185, hint: '185 ft Par 3 · Watch center guardian tree & double-check White vs Long tee pad! Proto Glow Mako3 / Star Rollo.' },
+    { number: 15, par: 3, distance: 237, hint: '237 ft Downhill Par 3 · ★ 2× DOUBLE PAR (11/23 & 12/29): Cotton Candy Star Rollo right-turning glide + XT Glow Nova!' },
+    { number: 16, par: 3, distance: 260, hint: '260 ft Par 3 · ★ 12/29 PAR LOCK: Halo Wraith up-and-over trees + XT Glow Nova near throw-in!' },
+    { number: 17, par: 3, distance: 201, hint: '201 ft Dogleg Right (2nd Shortest!) · ★ 11/23 BIRDIE 2: Cotton Candy Star Rollo flip-up ("IT DID IT! Rollo is my disc!") — Rollo turns right better than Stingray here!' },
+    { number: 18, par: 3, distance: 178, hint: '178 ft Uphill Closer · ★ 2× CLUTCH PAR (11/23 65 Tie & 12/29 60 / +6 5-STROKE PB!!): Star Rollo uphill + Halloween Star Sync / XT Glow Nova!' }
   ]
 };
 
@@ -11692,6 +11692,553 @@ Hole-by-Hole Recap:
   ]
 };
 
+const ROUND_2026_12_29_BLACK_HOOF_18: HistoricalRound = {
+  id: 1798583100257,
+  courseName: 'Black Hoof Championship (White to White)',
+  totalHoles: 18,
+  date: '2026-12-29',
+  duration: '01:27:37',
+  par: 54,
+  weather: 'Chilly · Muddy Fairways · Hand Warmers · Hawks & Seagulls',
+  windCondition: 'calm',
+  gameMode: 'stroke',
+  notes:
+    '🏆🔥 DOUBLE COURSE PB SMASH AT #2 COURSE IN KANSAS!! Jeffery 60 (+6 · 5-STROKE COURSE PB!! · 14 PARS · F31 / B29 +2!! · 6-HOLE PAR STREAK H8–H13!) vs Jack 64 (+10 · 1-STROKE COURSE PB!! · Balanced F32 / B32 · 8 PARS in 18-Hole Debut of Christmas Dynamic Discs Prime Burst Escape, Truth & Judge!) — both shattering their 11/23 65 (+11) tie! Highlights: Halo Wraith "best shot ever here" on 310ft H6 (pin-high 7–9ft left!) & up-and-over Par on H16; Star Rollo 5-for-6 Pars (H1, H10, H12, H15, H18); 176g Glow Mako3 conquered the nemesis H11 tree ("Nice, I missed the tree!") + H8 Par; Pink DX Alien clutch tree-hit recovery Par on H9; KC Pro Aviar 15–20ft Par putt on H4; and Jack discovering EVERY basket at Black Hoof is a Dynamic Discs basket matching his new set!',
+  roundTranscript: `Black Hoof Championship (White to White) — Tuesday Afternoon PB Smash (2026-12-29 · 2:55 PM · 01:27:37 · 18 Holes · Par 54 · 4,218 ft) — Jeffery 60 (+6 · 5-STROKE COURSE PB · 14 Pars · F31 / B29 +2!!) vs Jack 64 (+10 · 1-STROKE COURSE PB · F32 / B32 · 8 Pars in 18-hole debut of Christmas Dynamic Discs Prime Burst Escape, Truth & Judge!).
+Both Jeffery and Jack beat their previous 65 (+11) tie from 11/23 on muddy late-December fairways (with hawks calling, seagulls overhead, hand warmers running, and unsafe ice warning by H18)!
+🚀 ROUND HIGHLIGHTS & BREAKOUT DISCS:
+- Jeffery's 14-Par Clinic (60 / +6 — 2nd-Best 18H Score Ever!): Opened with 4 straight Pars (H1–H4), shrugged off a lone muddy triple-bogey 6 on 382ft H7 with a 6-HOLE PAR STREAK (H8–H13), and closed the Back 9 in a blistering 29 (+2 — 7 Pars, 2 Bogeys)!
+- Halo Wraith (H6 & H16 — 2 Monster Pars!): Striped "probably my best shot I've ever done here!" on 310ft H6 (pin-high 7–9ft left w/ Nova) + up-and-over the trees on 260ft H16 (XT Glow Nova nearly went in for Birdie!).
+- Cotton Candy Star Rollo (5 Pars out of 6 Tees!): Powered Pars on H1, H10, H12, H15 & the H18 uphill PB-sealing closer!
+- 176g Glow Mako3 (2/2 Tee Pars!): Parked H8 + finally conquered the nemesis H11 tree ("This is the one we always hit that stupid tree on... Nice, I missed the tree!")!
+- Pink DX Alien (H9 — Tree-Hit Par Save!): Clutched an approach recovery after hitting an early tree ("Still got a three even after hitting that tree! Alien gets the par!").
+- Jack's 18-Hole Dynamic Discs Debut PB (64 / +10!): Broke in his fiery orange Escape (left fade — won H7 & H17 outright + huge skip Par on H15!), lavender Truth (dead straight — won H14 outright + H1/H3/H4/H8/H9 Pars!), and pink Judge (H13 Par), and noticed all 18 baskets at Black Hoof are Dynamic Discs baskets!
+Hole-by-Hole Recap:
+- H1 (183ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). Star Rollo slightly right + XT Glow Nova → Double Par 3–3 ("Pars all around!").
+- H2 (250ft, Par 3): Jeffery 3 (Par) | Jack 4. Glow Leopard3 low skip (hawk screeching overhead!) + XT Glow Nova → Par 3!
+- H3 (206ft, Par 3): Jeffery 3 (Par) | Jack 3 (Par). Weak rushed Glow Leopard3 off muddy tee + clutch Halloween Star Sync save → Double Par 3–3 (Jack right down the center!).
+- H4 (197ft, Par 3): Jeffery 3 (Par — 4 STRAIGHT!) | Jack 3 (Par). Champion Eagle hit tree + Proto Glow Aviar to 15–20ft + drained KC Pro Aviar Par putt ("Made it!").
+- H5 (315ft, Par 3): Jeffery 4 | Jack 4. Long muddy 315ft Par 3 ("Awfully long par three"); Halo Wraith through trees → Double Bogey 4–4.
+- H6 (310ft, Par 3): Jeffery 3 (★ MONSTER PAR!) | Jack 4. Halo Wraith "best shot I've ever done here!" + XT Glow Nova pin-high 7–9ft left → 310ft Par 3! Jack threw orange Escape for 4.
+- H7 (382ft, Par 3 — Longest): Jeffery 6 | Jack 5 (★ JACK WIN!). 152g Star Mamba tombstoned in mud + angled Mako3 + thorn scramble for 6 (only blowup hole of the day!).
+- H8 (236ft, Par 3): Jeffery 3 (★ BOUNCE-BACK PAR — #1 OF 6 STRAIGHT!) | Jack 3 (Par). 176g Glow Mako3 + XT Glow Nova right under the pin → Double Par 3–3!
+- H9 (206ft, Par 3): Jeffery 3 (★ ALIEN PAR SAVE!) | Jack 3 (Par). Hit early tree off tee + Pink DX Alien sweet glide & stop ("Alien gets the par!") → Front 9: Jeffery 31 (+4) vs Jack 32 (+5)!
+- H10 (294ft, Par 3): Jeffery 3 (★ 3RD STRAIGHT PAR!) | Jack 4. Star Rollo clipped branch + DX Stingray pin-high approach → 294ft Par 3!
+- H11 (221ft, Par 3): Jeffery 3 (★ 4TH STRAIGHT PAR — MISSED NEMESIS TREE!) | Jack 4. 176g Glow Mako3 striped right past the dreaded H11 tree ("Nice, I missed the tree!") + XT Glow Nova Par 3!
+- H12 (252ft, Par 3): Jeffery 3 (★ 5TH STRAIGHT PAR!) | Jack 4. Star Rollo slight right drift ("Rollo good!") + XT Glow Nova → Par 3!
+- H13 (105ft, Par 3 — Shortest): Jeffery 3 (★ 6TH STRAIGHT PAR!) | Jack 3 (Par). DX Stingray clipped tree + Proto Glow Aviar near-birdie stop → Double Par 3–3! Spotted all Dynamic Discs baskets!
+- H14 (185ft, Par 3): Jeffery 4 | Jack 3 (★ JACK WIN!). Star Rollo clipped center tree (threw from long tee first) + Halloween Star Sync for 4; Jack piped straight purple Truth for Par 3!
+- H15 (237ft, Par 3): Jeffery 3 (★ BOUNCE-BACK PAR!) | Jack 3 (Par). Star Rollo wide right + XT Glow Nova Par 3; Jack's orange Escape skipped cleanly for Double Par 3–3!
+- H16 (260ft, Par 3): Jeffery 3 (★ BACK-TO-BACK PAR!) | Jack 4. Halo Wraith up-and-over trees + XT Glow Nova near throw-in ("Oh, I thought that was going in!") → Par 3!
+- H17 (201ft, Par 3): Jeffery 4 | Jack 3 (★ JACK WIN!). DX Stingray didn't flip right like Rollo + clipped tree for 4; Jack threw straight orange Escape for Par 3!
+- H18 (178ft, Par 3 — Uphill Closer): Jeffery 3 (★ SEALS 60 / +6 PB — 29 / +2 BACK 9!!) | Jack 4 (★ SEALS 64 / +10 PB!!). Star Rollo nose-up + Halloween Star Sync clutch Par 3! ("We both beat our last scores — 60!!")`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 60 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 64 }
+  ],
+  holes: [
+    {
+      number: 1,
+      par: 3,
+      distance: 183,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Cotton Candy Star Rollo ("need to go right — Rollo", slightly right) + XT Glow Nova → opening Double Par 3–3 ("Pars all around!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo slightly right + XT Glow Nova opening Par 3',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: 'Clean opening Par 3 w/ Prime Burst Truth!'
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 250,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        'Chose Glow Leopard3 over Firebird — low skip line while a hawk cried overhead + XT Glow Nova stop → 2nd straight Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-glow-leopard3',
+          discUsed: 'Glow Leopard3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Glow Leopard3 low skip + XT Glow Nova stop for 2nd straight Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-glow-leopard3' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Prime Burst Escape drive on 250ft H2 for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 206,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Rushed muddy tee with Glow Leopard3 ("weak throw") + clutch Halloween Star Sync drop-and-stop → 3rd straight Par 3! Jack piped dead-center for Double Par 3–3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-glow-leopard3',
+          discUsed: 'Glow Leopard3',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Weak Glow Leopard3 tee + clutch Halloween Star Sync recovery for 3rd straight Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-glow-leopard3' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: 'Dead-center Prime Burst Truth ("Right in the center!") for Double Par 3–3!'
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 197,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        'Champion Eagle clipped a tree + Proto Glow Aviar ("Color Glow") approach to 15–20ft + drained KC Pro Aviar Par putt ("Made it!") → 4 STRAIGHT OPENING PARS!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-champion-eagle',
+          discUsed: 'Champion Eagle',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          puttDistanceFeet: 18,
+          voiceNote: 'Champion Eagle tree clip + Proto Glow Aviar to 18ft + drained KC Pro Aviar Par putt (4 straight Pars!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-champion-eagle' },
+            { shotType: 'approach', discId: 'innova-proto-glow-aviar' },
+            { shotType: 'putt', discId: 'innova-kc-pro-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: 'Back-to-back Par 3 w/ Prime Burst Truth ("Good job, Jack!")!'
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 315,
+      scores: { jeffery: 4, jack: 4 },
+      voiceTranscript:
+        'Long 315ft Par 3 ("awfully long par three"): Halo Wraith angled through trees for matching Bogey 4–4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Halo Wraith through trees on long 315ft H5 for Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Solid Bogey 4 on long 315ft H5 w/ Prime Burst Escape'
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 310,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ MONSTER 310 FT PAR 3!! Halo Wraith bombed straight down the fairway ("probably my best shot I\'ve ever done here!") + XT Glow Nova pin-high 7–9ft left → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 8,
+          voiceNote: '★ Halo Wraith "best shot I\'ve ever done here" + XT Glow Nova pin-high 8ft left → 310ft Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Fiery orange Prime Burst Escape drive for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 382,
+      scores: { jeffery: 6, jack: 5 },
+      voiceTranscript:
+        '382ft longest hole: 152g Star Mamba tombstoned sideways in mud + angled Mako3 + thorn scramble → 6 (only blowup hole of the round!). Jack won the hole with a 5!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mamba',
+          discUsed: 'Mamba',
+          scenarioUsed: 'calm',
+          voiceNote: '152g Star Mamba tombstoned in mud + angled Mako3 + thorn scramble → 6 (lone blemish of 60 PB)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mamba' },
+            { shotType: 'fairway', discId: 'innova-mako3' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: '★ Jack won longest 382ft H7 outright (5 vs 6) w/ Prime Burst Escape!'
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 3,
+      distance: 236,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ INSTANT BOUNCE-BACK PAR (#1 OF 6 STRAIGHT PARS!!): 176g Glow Mako3 straight down the corridor + XT Glow Nova right under the basket → Double Par 3–3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ 176g Glow Mako3 + XT Glow Nova right under basket → instant bounce-back Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: 'Clean Double Par 3–3 w/ Prime Burst Truth!'
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 3,
+      distance: 206,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ CLUTCH ALIEN RECOVERY PAR (#2 OF 6 STRAIGHT!!): Clipped an early tree off tee, then glided Pink DX Alien cleanly to the pin ("Still got a 3 even after hitting that tree — Alien gets the par!") → Front 9: 31 (+4)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-alien',
+          discUsed: 'DX Alien',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: '★ Tree-hit tee recovery saved by Pink DX Alien glide ("Alien gets the par!") → Front 9 31 (+4)!',
+          throws: [
+            { shotType: 'approach', discId: 'innova-dx-alien' },
+            { shotType: 'putt', discId: 'innova-dx-alien' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: 'Back-to-back Par 3 → strong 32 (+5) Front 9!'
+        }
+      }
+    },
+    {
+      number: 10,
+      par: 3,
+      distance: 294,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ 3RD STRAIGHT PAR (294 FT!): Star Rollo clipped a branch off the tee + DX Stingray pin-high approach → clutched Par 3 on slippery mud!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: '★ Star Rollo + DX Stingray pin-high approach for 294ft Par 3 (#3 of 6 straight!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-dx-stingray' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Muddy slippery slope on 294ft H10 for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 11,
+      par: 3,
+      distance: 221,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ 4TH STRAIGHT PAR — CONQUERED THE NEMESIS H11 TREE!! "This is the one we always hit that stupid tree on... Straight on Mako3 shot. Nice, I missed the tree!" + XT Glow Nova → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ 176g Glow Mako3 striped right past the nemesis H11 tree ("Nice, I missed the tree!") + Nova Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          voiceNote: 'Muddy downhill H11 for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 12,
+      par: 3,
+      distance: 252,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ 5TH STRAIGHT PAR (252 FT!): Cotton Candy Star Rollo drifted right like textbook ("Slightly went right, like it should — Rollo good!") + XT Glow Nova → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Star Rollo textbook right drift ("Rollo good!") + XT Glow Nova → 5th straight Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Found disc in deep leaves for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 13,
+      par: 3,
+      distance: 105,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ 6TH STRAIGHT PAR (105 FT SHORTEST HOLE!): DX Stingray clipped tree + Proto Glow Aviar ("Color Glow") tight stop → Double Par 3–3! Spotted all Dynamic Discs baskets matching Jack\'s new bag!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-stingray',
+          discUsed: 'DX Stingray',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: '★ DX Stingray tree clip + Proto Glow Aviar near-birdie stop → 6th straight Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-stingray' },
+            { shotType: 'approach', discId: 'innova-proto-glow-aviar' },
+            { shotType: 'putt', discId: 'innova-proto-glow-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
+          fairwayHit: true,
+          voiceNote: 'Clean Par 3 w/ Prime Burst Judge on Dynamic Discs basket!'
+        }
+      }
+    },
+    {
+      number: 14,
+      par: 3,
+      distance: 185,
+      scores: { jeffery: 4, jack: 3 },
+      voiceTranscript:
+        'Star Rollo hit center guardian branch (after initially throwing from long tee) + Halloween Star Sync for Bogey 4; Jack striped straight lavender Prime Burst Truth for an outright Par 3 win!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo clipped center tree + Halloween Star Sync → Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: '★ Outright Par 3 win w/ straight lavender Prime Burst Truth ("Your purple one tends to stay straighter!")!'
+        }
+      }
+    },
+    {
+      number: 15,
+      par: 3,
+      distance: 237,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ INSTANT BOUNCE-BACK PAR: Star Rollo swung wide right + XT Glow Nova ("Stay! Three, three!") → Par 3! Jack\'s fiery orange Escape skipped cleanly for Double Par 3–3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Star Rollo wide right + XT Glow Nova instant bounce-back Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          fairwayHit: true,
+          voiceNote: '★ Orange Prime Burst Escape big skip ("Good shot from that far!") → 3rd straight Par 3!'
+        }
+      }
+    },
+    {
+      number: 16,
+      par: 3,
+      distance: 260,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ BACK-TO-BACK PAR (260 FT!): Halo Wraith up-and-over the trees + XT Glow Nova near throw-in ("Oh, I thought that was going in!") → Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'calm',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Halo Wraith up-and-over trees + XT Glow Nova near throw-in for Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          voiceNote: 'Lavender Prime Burst Truth on 260ft H16 for Bogey 4'
+        }
+      }
+    },
+    {
+      number: 17,
+      par: 3,
+      distance: 201,
+      scores: { jeffery: 4, jack: 3 },
+      voiceTranscript:
+        'Tried DX Stingray ("doesn\'t go right like the Rollo as much") + clipped tree on approach for Bogey 4; Jack piped his fiery orange Prime Burst Escape straight at the pin for an outright Par 3 win!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-dx-stingray',
+          discUsed: 'DX Stingray',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: 'DX Stingray didn\'t flip right like Rollo + clipped tree → Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-dx-stingray' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          fairwayHit: true,
+          voiceNote: '★ Outright Par 3 win w/ straight fiery orange Prime Burst Escape!'
+        }
+      }
+    },
+    {
+      number: 18,
+      par: 3,
+      distance: 178,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ CLOSING PAR SEALS 60 (+6 · 5-STROKE COURSE PB & 29 / +2 BACK 9!!): Star Rollo uphill + Halloween Star Sync Par 3! Jack finishes at 64 (+10 · 1-STROKE COURSE PB!!)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'calm',
+          puttDistance: 'C1',
+          voiceNote: '★ Star Rollo uphill + Halloween Star Sync Par 3 seals 60 (+6 · 5-Stroke Course PB & 29/+2 Back 9!!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' },
+            { shotType: 'putt', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
+          voiceNote: '★ Closing Bogey 4 seals Jack\'s NEW Black Hoof 18 PB 64 (+10 · F32/B32)!'
+        }
+      }
+    }
+  ]
+};
+
 const ROUND_2026_12_28_SARKO_2: HistoricalRound = {
   id: 1798492634426,
   courseName: 'Sar-Ko-Par Trails',
@@ -14773,8 +15320,9 @@ Switched tee disc from Star Rollo to Cotton Candy Proto Glow Mako3 ("Put back my
 export const INITIAL_USER_EXPORT: AppExportPayload = {
   app: typedV65.app || 'Jeffery & Jack Disc Golf Scorecard',
   version: 'v118',
-  exportDate: '2026-12-28T23:59:00.000Z',
+  exportDate: '2026-12-29T23:59:00.000Z',
   history: [
+    ROUND_2026_12_29_BLACK_HOOF_18,
     ROUND_2026_12_28_SARKO_2,
     ROUND_2026_12_28_SARKO_1,
     ROUND_2026_12_25_BACKYARD_2,
@@ -14819,6 +15367,7 @@ export const INITIAL_USER_EXPORT: AppExportPayload = {
     ROUND_2026_10_25_MIZE,
     ...(typedV65.history || []).filter(
       (r) =>
+        r.id !== ROUND_2026_12_29_BLACK_HOOF_18.id &&
         r.id !== ROUND_2026_12_28_SARKO_2.id &&
         r.id !== ROUND_2026_12_28_SARKO_1.id &&
         r.id !== ROUND_2026_12_25_BACKYARD_2.id &&
