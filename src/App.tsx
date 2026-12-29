@@ -213,7 +213,10 @@ const DASHBOARD_CARD_DISC_IDS = [
   'innova-roadrunner',
   'innova-classic-glow-beast',
   'innova-mamba',
-  'innova-classic-glow-wraith'
+  'innova-classic-glow-wraith',
+  'dynamic-judge',
+  'dynamic-truth',
+  'dynamic-escape'
 ] as const;
 
 function buildAndSaveHdCardMap(currentBag: DiscItem[]): Record<string, string> {

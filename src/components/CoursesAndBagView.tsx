@@ -412,20 +412,35 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
         'SMP Wooded #7/#8/#9 & Miraculous H18 Found-Disc Bomb (11/17!) ★',
         'Prairie Pass #16 Downhill Par ★'
       ],
+      'dynamic-judge': [
+        '🎄 Christmas Gift from Uncle Ryan (Active #1 Putter · Dec 2026) [2|4|0|1]',
+        'Sar-Ko-Par #1 ★ (12/28 Near-Ace Birdie 2!) & #5 ★ (Birdie 2!)',
+        'The Art Nine & Jack’s Backyard Short Pins (0–165 ft)'
+      ],
+      'dynamic-truth': [
+        '🎄 Christmas Gift from Uncle Ryan (Active Midrange · Dec 2026) [5|5|-1|1]',
+        'Sar-Ko-Par #2, #3 & #4 ★ (12/28 Debut Pars!)',
+        'Wooded Fairways & 165–230 ft Approaches'
+      ],
+      'dynamic-escape': [
+        '🎄 Christmas Gift from Uncle Ryan (Active Driver · Replaces Lost Cicada) [9|5|-1|2]',
+        'Sar-Ko-Par #8 ★ (204 ft 12/28 Par)',
+        'Mize, Riverfest, Cal Trail & Prairie Center Open Drives (225+ ft)'
+      ],
       'discraft-roach': [
+        '📦 Backup Vault · Replaced Dec 2026 by Prime Burst Judge',
         'Art Nine #2 & #3 ★ (2× Birdie!)',
-        'Black Hoof #2 & #7 ★',
-        'Harmon #6'
+        'Black Hoof #2 & #7 ★ · Cal Trail 47-ft Putt'
       ],
       'discraft-buzzz-ss': [
-        'Harmon #7 ★ (Birdie)',
-        'Mize #4 ★ (10/25 Win)',
-        'Black Hoof #5 & #8'
+        '📦 Backup Vault · Replaced Dec 2026 by Prime Burst Truth',
+        'Harmon #7 ★ (Birdie) · Art Nine #2 ★',
+        'Mize #4 ★ (10/25 Win) & Black Hoof #5/#8'
       ],
       'discraft-cicada': [
+        '📦 Backup Vault (Lost · Replaced Dec 2026 by Prime Burst Escape)',
         'Mize #2, #7 & #8 ★ (10/26 3× Par PB!)',
-        'Harmon #1 & #9 ★',
-        'Black Hoof #1 & #4'
+        'Harmon #1 & #9 ★ · Prairie Center Long Wins'
       ]
     };
 
@@ -493,7 +508,7 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
     bagOwnerFilter === 'jeffery'
       ? `Main Bag: Cotton Candy + 3 (${jefferyDiscs.length})`
       : bagOwnerFilter === 'jack'
-      ? `Jack’s Discraft (${jackDiscs.length})`
+      ? `Jack’s Dynamic Bag (${jackDiscs.length})`
       : bagOwnerFilter === 'archived'
       ? `Backup / Vault (${archivedDiscs.length})`
       : bagOwnerFilter === 'jeffery_all'
@@ -541,7 +556,7 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                Jack&apos;s Discraft ({jackDiscs.length})
+                Jack&apos;s Dynamic Bag ({jackDiscs.length})
               </button>
               <button
                 type="button"
@@ -634,7 +649,7 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
                 { id: 'jeffery', label: `🍬 Cotton Candy (${jefferyDiscs.length})`, activeCls: 'bg-[#FF5722] text-slate-950 border-[#FF5722]' },
                 { id: 'archived', label: `📦 Backup / Vault (${archivedDiscs.length})`, activeCls: 'bg-amber-400 text-slate-950 border-amber-400' },
                 { id: 'jeffery_all', label: `🏆 All Jeffery (${jefferyAllDiscs.length})`, activeCls: 'bg-[#00F0FF] text-slate-950 border-[#00F0FF]' },
-                { id: 'jack', label: `Jack’s Discraft (${jackDiscs.length})`, activeCls: 'bg-[#CCFF00] text-slate-950 border-[#CCFF00]' },
+                { id: 'jack', label: `Jack’s Dynamic Bag (${jackDiscs.length})`, activeCls: 'bg-[#CCFF00] text-slate-950 border-[#CCFF00]' },
                 { id: 'all', label: `Active Combined (${activeCombinedDiscs.length})`, activeCls: 'bg-[#39FF14] text-slate-950 border-[#39FF14]' }
               ] as const
             ).map((grp) => (

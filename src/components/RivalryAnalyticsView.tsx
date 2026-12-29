@@ -46,20 +46,20 @@ type LoadoutPresetKey =
   | 'all-around'
   | 'short-wooded'
   | 'open-bomber'
-  | 'jack-discraft';
+  | 'jack-dynamic';
 
-const JACK_DISCRAFT_SLOTS: { id: string; role: string }[] = [
+const JACK_DYNAMIC_SLOTS: { id: string; role: string }[] = [
   {
-    id: 'discraft-roach',
-    role: 'Putter & Approach · Beadless C1/C2 Chain Laser & Short Ace Runs (0–175 ft) [2|3|0|1]'
+    id: 'dynamic-judge',
+    role: 'Putter & Approach · Prime Burst Beaded Chain Laser & Short Ace Runs (0–165 ft) [2|4|0|1]'
   },
   {
-    id: 'discraft-buzzz-ss',
-    role: 'Midrange Workhorse · Dead-Straight Woods Tunnel & Easy Glide (175–255 ft) [5|4|-2|1]'
+    id: 'dynamic-truth',
+    role: 'Midrange Workhorse · Prime Burst Straight-to-Fade Woods & Fairway Mid (165–230 ft) [5|5|-1|1]'
   },
   {
-    id: 'discraft-cicada',
-    role: 'Fairway Bomber · High-Glide Point-and-Shoot Fairway Driver (235–330 ft) [7|6|-1|1]'
+    id: 'dynamic-escape',
+    role: 'Fairway Bomber · Prime Burst Speed-9 High-Glide Stable Fairway Driver (225–350 ft) [9|5|-1|2]'
   }
 ];
 
@@ -124,12 +124,12 @@ const LOADOUT_PRESETS: Record<
       { id: 'innova-halo-destroyer', role: 'Flagship Speed 12 Neon Chartreuse Max-Distance Bomber [12|5|-1|3]' }
     ]
   },
-  'jack-discraft': {
-    title: '⚡ Jack’s 3-Disc Discraft Core Lineup (1010 Order #277696)',
+  'jack-dynamic': {
+    title: '⚡ Jack’s 3-Disc Dynamic Discs Prime Burst Lineup (Christmas · Uncle Ryan)',
     subtitle:
-      'Jack’s dialed-in 3-disc Discraft arsenal covering every shot from C1/C2 putts (including his 47-ft Cal Trail drain & bogey-free 24 / -3 Art Nine PB!) to 300+ ft fairways.',
-    reserveNote: '3-Disc Complete Kit · Putter (Roach) + Midrange (Buzzz SS) + Driver (Cicada)',
-    discIds: JACK_DISCRAFT_SLOTS
+      'Jack’s brand-new 3-disc Dynamic Discs Prime Burst arsenal covering every shot from C1/C2 putts & short ace runs (Judge) to straight woods tunnels (Truth) and Speed-9 drives (Escape).',
+    reserveNote: '3-Disc Complete Kit · Putter (Judge) + Midrange (Truth) + Driver (Escape) · Old Discrafts Archived in Vault',
+    discIds: JACK_DYNAMIC_SLOTS
   }
 };
 
@@ -332,10 +332,10 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
   const handleSetPlayerScope = (scope: 'jeffery' | 'jack' | 'both') => {
     setStatsPlayerScope(scope);
     if (scope === 'jack') {
-      setLoadoutPreset('jack-discraft');
+      setLoadoutPreset('jack-dynamic');
       setAnalyticsBagGroup('jack');
     } else {
-      if (loadoutPreset === 'jack-discraft') {
+      if (loadoutPreset === 'jack-dynamic') {
         setLoadoutPreset('all-around');
       }
       if (scope === 'both') {
@@ -712,11 +712,11 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
               avgOverPar,
               bogeyPct,
               recommendedDisc: isSoloJack
-                ? dist < 175
-                  ? '174g Discraft Roach [2|3|0|1]'
-                  : dist < 245
-                  ? '175g Discraft Buzzz SS [5|4|-2|1]'
-                  : '170g Discraft Cicada [7|6|-1|1]'
+                ? dist < 165
+                  ? 'Prime Burst Judge [2|4|0|1]'
+                  : dist <= 230
+                  ? 'Prime Burst Truth [5|5|-1|1]'
+                  : 'Prime Burst Escape [9|5|-1|2]'
                 : verifiedDisc?.name ||
                   (dist < 185
                     ? 'Star Sync / XT Glow Nova'
@@ -2130,11 +2130,11 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                       )}
                       <td className="py-2.5 px-3 font-sans font-extrabold text-[#39FF14]">
                         {isSoloJack
-                          ? h.distance < 175
-                            ? '174g Discraft Roach'
-                            : h.distance < 245
-                            ? '175g Discraft Buzzz SS'
-                            : '170g Discraft Cicada'
+                          ? h.distance < 165
+                            ? 'Prime Burst Judge'
+                            : h.distance <= 230
+                            ? 'Prime Burst Truth'
+                            : 'Prime Burst Escape'
                           : h.topDisc}
                       </td>
                       <td className="py-2.5 px-3 font-sans text-slate-300">
@@ -2719,18 +2719,18 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
             </div>
           </div>
 
-          {/* Interactive 9-Disc Adventure Pack & Jack Discraft Loadout Simulator */}
+          {/* Interactive 9-Disc Adventure Pack & Jack Dynamic Discs Loadout Simulator */}
           <div className="neon-card border-2 border-[#39FF14]/60 rounded-2xl p-5 space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-800">
               <div>
                 <span className="text-[11px] font-mono-tabular uppercase text-[#39FF14] font-extrabold">
-                  {isSoloJack || loadoutPreset === 'jack-discraft'
-                    ? 'Jack’s 3-Disc Discraft Lineup (1010 Order #277696)'
-                    : '9-Disc Adventure Pack & Jack Discraft Loadout Builder'}
+                  {isSoloJack || loadoutPreset === 'jack-dynamic'
+                    ? 'Jack’s 3-Disc Dynamic Discs Prime Burst Lineup (Dec 2026)'
+                    : '9-Disc Adventure Pack & Jack Dynamic Discs Loadout Builder'}
                 </span>
                 <h3 className="text-lg font-extrabold text-white mt-0.5">
-                  {isSoloJack || loadoutPreset === 'jack-discraft'
-                    ? 'Jack’s Active 3-Disc Discraft Arsenal'
+                  {isSoloJack || loadoutPreset === 'jack-dynamic'
+                    ? 'Jack’s Active 3-Disc Dynamic Discs Arsenal'
                     : 'Course-Specific Active Loadout Presets'}
                 </h3>
               </div>
@@ -2741,7 +2741,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                     { id: 'all-around', label: '⭐ Optimal Core 9' },
                     { id: 'short-wooded', label: '🌲 Short Technical' },
                     { id: 'open-bomber', label: '🚀 Long Bomber (Prairie/Cedar/Mize)' },
-                    { id: 'jack-discraft', label: '⚡ Jack’s Discraft Trio' }
+                    { id: 'jack-dynamic', label: '⚡ Jack’s Dynamic Trio' }
                   ] as const
                 ).map((p) => (
                   <button
@@ -2750,7 +2750,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                     onClick={() => setLoadoutPreset(p.id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all ${
                       loadoutPreset === p.id
-                        ? p.id === 'jack-discraft'
+                        ? p.id === 'jack-dynamic'
                           ? 'bg-[#00F0FF] text-slate-950 shadow-sm'
                           : 'bg-[#39FF14] text-slate-950 shadow-sm'
                         : 'bg-[#080B14] text-slate-300 border border-slate-800 hover:border-[#39FF14]'
@@ -2764,7 +2764,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
 
             {(() => {
               const activePresetKey: LoadoutPresetKey = isSoloJack
-                ? 'jack-discraft'
+                ? 'jack-dynamic'
                 : loadoutPreset;
               const preset = LOADOUT_PRESETS[activePresetKey];
               return (
@@ -2773,7 +2773,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                     <div className="min-w-0">
                       <div
                         className={`text-sm font-extrabold ${
-                          activePresetKey === 'jack-discraft'
+                          activePresetKey === 'jack-dynamic'
                             ? 'text-[#00F0FF]'
                             : 'text-[#39FF14]'
                         }`}
@@ -2798,7 +2798,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                           disc={d}
                           slotLabel={`Slot #${idx + 1}`}
                           roleText={slot.role}
-                          accent={activePresetKey === 'jack-discraft' ? 'cyan' : 'lime'}
+                          accent={activePresetKey === 'jack-dynamic' ? 'cyan' : 'lime'}
                           onOpenCard={
                             onOpenBagGuide
                               ? (disc) =>
@@ -2813,16 +2813,16 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                     })}
                   </div>
 
-                  {/* When in Duo mode and viewing one of Jeffery's 9-disc presets, also show Jack's 3-Disc Discraft Lineup right below! */}
-                  {statsPlayerScope === 'both' && activePresetKey !== 'jack-discraft' && (
+                  {/* When in Duo mode and viewing one of Jeffery's 9-disc presets, also show Jack's 3-Disc Dynamic Discs Lineup right below! */}
+                  {statsPlayerScope === 'both' && activePresetKey !== 'jack-dynamic' && (
                     <div className="pt-4 border-t border-slate-800 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                           <div className="text-sm font-extrabold text-[#00F0FF]">
-                            ⚡ {p2.name}’s 3-Disc Discraft Active Lineup (Order #277696)
+                            ⚡ {p2.name}’s 3-Disc Dynamic Discs Active Lineup (Prime Burst)
                           </div>
                           <p className="text-xs text-slate-400">
-                            {p2.name}’s core Putter, Midrange, and Fairway Driver trio (tap any tile to flip ↻ for its role).
+                            {p2.name}’s core Putter (Judge), Midrange (Truth), and Fairway Driver (Escape) trio (tap any tile to flip ↻ for its role).
                           </p>
                         </div>
                         <button
@@ -2835,7 +2835,7 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        {JACK_DISCRAFT_SLOTS.map((slot, idx) => {
+                        {JACK_DYNAMIC_SLOTS.map((slot, idx) => {
                           const d = bag.find((item) => item.id === slot.id);
                           if (!d) return null;
 

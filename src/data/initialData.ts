@@ -231,7 +231,10 @@ export const ARCHIVED_DISC_IDS = new Set([
   'innova-roadrunner',
   'innova-firebird',
   'innova-classic-glow-beast',
-  'innova-classic-glow-wraith'
+  'innova-classic-glow-wraith',
+  'discraft-roach',
+  'discraft-buzzz-ss',
+  'discraft-cicada'
 ]);
 
 const ROUND_2026_10_29_CAL_TRAIL: HistoricalRound = {
@@ -2856,6 +2859,120 @@ const NEW_INNOVA_DISCS: DiscItem[] = [
   }
 ];
 
+const JACK_DYNAMIC_DISCS: DiscItem[] = [
+  {
+    id: 'dynamic-judge',
+    ownerId: 'jack',
+    cardNumber: '#01 OF 3',
+    cardImage: './assets/aistudio/card_dynamic_judge_prime_burst.jpg',
+    name: 'Prime Burst Judge',
+    brand: 'Dynamic Discs',
+    slotCategory: "Jack's Putter 1 (Dynamic Discs Bag) · Beaded Putt & Approach Laser [2|4|0|1]",
+    plastic: 'Prime Burst',
+    weightGrams: null,
+    colorStamp: 'Cotton Candy Pink & White Burst · Midnight Navy Crown Foil',
+    orderNumber: 'Christmas Gift from Uncle Ryan (Dec 2026)',
+    type: 'Putter',
+    speedTier: 'SPD 2-4',
+    stabilitySlot: 'Neutral',
+    speed: 2,
+    glide: 4,
+    turn: 0,
+    fade: 1,
+    colorHex: '#F472B6',
+    idealMinFeet: 0,
+    idealMaxFeet: 175,
+    moldAndFlight:
+      'Classic Dynamic Discs beaded putt & approach putter [2 | 4 | 0 | 1] in grippy Cotton Candy Pink & White Prime Burst plastic with midnight navy crown foil. Straight, lofty 4-glide flight with a predictable +1 finish that bites cleanly into the chains.',
+    courseStrategy:
+      "Jack's #1 putting putter & short tee ace-runner (0–175 ft), replacing his vaulted Discraft Roach. Built for Circle 1/Circle 2 chain bids, Sar-Ko-Par short pins, The Art Nine, and Jack's Backyard Course!",
+    personalFlightNotes:
+      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Debuted on 12/28 at Sar-Ko-Par Trails: NEARLY ACED Hole 1 in Round 1 ("Look at that, hole in one!") for Birdie 2, bounced back with a Birdie 2 on H5, and buried a clutch longer Par putt on H7 ("You\'re good at the putts!")!',
+    fieldTestRank: "🎯 Jack's #1 Putter (12/28 Debut: H1 Near-Ace Birdie & H5 Birdie!) [2|4|0|1]",
+    backComments:
+      'Cosmic Pink Collector Card — Dynamic Discs Prime Burst Judge [2 | 4 | 0 | 1]. Christmas gift from Uncle Ryan (Dec 2026) — straight beaded chain laser with lofty 4-glide!',
+    transcriptStats:
+      '12/28 Sar-Ko-Par Debut: R1 H1 Near-Ace Birdie 2 + H5 Birdie 2 + clutch H7 Par putt!',
+    caddieScenarios: ['calm', 'tailwind', 'cross_lr'],
+    caddieRoleNote:
+      "Prime Burst Judge — Jack's Active Putter & Short Ace-Run Specialist [2|4|0|1]"
+  },
+  {
+    id: 'dynamic-truth',
+    ownerId: 'jack',
+    cardNumber: '#02 OF 3',
+    cardImage: './assets/aistudio/card_dynamic_truth_prime_burst.jpg',
+    name: 'Prime Burst Truth',
+    brand: 'Dynamic Discs',
+    slotCategory: "Jack's Midrange 1 (Dynamic Discs Bag) · Straight-to-Fade Stable Midrange [5|5|-1|1]",
+    plastic: 'Prime Burst',
+    weightGrams: null,
+    colorStamp: 'Lavender Purple & White Burst · Metallic Purple Crown Foil',
+    orderNumber: 'Christmas Gift from Uncle Ryan (Dec 2026)',
+    type: 'Midrange',
+    speedTier: 'SPD 5',
+    stabilitySlot: 'Neutral',
+    speed: 5,
+    glide: 5,
+    turn: -1,
+    fade: 1,
+    colorHex: '#A855F7',
+    idealMinFeet: 155,
+    idealMaxFeet: 245,
+    moldAndFlight:
+      "Dynamic Discs' flagship point-and-shoot midrange [5 | 5 | -1 | 1] in grippy Lavender Purple & White Prime Burst plastic with metallic purple crown foil. Effortless 5-glide pushes dead straight down wooded lanes with subtle -1 turn and a clean +1 finish.",
+    courseStrategy:
+      "Jack's go-to workhorse midrange (155–245 ft), replacing his vaulted Discraft Buzzz SS. Perfect for tight wooded lines, Sar-Ko-Par H2–H4, Black Hoof tunnels, and controlled approach shots.",
+    personalFlightNotes:
+      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Debuted on 12/28 at Sar-Ko-Par Trails, locking in clean Pars on H2 (197ft), H3 (167ft) & H4 (165ft) ("Good job, Jack — right there!") while breaking in Jack\'s brand-new Dynamic Discs lineup!',
+    fieldTestRank: "⭐ Jack's Workhorse Midrange (12/28 Debut: Clean H2–H4 Pars!) [5|5|-1|1]",
+    backComments:
+      'Cosmic Violet Collector Card — Dynamic Discs Prime Burst Truth [5 | 5 | -1 | 1]. Christmas gift from Uncle Ryan (Dec 2026) — straight-flying 5-glide woods & fairway workhorse!',
+    transcriptStats:
+      '12/28 Sar-Ko-Par Debut: Clean Pars on H2 (197ft), H3 (167ft) & H4 (165ft)!',
+    caddieScenarios: ['calm', 'tailwind', 'cross_lr', 'headwind'],
+    caddieRoleNote:
+      "Prime Burst Truth — Jack's Active Straight-to-Fade Midrange Workhorse [5|5|-1|1]"
+  },
+  {
+    id: 'dynamic-escape',
+    ownerId: 'jack',
+    cardNumber: '#03 OF 3',
+    cardImage: './assets/aistudio/card_dynamic_escape_prime_burst.jpg',
+    name: 'Prime Burst Escape',
+    brand: 'Dynamic Discs',
+    slotCategory: "Jack's Fairway Driver (Dynamic Discs Bag) · High-Glide Stable Fairway Bomber [9|5|-1|2]",
+    plastic: 'Prime Burst',
+    weightGrams: null,
+    colorStamp: 'Fiery Red & Orange Sunburst · Metallic Gold Crown Foil',
+    orderNumber: 'Christmas Gift from Uncle Ryan (Dec 2026)',
+    type: 'Fairway Driver',
+    speedTier: 'SPD 7-11',
+    stabilitySlot: 'Neutral',
+    speed: 9,
+    glide: 5,
+    turn: -1,
+    fade: 2,
+    colorHex: '#EF4444',
+    idealMinFeet: 225,
+    idealMaxFeet: 350,
+    moldAndFlight:
+      'Fast, effortlessly long 9-speed fairway driver [9 | 5 | -1 | 2] in fiery Red & Orange Prime Burst plastic with metallic gold crown foil. Huge 5-glide with subtle -1 turn and a dependable +2 finish for big carries and sweeping S-curves.',
+    courseStrategy:
+      "Jack's #1 distance & fairway bomber (225–350+ ft), replacing his lost Discraft Cicada. Pull this on open tee shots at Mize, California Trail, Riverfest Park, Prairie Center, and Sar-Ko-Par's longest 204 ft Hole #8!",
+    personalFlightNotes:
+      '🎄🎁 CHRISTMAS GIFT FROM UNCLE RYAN (DEC 2026 DEBUT!) — Replaces Jack\'s lost Discraft Cicada as his new Speed-9 flagship bomber! Debuted on 12/28 at Sar-Ko-Par Trails ("Escape — that\'s his stable fairway driver!") with a clean Par 3 on 204ft H8!',
+    fieldTestRank: "🚀 Jack's Speed-9 Fairway Bomber (Replaces Lost Cicada!) [9|5|-1|2]",
+    backComments:
+      'Solar Flare Collector Card — Dynamic Discs Prime Burst Escape [9 | 5 | -1 | 2]. Christmas gift from Uncle Ryan (Dec 2026) — fiery red/orange sunburst Speed-9 fairway bomber!',
+    transcriptStats:
+      '12/28 Sar-Ko-Par Debut: Clean Par 3 on 204ft H8 (replacing lost Cicada)!',
+    caddieScenarios: ['calm', 'headwind', 'tailwind', 'cross_rl'],
+    caddieRoleNote:
+      "Prime Burst Escape — Jack's Active Speed-9 Stable Fairway Bomber [9|5|-1|2]"
+  }
+];
+
 const ROUND_2026_10_30_SARKO: HistoricalRound = {
   id: 1761854400001,
   courseName: 'Sar-Ko-Par Trails',
@@ -3205,6 +3322,24 @@ const CORE_DISC_UPDATES_V86: Record<string, Partial<DiscItem>> = {
       '11/16 Sar-Ko H1 Basket Hit Birdie 2 + 11/17 SMP Wooded H2/H5/H15 Pars + 11/05 21 PB H1 Birdie!',
     caddieRoleNote:
       'Backup Vault · Original 175g Star Sync (Replaced 11/23 by Halloween Star Sync)'
+  },
+  'discraft-roach': {
+    slotCategory: "Jack's Backup Vault · Original Discraft Roach (Replaced Dec 2026 by Prime Burst Judge)",
+    fieldTestRank: "📦 Jack's Backup Vault Legend (47-ft Cal Trail Putt & 24/-3 Art Nine PB) · Replaced by Judge",
+    caddieRoleNote:
+      "Jack's Backup Vault · 174g Discraft Roach (Replaced Dec 2026 by Dynamic Discs Prime Burst Judge)"
+  },
+  'discraft-buzzz-ss': {
+    slotCategory: "Jack's Backup Vault · Original Discraft Buzzz SS (Replaced Dec 2026 by Prime Burst Truth)",
+    fieldTestRank: "📦 Jack's Backup Vault Workhorse (Sar-Ko H1 Near-Ace & Art Nine H2 Birdie) · Replaced by Truth",
+    caddieRoleNote:
+      "Jack's Backup Vault · 175g Discraft Buzzz SS (Replaced Dec 2026 by Dynamic Discs Prime Burst Truth)"
+  },
+  'discraft-cicada': {
+    slotCategory: "Jack's Backup Vault · Original Discraft Cicada (Lost · Replaced Dec 2026 by Prime Burst Escape)",
+    fieldTestRank: "📦 Jack's Retired Fairway Bomber (Lost · Replaced Dec 2026 by Prime Burst Escape)",
+    caddieRoleNote:
+      "Jack's Backup Vault · 170g Discraft Cicada (Lost · Replaced Dec 2026 by Dynamic Discs Prime Burst Escape)"
   }
 };
 
@@ -3229,7 +3364,10 @@ export const ACTIVE_CARD_NUMBERS: Record<string, string> = {
   'innova-luster-firebird': '#18 OF 21',
   'innova-mamba': '#19 OF 21',
   'innova-halo-wraith': '#20 OF 21',
-  'innova-halo-destroyer': '#21 OF 21'
+  'innova-halo-destroyer': '#21 OF 21',
+  'dynamic-judge': '#01 OF 3',
+  'dynamic-truth': '#02 OF 3',
+  'dynamic-escape': '#03 OF 3'
 };
 
 export const ACTIVE_JEFFERY_ORDER = [
@@ -3258,7 +3396,8 @@ export const ACTIVE_JEFFERY_ORDER = [
 
 export const INITIAL_DISC_BAG: DiscItem[] = [
   ...(typedV65.bag || []),
-  ...NEW_INNOVA_DISCS
+  ...NEW_INNOVA_DISCS,
+  ...JACK_DYNAMIC_DISCS
 ]
   .map((d) => ({
     ...d,
@@ -11610,10 +11749,10 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           fairwayHit: true,
-          voiceNote: 'Clean opening Par 3!'
+          voiceNote: 'Clean opening Par 3 with new Prime Burst Judge!'
         }
       }
     },
@@ -11639,10 +11778,10 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
           fairwayHit: true,
-          voiceNote: 'Nice Par 3 ("Nice, nice Jack!")!'
+          voiceNote: 'Nice Par 3 with Prime Burst Truth ("Nice, nice Jack!")!'
         }
       }
     },
@@ -11667,8 +11806,8 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
           voiceNote: 'Tree scramble for Bogey 4'
         }
       }
@@ -11695,8 +11834,8 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
           fairwayHit: true,
           voiceNote: 'Clean Par 3 breaking in new Christmas Dynamic Discs (Escape / Truth / Judge)!'
         }
@@ -11724,10 +11863,10 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           fairwayHit: true,
-          voiceNote: 'Back-to-back Par 3!'
+          voiceNote: 'Back-to-back Par 3 with Prime Burst Judge!'
         }
       }
     },
@@ -11753,8 +11892,8 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           fairwayHit: true,
           voiceNote: '3rd straight Par 3 ("Liked how it just stopped for you!")'
         }
@@ -11782,8 +11921,8 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
           voiceNote: 'Bogey 4 on 139ft H7'
         }
       }
@@ -11810,9 +11949,9 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
-          voiceNote: 'Into trees on long H8 for 4'
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Prime Burst Escape into trees on 204ft H8 for 4'
         }
       }
     },
@@ -11837,10 +11976,10 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           fairwayHit: true,
-          voiceNote: 'Closing Par 3 ("Good job, Jack! Good one, dude!") → 30 (+3)!'
+          voiceNote: 'Closing Par 3 with Prime Burst Judge ("Good job, Jack! Good one, dude!") → 30 (+3)!'
         }
       }
     }
@@ -11903,11 +12042,11 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           fairwayHit: true,
           puttDistance: 'C1',
-          voiceNote: '★ NEAR ACE!! ("Look at that, hole in one! I thought it was gonna be!") → Birdie 2!'
+          voiceNote: '★ NEAR ACE w/ Prime Burst Judge!! ("Look at that, hole in one! I thought it was gonna be!") → Birdie 2!'
         }
       }
     },
@@ -11933,10 +12072,10 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
           fairwayHit: true,
-          voiceNote: 'Clean uphill Par 3 ("Good job, Jack — right there!")'
+          voiceNote: 'Clean uphill Par 3 w/ Prime Burst Truth ("Good job, Jack — right there!")'
         }
       }
     },
@@ -11962,10 +12101,10 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
           fairwayHit: true,
-          voiceNote: 'Solid Par 3!'
+          voiceNote: 'Solid Par 3 with Prime Burst Truth!'
         }
       }
     },
@@ -11990,8 +12129,8 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
           voiceNote: 'Tree trouble for Bogey 4'
         }
       }
@@ -12016,11 +12155,11 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           fairwayHit: true,
           puttDistance: 'C1',
-          voiceNote: '★ 2ND BIRDIE OF THE ROUND ("There\'s your birdie! Recovered from that bogey!")!'
+          voiceNote: '★ 2ND BIRDIE OF THE ROUND w/ Prime Burst Judge ("There\'s your birdie! Recovered from that bogey!")!'
         }
       }
     },
@@ -12046,8 +12185,8 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           voiceNote: 'Bogey 4 on wooded H6'
         }
       }
@@ -12073,10 +12212,10 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           fairwayHit: true,
-          voiceNote: 'Clutch longer par putt ("You\'re good at the putts!") → Par 3!'
+          voiceNote: 'Clutch longer par putt w/ Prime Burst Judge ("You\'re good at the putts!") → Par 3!'
         }
       }
     },
@@ -12101,10 +12240,10 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-buzzz-ss',
-          discUsed: 'Buzzz SS',
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
           fairwayHit: true,
-          voiceNote: 'Clean Par 3 on 204ft H8!'
+          voiceNote: 'Clean Par 3 on 204ft H8 with new Prime Burst Escape!'
         }
       }
     },
@@ -12130,8 +12269,8 @@ Hole-by-Hole Recap:
           ]
         },
         jack: {
-          thrownDiscId: 'discraft-roach',
-          discUsed: 'Roach',
+          thrownDiscId: 'dynamic-judge',
+          discUsed: 'Prime Burst Judge',
           voiceNote: 'Finished strong 28 (+1) round with 2 Birdies!'
         }
       }
@@ -14781,6 +14920,9 @@ export const PUBLIC_HD_CARD_MAP: Record<string, string> = {
   'discraft-roach': './assets/aistudio/card_discraft_roach_764e9135.jpg',
   'discraft-buzzz-ss': './assets/aistudio/card_discraft_buzzz_ss_28fc5e66.jpg',
   'discraft-cicada': './assets/aistudio/card_discraft_cicada_0d39ceab.jpg',
+  'dynamic-judge': './assets/aistudio/card_dynamic_judge_prime_burst.jpg',
+  'dynamic-truth': './assets/aistudio/card_dynamic_truth_prime_burst.jpg',
+  'dynamic-escape': './assets/aistudio/card_dynamic_escape_prime_burst.jpg',
   'innova-pig': './assets/aistudio/card_xt_pig_d9431323.jpg',
   'innova-it': './assets/aistudio/card_purple_halo_it_abfe9cf2.jpg',
   'innova-firebird': './assets/aistudio/card_champion_firebird_09e3e5d9.jpg'
@@ -14839,7 +14981,10 @@ export const BUILT_IN_CARD_IMAGES: Record<string, string> = {
   'card_classic_glow_wraith_3e42b21e.jpg': PUBLIC_HD_CARD_MAP['innova-classic-glow-wraith'],
   'card_discraft_roach.jpg': PUBLIC_HD_CARD_MAP['discraft-roach'],
   'card_discraft_buzzz_ss.jpg': PUBLIC_HD_CARD_MAP['discraft-buzzz-ss'],
-  'card_discraft_cicada.jpg': PUBLIC_HD_CARD_MAP['discraft-cicada']
+  'card_discraft_cicada.jpg': PUBLIC_HD_CARD_MAP['discraft-cicada'],
+  'card_dynamic_judge_prime_burst.jpg': PUBLIC_HD_CARD_MAP['dynamic-judge'],
+  'card_dynamic_truth_prime_burst.jpg': PUBLIC_HD_CARD_MAP['dynamic-truth'],
+  'card_dynamic_escape_prime_burst.jpg': PUBLIC_HD_CARD_MAP['dynamic-escape']
 };
 
 export const DASHBOARD_HD_CARD_MAP: Record<string, string> = {

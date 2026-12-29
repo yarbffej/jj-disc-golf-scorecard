@@ -687,13 +687,22 @@ export function mergeDiscBags(
     // v114 Cutover (2026-11-23T22:20:00Z): Old Star Sync & Royal Blue DX Archangel vaulted.
     // v121 Cutover (2026-12-01T03:50:00Z): Yeti Pro Aviar moved to Backup Vault unless explicitly restored after this cutover.
     // v122 Cutover (2026-12-03T03:58:20Z): 152g Star Mamba & original 176g Glow Mako3 returned to Main Bag; Cotton Candy Proto Glow Mako3 moved to Backup Vault.
+    // v123 Cutover (2026-12-29T03:00:00Z): Jack's new Christmas Dynamic Discs Prime Burst Judge, Truth & Escape activated; old Discraft Roach, Buzzz SS & Cicada moved to Backup Vault.
     const SUGAR_HIGH_MAIN_BAG_CUTOVER_TS = 1795472400000;
     const YETI_VAULT_CUTOVER_TS = 1796097000000;
     const DEC02_BAG_SWAP_CUTOVER_TS = 1796270300000;
+    const DEC28_JACK_BAG_CUTOVER_TS = 1798513200000;
     const isDec02SwapDisc =
       d.id === 'innova-mamba' ||
       d.id === 'innova-mako3' ||
       d.id === 'innova-proto-glow-mako3';
+    const isDec28JackSwapDisc =
+      d.id === 'discraft-roach' ||
+      d.id === 'discraft-buzzz-ss' ||
+      d.id === 'discraft-cicada' ||
+      d.id === 'dynamic-judge' ||
+      d.id === 'dynamic-truth' ||
+      d.id === 'dynamic-escape';
 
     let forceArchived: boolean;
     if (d.id === 'innova-leopard3' || d.id === 'innova-aviar') {
@@ -711,6 +720,11 @@ export function mergeDiscBags(
         maxExplicitArchiveTs < DEC02_BAG_SWAP_CUTOVER_TS
       ) {
         forceArchived = Boolean(canonicalBase?.archived);
+      } else if (
+        isDec28JackSwapDisc &&
+        maxExplicitArchiveTs < DEC28_JACK_BAG_CUTOVER_TS
+      ) {
+        forceArchived = Boolean(canonicalBase?.archived);
       } else {
         forceArchived = Boolean(archiveWinner.archived);
       }
@@ -719,6 +733,9 @@ export function mergeDiscBags(
       forceArchived = true;
     } else if (isDec02SwapDisc) {
       // No explicit post-Dec-02 toggle -> honor canonical Dec 2 swap (Mamba & Glow Mako3 active; Proto Glow Mako3 vaulted)
+      forceArchived = Boolean(canonicalBase?.archived);
+    } else if (isDec28JackSwapDisc) {
+      // No explicit post-Dec-28 toggle -> honor canonical Dec 28 Jack swap (Dynamic Prime Burst Judge/Truth/Escape active; Discraft Roach/Buzzz SS/Cicada vaulted)
       forceArchived = Boolean(canonicalBase?.archived);
     } else {
       forceArchived =

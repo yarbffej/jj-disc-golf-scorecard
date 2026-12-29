@@ -46,14 +46,15 @@ export function generateFullChatGptReport(input: FullReportInput): string {
 
   const jefferyActiveDiscs = bag.filter((d) => d.ownerId !== 'jack' && !d.archived);
   const jefferyArchivedDiscs = bag.filter((d) => d.ownerId !== 'jack' && d.archived);
-  const jackDiscs = bag.filter((d) => d.ownerId === 'jack');
+  const jackActiveDiscs = bag.filter((d) => d.ownerId === 'jack' && !d.archived);
+  const jackArchivedDiscs = bag.filter((d) => d.ownerId === 'jack' && d.archived);
 
   const lines: string[] = [];
 
   lines.push('# JEFFERY & JACK DISC GOLF — MASTER ANALYTICS, BAG & ROUND TELEMETRY DOSSIER');
   lines.push(`Generated: ${exportTimestamp}`);
   lines.push(
-    `Total Recorded Rounds: ${history.length} | Active Courses: ${courses.length} | Total Tracked Discs: ${bag.length} (${jefferyActiveDiscs.length} Jeffery Active, ${jackDiscs.length} Jack Active, ${jefferyArchivedDiscs.length} Jeffery Archived)`
+    `Total Recorded Rounds: ${history.length} | Active Courses: ${courses.length} | Total Tracked Discs: ${bag.length} (${jefferyActiveDiscs.length} Jeffery Active, ${jackActiveDiscs.length} Jack Active, ${jefferyArchivedDiscs.length + jackArchivedDiscs.length} Backup Vault)`
   );
   lines.push(
     'Purpose: Complete structured dataset of all player career statistics, course/hole splits, disc flight numbers, plastic/weight specs, field-test telemetry, and chronological round voice logs for deep Google Gemini analysis.'
@@ -110,8 +111,8 @@ export function generateFullChatGptReport(input: FullReportInput): string {
     lines.push('');
   };
 
-  renderPlayerProfile('1A. Jeffery (Primary Player — RHBH · 17-Disc Cotton Candy + Sync / Archangel / Alien Main Bag)', jefferyProfile);
-  renderPlayerProfile('1B. Jack (Rival / Duo Partner — Discraft Lineup)', jackProfile);
+  renderPlayerProfile('1A. Jeffery (Primary Player — RHBH · 21-Disc Cotton Candy + Core Main Bag)', jefferyProfile);
+  renderPlayerProfile('1B. Jack (Rival / Duo Partner — Dynamic Discs Prime Burst Lineup)', jackProfile);
 
   // ============================================================================
   // SECTION 2: HEAD-TO-HEAD RIVALRY SUMMARY
@@ -217,14 +218,14 @@ export function generateFullChatGptReport(input: FullReportInput): string {
   };
 
   renderDiscGroup(
-    "3A. Jeffery's Active 17-Disc Main Bag (14 Cotton Candy + Halloween Star Sync / Hot Pink Archangel / Pink DX Alien)",
+    "3A. Jeffery's Active Main Bag (Cotton Candy + Core Favorites)",
     jefferyActiveDiscs
   );
-  renderDiscGroup("3B. Jack's Discraft Lineup", jackDiscs);
-  if (jefferyArchivedDiscs.length > 0) {
+  renderDiscGroup("3B. Jack's Active Dynamic Discs Prime Burst Lineup", jackActiveDiscs);
+  if (jefferyArchivedDiscs.length > 0 || jackArchivedDiscs.length > 0) {
     renderDiscGroup(
-      "3C. Jeffery's Backup / Reserve Vault Discs (Replaced in Active Bag)",
-      jefferyArchivedDiscs
+      "3C. Backup / Reserve Vault Discs (Jeffery & Jack's Retired Discrafts)",
+      [...jefferyArchivedDiscs, ...jackArchivedDiscs]
     );
   }
   lines.push('### 3D. Active 17-Disc Main Bag Architecture (Cotton Candy + Hot Pink Core 3)');

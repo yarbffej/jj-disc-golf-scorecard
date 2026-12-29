@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jj-disc-golf-course-cache-v41';
+const CACHE_NAME = 'jj-disc-golf-course-cache-v42';
 
 const PRECACHE_URLS = [
   './',
@@ -44,6 +44,9 @@ const PRECACHE_URLS = [
   './assets/aistudio/card_proto_glow_dx_dragon.jpg',
   './assets/aistudio/card_glow_mako3_db46e7f1.jpg',
   './assets/aistudio/card_star_mamba_c3695bde.jpg',
+  './assets/aistudio/card_dynamic_judge_prime_burst.jpg',
+  './assets/aistudio/card_dynamic_truth_prime_burst.jpg',
+  './assets/aistudio/card_dynamic_escape_prime_burst.jpg',
 ];
 
 self.addEventListener('install', (event) => {

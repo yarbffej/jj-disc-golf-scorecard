@@ -815,7 +815,10 @@ const MAIN_BAG_EQUIVALENT_MAP: Record<string, string[]> = {
   ],
   'innova-mamba': ['innova-sugar-star-roadrunner', 'innova-halo-wraith', 'innova-halo-destroyer'],
   'innova-classic-glow-wraith': ['innova-halo-wraith', 'innova-halo-destroyer'],
-  'innova-firebird': ['innova-luster-firebird', 'innova-champion-eagle']
+  'innova-firebird': ['innova-luster-firebird', 'innova-champion-eagle'],
+  'discraft-roach': ['dynamic-judge'],
+  'discraft-buzzz-ss': ['dynamic-truth'],
+  'discraft-cicada': ['dynamic-escape']
 };
 
 export function recommendDiscsByStability(
@@ -3079,6 +3082,21 @@ export function doesCommentaryMentionDisc(
       return /\bbuzzz\b/i.test(text);
     case 'discraft-cicada':
       return /\bcicada\b/i.test(text);
+    case 'dynamic-judge':
+      return (
+        Boolean(roundDate && roundDate >= '2026-12-25') &&
+        /\bprime\s*burst\s*judge\b/i.test(text)
+      );
+    case 'dynamic-truth':
+      return (
+        Boolean(roundDate && roundDate >= '2026-12-25') &&
+        /\bprime\s*burst\s*truth\b/i.test(text)
+      );
+    case 'dynamic-escape':
+      return (
+        Boolean(roundDate && roundDate >= '2026-12-25') &&
+        /\bprime\s*burst\s*escape\b/i.test(text)
+      );
     default: {
       const escaped = disc.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
@@ -3105,7 +3123,11 @@ export function buildLivePersonalFlightProfile(
   autoTunedTip: string;
 } {
   const nameLower = disc.name.toLowerCase();
-  const idShort = disc.id.replace('innova-', '').replace('discraft-', '').toLowerCase();
+  const idShort = disc.id
+    .replace('innova-', '')
+    .replace('discraft-', '')
+    .replace('dynamic-', '')
+    .toLowerCase();
   const targetPlayerId = disc.ownerId === 'jack' ? 'jack' : 'jeffery';
 
   let loggedCount = 0;
@@ -3406,6 +3428,21 @@ export function buildLivePersonalFlightProfile(
       'Breakthrough low-ceiling 11-speed bomber [11|5|-1|3]! On 11/17 at Shawnee Mission Wooded, it crushed 150–180+ ft over halfway on H7, H8 & H9—and after being found on H18 ("I found the Wraith!"), striped a dead-straight closing bomb down H18! Also bombed downhill Prairie Pass H16 for Par 3 (11/15).';
     swingCue =
       'Keep the trajectory low and flat ("kept it down like I was supposed to") and release cleanly out in front so it doesn’t leak right.';
+  } else if (disc.id === 'dynamic-judge') {
+    howItFliesForMe =
+      'Jack’s brand-new Christmas Dynamic Discs Prime Burst putter [2|4|0|1] from Uncle Ryan (Dec 2026)! Debuted on 12/28 at Sar-Ko-Par by nearly ACING Hole 1 ("Look at that, hole in one!") for Birdie 2, bouncing back with Birdie 2 on H5, and draining a clutch longer Par putt on H7 ("You\'re good at the putts!").';
+    swingCue =
+      'Confident flat chain-laser release—let the lofty 4-glide carry straight at the pole with a soft +1 settle.';
+  } else if (disc.id === 'dynamic-truth') {
+    howItFliesForMe =
+      'Jack’s brand-new Christmas Dynamic Discs Prime Burst midrange [5|5|-1|1] from Uncle Ryan (Dec 2026)! Point-and-shoot lavender burst midrange that replaces his vaulted Buzzz SS—debuted on 12/28 at Sar-Ko-Par with clean Pars across H2–H4.';
+    swingCue =
+      'Smooth level pull straight down the gap—trust the 5-glide and balanced [-1|1] stability to hold the fairway.';
+  } else if (disc.id === 'dynamic-escape') {
+    howItFliesForMe =
+      'Jack’s brand-new Christmas Dynamic Discs Prime Burst 9-speed fairway bomber [9|5|-1|2] from Uncle Ryan (Dec 2026)! Fiery red & orange sunburst driver stepping in for his lost Discraft Cicada—debuted on 12/28 at Sar-Ko-Par with a clean Par 3 on 204ft H8.';
+    swingCue =
+      'Clean level drive with smooth follow-through—let the Speed-9 rim and 5-glide push deep with a reliable +2 finish.';
   } else if (disc.id === 'discraft-roach') {
     howItFliesForMe =
       'Jack’s deadly beadless putter & approach sniper [2|3|0|1]! On 11/09 at Sar-Ko-Par (Even-Par 27!), Jack threw a 50-foot Roach approach on H7 that parked 2 feet from the pin ("Threw that putter right where it was about two feet—this Roach!"). Also powered his bogey-free 24 (-3) PB at The Art Nine on 11/08 and his 47-foot stride-measured bomb putt on Cal Trail H9 (10/29)!';
@@ -3591,15 +3628,19 @@ export function recommendJackDisc(
   distanceFeet: number,
   bag: DiscItem[]
 ): DiscItem | null {
-  const jackDiscs = bag.filter((d) => d.ownerId === 'jack');
+  const activeJackDiscs = bag.filter((d) => d.ownerId === 'jack' && !d.archived);
+  const jackDiscs =
+    activeJackDiscs.length > 0
+      ? activeJackDiscs
+      : bag.filter((d) => d.ownerId === 'jack');
   const byId = (id: string) => jackDiscs.find((d) => d.id === id) || null;
-  if (distanceFeet < 175) {
-    return byId('discraft-roach') || jackDiscs[0] || null;
+  if (distanceFeet < 165) {
+    return byId('dynamic-judge') || byId('discraft-roach') || jackDiscs[0] || null;
   }
-  if (distanceFeet <= 240) {
-    return byId('discraft-buzzz-ss') || jackDiscs[0] || null;
+  if (distanceFeet <= 230) {
+    return byId('dynamic-truth') || byId('discraft-buzzz-ss') || jackDiscs[0] || null;
   }
-  return byId('discraft-cicada') || jackDiscs[0] || null;
+  return byId('dynamic-escape') || byId('discraft-cicada') || jackDiscs[0] || null;
 }
 
 export interface CourseSummaryDossier {
@@ -4087,12 +4128,18 @@ const DISC_COMMENTARY_VERDICTS: Record<string, string> = {
     '🚀 "WRAITHING IT ALL DAY!" [11|5|-1|3] — Powered Cal Trail H3 Hilltop Par & 1st-ever 467ft H8 Par 4 in 42°F wind (11/29!) + Mize H2 & H5 Pars & 18ft Bonus H1 park (11/27)!',
   'innova-halo-destroyer':
     '🚀 OFFICIAL 11/25 DEBUT (17/17 ACTIVE BAG LOGGED!!) — Pulled on 323ft Heritage Park H7 ("Beauty! Totally right angle!") to complete 100% of your active bag!',
+  'dynamic-judge':
+    '🎄🏆 Jack’s New #1 Christmas Putter [2|4|0|1] (Uncle Ryan · Dec 2026)! Nearly ACED Sar-Ko H1 + H5 Birdie & clutch H7 Par putt on 12/28 debut!',
+  'dynamic-truth':
+    '🎄⭐ Jack’s New Christmas Workhorse Mid [5|5|-1|1] (Uncle Ryan · Dec 2026)! Lavender Prime Burst laser with clean 12/28 debut Pars on Sar-Ko H2–H4!',
+  'dynamic-escape':
+    '🎄🚀 Jack’s New Christmas Speed-9 Bomber [9|5|-1|2] (Uncle Ryan · Dec 2026)! Replaces lost Cicada — fiery sunburst Par 3 on 204ft Sar-Ko H8!',
   'discraft-roach':
-    '🏆 Jack’s #1 Go-To Putter & Ace-Run Laser! Drained the 47-ft Cal Trail putt, 3 Birdies in his bogey-free 24 (-3) Art Nine PB, and H1 near-ace Birdie on 11/09.',
+    '📦 Vault Legend (Replaced Dec 2026 by Prime Burst Judge) — Drained 47-ft Cal Trail putt & 3 Birdies in bogey-free 24 (-3) Art Nine PB!',
   'discraft-buzzz-ss':
-    '⭐ Jack’s Dead-Straight Tunnel Workhorse! Parked Art Nine H2 for Double Birdie 2 and splits tight wooded gaps on Sar-Ko H8 & Black Hoof.',
+    '📦 Vault Workhorse (Replaced Dec 2026 by Prime Burst Truth) — Parked Art Nine H2 for Double Birdie 2 & split wooded gaps on Sar-Ko & Black Hoof!',
   'discraft-cicada':
-    '🚀 Jack’s High-Glide Fairway Bomber! Powers Jack’s gorgeous natural S-curve drives on 230–350+ ft holes at Prairie Center, Cedar Ridge & Mize.'
+    '📦 Retired Bomber (Lost · Replaced Dec 2026 by Prime Burst Escape) — Powered Jack’s S-curve drives at Prairie Center, Cedar Ridge & Mize!'
 };
 
 export type BagGroupingFilter =
@@ -4226,7 +4273,10 @@ export function computeDiscBagTelemetry(
             (uName === 'halo it' && d.id === 'innova-it') ||
             (uName === 'xero' && d.id === 'innova-sync' && r.date < '2026-11-23') ||
             (uName === 'pig' && d.id === 'innova-pig') ||
-            (uName === 'buzzz' && d.id === 'discraft-buzzz-ss'));
+            (uName === 'buzzz' && d.id === 'discraft-buzzz-ss') ||
+            ((uName === 'judge' || uName === 'prime burst judge') && d.id === 'dynamic-judge') ||
+            ((uName === 'truth' || uName === 'prime burst truth') && d.id === 'dynamic-truth') ||
+            ((uName === 'escape' || uName === 'prime burst escape') && d.id === 'dynamic-escape'));
 
         const inThrows = m?.throws?.some((t) => t.discId === d.id) || false;
         const isTeeOrFairway =
@@ -4351,6 +4401,9 @@ export function computeDiscBagTelemetry(
     'innova-jay',
     'innova-classic-glow-roc',
     'innova-classic-glow-wraith',
+    'dynamic-judge',
+    'dynamic-truth',
+    'dynamic-escape',
     'discraft-roach',
     'discraft-buzzz-ss',
     'discraft-cicada',

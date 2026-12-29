@@ -1086,7 +1086,7 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
                 : ''
             }`
         : discBagFilter === 'jack'
-        ? `⚡ Jack's Discraft Match (${distance}ft)`
+        ? `⚡ Jack's Dynamic Match (${distance}ft)`
         : discBagFilter === 'archived'
         ? `📦 Vault Flight Match (${distance}ft)`
         : topLogged && topLogged.name !== goToDisc?.name
@@ -1541,7 +1541,7 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
             <div className="text-[11px] font-bold text-slate-700 truncate">
               {courseStats.kPB.bestTotal !== null
                 ? `${courseStats.kTotalBirdies} Birdies ★ · ${courseStats.kTotalPars} Pars`
-                : 'Bring Jack’s 3-disc Discraft kit!'}
+                : 'Bring Jack’s 3-disc Dynamic Discs kit!'}
             </div>
           </div>
 
