@@ -3646,28 +3646,28 @@ const ROSEDALE_UPTOP_VETERAN_COURSE: CourseTemplate = {
   key: 'rosedale_uptop_veteran',
   name: 'Rosedale Park DGC — Up Top (Veteran Baskets)',
   location:
-    'Kansas City, KS (4.2★ UDisc · Est. 1985 · Free · Concrete Tees · All White Veteran Baskets · Par 54 · 4,877 ft)',
+    'Kansas City, KS (4.2★ UDisc · Est. 1985 · Free · Concrete Tees · All White Veteran Baskets · Par 54 · 4,877 ft · Lots of Right-Turning Lines!)',
   totalHoles: 18,
-  updatedAt: 1798656000000,
+  updatedAt: 1798663620000,
   holes: [
-    { number: 1, par: 3, distance: 299, hint: 'White Veteran Basket (Pin A) · 299 ft Par 3 · Classic wide-open Up Top opener; Halo Wraith, Star Roadrunner, or 152g Star Mamba.' },
-    { number: 2, par: 3, distance: 329, hint: 'White Veteran Basket (Pin A) · 329 ft Par 3 · Long parkland fairway; Halo Wraith, Halo Destroyer, or 152g Star Mamba.' },
-    { number: 3, par: 3, distance: 199, hint: 'White Veteran Basket (Pin A) · 199 ft Par 3 · Shortest hole on Veteran layout! Prime birdie look — 176g Glow Mako3 or Star Rollo.' },
-    { number: 4, par: 3, distance: 253, hint: 'White Veteran Basket (Pin A) · 253 ft Par 3 · Mid-length parkland shot; Glow Leopard3, Glow Teebird, or Star Roadrunner.' },
-    { number: 5, par: 3, distance: 277, hint: 'White Veteran Basket (Pin B) · 277 ft Par 3 · Watch Pin B white Veteran basket; Star Roadrunner, Glow Teebird, or Hot Pink Archangel.' },
-    { number: 6, par: 3, distance: 203, hint: 'White Veteran Basket (Pin A) · 203 ft Par 3 · 2nd shortest hole & birdie chance; 176g Glow Mako3 or DX Glow Roc.' },
-    { number: 7, par: 3, distance: 252, hint: 'White Veteran Basket (Pin A) · 252 ft Par 3 · Controlled fairway line; Glow Leopard3 or Glow Teebird.' },
-    { number: 8, par: 3, distance: 283, hint: 'White Veteran Basket (Pin A) · 283 ft Par 3 · Open fairway drive; Star Roadrunner or Halo Wraith.' },
-    { number: 9, par: 3, distance: 255, hint: 'White Veteran Basket (Pin A) · 255 ft Par 3 · Front-9 closer near park center; Glow Leopard3 or Champion Eagle.' },
-    { number: 10, par: 3, distance: 210, hint: 'White Veteran Basket (Pin A) · 210 ft Par 3 · Scoring Back-9 opener; 176g Glow Mako3 or Star Rollo.' },
-    { number: 11, par: 3, distance: 265, hint: 'White Veteran Basket (Pin A) · 265 ft Par 3 · Parkland fairway drive; Glow Teebird or Star Roadrunner.' },
-    { number: 12, par: 3, distance: 323, hint: 'White Veteran Basket (Pin B) · 323 ft Par 3 · Longer Pin B white Veteran basket; Halo Wraith or 152g Star Mamba.' },
-    { number: 13, par: 3, distance: 296, hint: 'White Veteran Basket (Pin A) · 296 ft Par 3 · Nearly 300-ft drive; Halo Wraith or Star Roadrunner.' },
-    { number: 14, par: 3, distance: 332, hint: 'White Veteran Basket (Pin A) · 332 ft Par 3 · 2nd longest hole on Veteran layout! Halo Destroyer, Halo Wraith, or 152g Star Mamba.' },
-    { number: 15, par: 3, distance: 244, hint: 'White Veteran Basket (Pin A) · 244 ft Par 3 · Mid-length fairway approach; Glow Leopard3 or 176g Glow Mako3.' },
-    { number: 16, par: 3, distance: 234, hint: 'White Veteran Basket (Pin A) · 234 ft Par 3 · Clean straight corridor; 176g Glow Mako3 or Glow Leopard3.' },
-    { number: 17, par: 3, distance: 261, hint: 'White Veteran Basket (Pin Red) · 261 ft Par 3 · Penultimate hole playing to Red pin position; Glow Teebird or Star Roadrunner.' },
-    { number: 18, par: 3, distance: 362, hint: 'White Veteran Basket (Pin B) · 362 ft Par 3 · Longest hole on Veteran layout! Bomb Halo Destroyer, Halo Wraith, or 152g Star Mamba!' }
+    { number: 1, par: 3, distance: 299, hint: 'White Veteran Basket (Pin A) · 299 ft Par 3 · Windy open opener (winter bathrooms locked — use porta-potty!); 152g Star Mamba ~200ft + Halloween Star Sync.' },
+    { number: 2, par: 3, distance: 329, hint: 'White Veteran Basket (Pin A) · 329 ft Par 3 · Open parkland fairway; Star Roadrunner skip + XT Glow Nova approach.' },
+    { number: 3, par: 3, distance: 199, hint: 'White Veteran Basket (Pin A) · 199 ft Par 3 · ★ 12/30 DOUBLE PAR: Shortest hole on Veteran layout! 176g Glow Mako3 or Star Rollo.' },
+    { number: 4, par: 3, distance: 253, hint: 'White Veteran Basket (Pin A) · 253 ft Par 3 · Wooded gap — 176g Glow Mako3 / Star Mirage (watch high putts off top band!).' },
+    { number: 5, par: 3, distance: 277, hint: 'White Veteran Basket (Pin B) · 277 ft Par 3 · Watch deep valley drop & Pin B; Star Rollo + Star Mirage / XT Glow Nova.' },
+    { number: 6, par: 3, distance: 203, hint: 'White Veteran Basket (Pin A) · 203 ft Par 3 · Basket tucked off to the right — Cotton Candy Star Rollo + Proto Glow Aviar.' },
+    { number: 7, par: 3, distance: 252, hint: 'White Veteran Basket (Pin A) · 252 ft Par 3 · ★ 12/30 DOUBLE PAR GEM: Star Rollo downhill turnover ~250ft ("Great throw!") + XT Glow Nova!' },
+    { number: 8, par: 3, distance: 283, hint: 'White Veteran Basket (Pin A) · 283 ft Par 3 · ★ 12/30 JACK PAR: Star Rollo / Prime Burst Escape straight down the middle (watch top-band putts!).' },
+    { number: 9, par: 3, distance: 255, hint: 'White Veteran Basket (Pin A) · 255 ft Par 3 · Basket right around guardian tree — commit smoothly off the tee.' },
+    { number: 10, par: 3, distance: 210, hint: 'White Veteran Basket (Pin A) · 210 ft Par 3 · ★ 12/30 DOUBLE PAR: Cotton Candy Star Rollo ("Rollo all day!") + XT Glow Nova.' },
+    { number: 11, par: 3, distance: 265, hint: 'White Veteran Basket (Pin A) · 265 ft Par 3 · Right-wrapping fairway — Star Rollo turnover + Star Mirage / XT Glow Nova.' },
+    { number: 12, par: 3, distance: 323, hint: 'White Veteran Basket (Pin B) · 323 ft Par 3 · ★ 12/30 MONSTER PAR: Star Rollo clean right-drift past trees + Proto Glow Aviar!' },
+    { number: 13, par: 3, distance: 296, hint: 'White Veteran Basket (Pin A) · 296 ft Par 3 · Another basket tucked right — Star Rollo + XT Glow Nova.' },
+    { number: 14, par: 3, distance: 332, hint: 'White Veteran Basket (Pin A) · 332 ft Par 3 · Basket tucked down in woods (don\'t throw 60ft right of green!); Halo Wraith straight-left.' },
+    { number: 15, par: 3, distance: 244, hint: 'White Veteran Basket (Pin A) · 244 ft Par 3 · ★ 12/30 PAR LOCK: Star Roadrunner ("That was a beaut!") parked right by the pin!' },
+    { number: 16, par: 3, distance: 234, hint: 'White Veteran Basket (Pin A) · 234 ft Par 3 · Tight guardian trees near street — 176g Glow Mako3 + Proto Glow Aviar scramble.' },
+    { number: 17, par: 3, distance: 261, hint: 'White Veteran Basket (Pin Red on Hill!) · 261 ft Par 3 · Plays to the RED basket on the hill (don\'t get tricked by nearby white Down Under basket!).' },
+    { number: 18, par: 3, distance: 362, hint: 'White Veteran Basket (Pin B) · 362 ft Par 3 · Longest hole! Halo Wraith drive + Cotton Candy DX Glow Roc approach (watch walkers near fairway).' }
   ]
 };
 
@@ -11723,6 +11723,528 @@ Hole-by-Hole Recap:
   ]
 };
 
+const ROUND_2026_12_30_ROSEDALE_UPTOP: HistoricalRound = {
+  id: 1798663620000,
+  courseName: 'Rosedale Park DGC — Up Top (Veteran Baskets)',
+  totalHoles: 18,
+  date: '2026-12-30',
+  duration: '01:45:00',
+  par: 54,
+  weather: 'Windy & Busy Park · Warm Enough to Shed Hoodie by H18',
+  windCondition: 'cross_lr',
+  gameMode: 'stroke',
+  notes:
+    '🏆🔥 ROSEDALE UP TOP DEBUT — JACK EDGES JEFFERY BY 1 STROKE (71 / +17 vs 72 / +18)!! On a packed, windy afternoon full of right-turning baskets, Jack rattled off 13 straight holes without a 5 (H3–H15, including 4 Pars on H3, H7, H8 & H10!) with his new Christmas Dynamic Discs Prime Burst set to win by 1! Jeffery rallied with a strong 34 (+7) Back 9 (4 strokes better than his 38 Front 9, after 3 brutal top-band basket hits on H4, H5 & H8!), highlighted by a ~250ft Star Rollo laser on H7, a 323ft Star Rollo + Proto Glow Aviar Par on H12, a Star Roadrunner parked Par on H15, and the sweetest moment of the year on H17 ("Hey, dad, you know, I like you?" / "Yeah, thank you. I like you too.")!',
+  roundTranscript: `Rosedale Park DGC — Up Top (Veteran Baskets · 2026-12-30 · Finished 2:47 PM · 18 Holes · Par 54 · 4,877 ft) — Jack 71 (+17 · F35 / B36 · 4 Pars · WINNER!) vs Jeffery 72 (+18 · F38 / B34 · 5 Pars!).
+First-ever round at iconic Rosedale Park Up Top (Kansas City, KS · Est. 1985), scored via live voice transcript while GitHub Actions was delayed. Busy winter afternoon with groups ahead and behind, winter restrooms locked, and tons of dogleg-right baskets ("A lot of baskets to the right — it's just a Rollo day here!").
+🚀 ROUND HIGHLIGHTS:
+- Jack's Victory Clinic (71 / +17 — 1-Stroke Win!): Led by 3 strokes at the turn (35 vs 38) with back-to-back Pars on H7 & H8 ("Jack's just parring all day!"), went 13 straight holes (H3–H15) without a single 5 using his Christmas Dynamic Discs Prime Burst Escape, Truth & Judge, and held off Jeffery's Back-9 rally!
+- Jeffery's Back-9 Rally (34 / +7 · 5 Total Pars!): Shook off three heartbreaking top-of-basket band hits on H4, H5 & H8 (costing 3–4 strokes!) to card 34 (+7) on the Back 9 — powered by Star Rollo (~250ft laser on H7, H10 Par, and 323ft H12 Par with Proto Glow Aviar!) and Star Roadrunner parked right by the pin on H15!
+- Sweetest Moment of the Year (H17 Red Basket on Hill): Amidst figuring out the tricky Red vs White basket near Down Under, Jack said out of nowhere: "Hey, dad, you know, I like you?" — "Yeah, thank you. I like you too."
+Hole-by-Hole Recap:
+- H1 (299ft, Par 3): Jeffery 4 | Jack 5. Windy opener; 152g Star Mamba ~200ft over halfway + Halloween Star Sync → Bogey 4.
+- H2 (329ft, Par 3): Jeffery 4 | Jack 5. Star Roadrunner skip + XT Glow Nova ("Almost!") → Bogey 4.
+- H3 (199ft, Par 3): Jeffery 3 (★ 1ST PAR!) | Jack 3 (★ 1ST PAR!). Tree bounce + clean Par; Jack recovered from orange Escape tree hit with purple Truth → Double Par 3–3!
+- H4 (253ft, Par 3): Jeffery 5 | Jack 4 (★ JACK WIN!). 176g Glow Mako3 right + Star Mirage + top-band hit #1 → 5 vs Jack 4.
+- H5 (277ft, Par 3): Jeffery 5 | Jack 4 (★ JACK WIN!). Star Rollo + Star Mirage tree hit + top-band hit #2 → 5 vs Jack 4.
+- H6 (203ft, Par 3): Jeffery 4 | Jack 4. Scary Star Rollo right + Proto Glow Aviar near-make → Double 4–4.
+- H7 (252ft, Par 3): Jeffery 3 (★ PAR!) | Jack 3 (★ PAR!). Textbook ~250ft Star Rollo turnover downhill ("Great throw — about 25ft away!") + XT Glow Nova → Double Par 3–3!
+- H8 (283ft, Par 3): Jeffery 5 | Jack 3 (★ JACK BACK-TO-BACK PAR WIN!). Star Rollo loose + top-band hit #3 ("Five again because I hit the top!"); Jack striped dead-center for Par 3!
+- H9 (255ft, Par 3): Jeffery 5 | Jack 4 (★ JACK WIN — LEADS 35 TO 38 AT TURN!). Weak approaches by guardian tree for 5; Jack tapped in 4 w/ Truth & Judge.
+- H10 (210ft, Par 3): Jeffery 3 (★ PAR!) | Jack 3 (★ PAR!). Star Rollo + XT Glow Nova → Double Par 3–3 ("Jack's just parring all day!").
+- H11 (265ft, Par 3): Jeffery 4 | Jack 4. Right-wrapping Star Rollo + Star Mirage + XT Glow Nova → Double 4–4.
+- H12 (323ft, Par 3): Jeffery 3 (★ MONSTER 323 FT PAR!) | Jack 4. Star Rollo missed the trees ("That's what I wanted it to do!") + Proto Glow Aviar → Par 3!
+- H13 (296ft, Par 3): Jeffery 4 | Jack 4. Another right-tucked basket — Star Rollo + XT Glow Nova → Double 4–4.
+- H14 (332ft, Par 3): Jeffery 5 | Jack 4 (★ JACK WIN!). Halo Wraith bombed pin-high 60–70ft right of wooded green ("That's not where the basket is, Jeffery!") → 5 vs Jack 4.
+- H15 (244ft, Par 3): Jeffery 3 (★ PAR!) | Jack 4. Star Roadrunner parked right by the pin ("That was a beaut!") → Par 3!
+- H16 (234ft, Par 3): Jeffery 4 | Jack 4. 176g Glow Mako3 + Proto Glow Aviar tree scramble → 4 (Jack logged 4).
+- H17 (261ft, Par 3 — Red Pin on Hill): Jeffery 4 | Jack 5. Figured out Red Veteran pin on the hill + Jack's "Hey, dad, you know, I like you?" → Jeffery 4 vs Jack 5!
+- H18 (362ft, Par 3 — Longest): Jeffery 4 | Jack 4. Halo Wraith + Cotton Candy DX Glow Roc ("Haven't thrown that one today!") → closing 4–4 ("Fours all around!") — Jack wins 71 (+17) to 72 (+18)!`,
+  players: [
+    { id: 'jeffery', name: 'Jeffery', tag: 'J1', total: 72 },
+    { id: 'jack', name: 'Jack', tag: 'J2', total: 71 }
+  ],
+  holes: [
+    {
+      number: 1,
+      par: 3,
+      distance: 299,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        'Windy 299ft opener: 152g Star Mamba flew ~200ft over halfway + Halloween Star Sync approach → Bogey 4 vs Jack 5!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mamba',
+          discUsed: 'Mamba',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '152g Star Mamba ~200ft into wind + Halloween Star Sync → opening 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mamba' },
+            { shotType: 'approach', discId: 'innova-halloween-sync' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Windy opener w/ Prime Burst Escape for 5'
+        }
+      }
+    },
+    {
+      number: 2,
+      par: 3,
+      distance: 329,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        '329ft H2: Star Roadrunner skip + XT Glow Nova ("Almost!") → Bogey 4 vs Jack 5.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-roadrunner',
+          discUsed: 'Star Roadrunner',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: 'Star Roadrunner skip + XT Glow Nova near-make → Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-roadrunner' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Out in the open fairway w/ Prime Burst Escape for 5'
+        }
+      }
+    },
+    {
+      number: 3,
+      par: 3,
+      distance: 199,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ 1ST DOUBLE PAR AT ROSEDALE! 176g Glow Mako3 friendly tree kick + Nova Par 3; Jack recovered from orange Escape tree hit w/ purple Truth for Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: '★ 176g Glow Mako3 + XT Glow Nova → 1st Par at Rosedale!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: '★ Orange Escape tree kick + sweet purple Prime Burst Truth save → 1st Par 3!'
+        }
+      }
+    },
+    {
+      number: 4,
+      par: 3,
+      distance: 253,
+      scores: { jeffery: 5, jack: 4 },
+      voiceTranscript:
+        '176g Glow Mako3 released wide right (lucky tree kick back in) + Star Mirage + hit top band of basket (#1) → 5; Jack won hole w/ 4!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: '176g Glow Mako3 right + Star Mirage + top-band hit → 5',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'approach', discId: 'innova-star-mirage' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          voiceNote: '★ Outright hole win (4 vs 5) w/ Prime Burst Truth!'
+        }
+      }
+    },
+    {
+      number: 5,
+      par: 3,
+      distance: 277,
+      scores: { jeffery: 5, jack: 4 },
+      voiceTranscript:
+        'Pin B (277ft): Star Rollo + Star Mirage (good flight, clipped tree) + XT Glow Nova hit top band (#2!) → 5 vs Jack 4!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo + Star Mirage tree clip + top-band hit #2 → 5',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-star-mirage' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: '★ Back-to-back hole win (4 vs 5) w/ Prime Burst Escape!'
+        }
+      }
+    },
+    {
+      number: 6,
+      par: 3,
+      distance: 203,
+      scores: { jeffery: 4, jack: 4 },
+      voiceTranscript:
+        'Basket tucked right: Star Rollo scary brush flight (found it!) + Proto Glow Aviar ("Color Glow — thought it was going in!") → Double 4–4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo right + Proto Glow Aviar near-make → Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-proto-glow-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Orange Prime Burst Escape right-turning hole → Bogey 4'
+        }
+      }
+    },
+    {
+      number: 7,
+      par: 3,
+      distance: 252,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ HIGHLIGHT DOUBLE PAR 3–3!! Textbook ~250ft downhill Star Rollo turnover ("Great throw! Went right and faded lightly back left — 25ft away!") + XT Glow Nova Par 3! Jack matched w/ Par 3!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          puttDistanceFeet: 25,
+          voiceNote: '★ ~250ft Star Rollo downhill S-turnover to 25ft + XT Glow Nova → pure Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: '★ Great drive ("Whoa, Jack — good one!") → Double Par 3–3!'
+        }
+      }
+    },
+    {
+      number: 8,
+      par: 3,
+      distance: 283,
+      scores: { jeffery: 5, jack: 3 },
+      voiceTranscript:
+        '★ JACK BACK-TO-BACK PAR 3 WIN (283 FT)! Jack striped dead-center ("You\'re throwing harder — another par!"); Jeffery\'s Star Rollo slipped loose & Nova hit top band (#3!) → 5.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo loose release + 3rd top-band basket hit of Front 9 → 5',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          fairwayHit: true,
+          voiceNote: '★ Dead-center Prime Burst Escape laser → back-to-back Par 3 (2-stroke swing!)'
+        }
+      }
+    },
+    {
+      number: 9,
+      par: 3,
+      distance: 255,
+      scores: { jeffery: 5, jack: 4 },
+      voiceTranscript:
+        'Basket tucked around tree: Jeffery fought soft approaches for 5 (Front 9: 38 / +11); Jack played purple Truth + pink Judge for 4 to take a 3-stroke lead at the turn (35 / +8)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          voiceNote: 'Tree-guarded H9 soft approaches → 5 (Front 9: 38 / +11)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          voiceNote: '★ Purple Truth + pink Judge for 4 → leads 35 (+8) to 38 (+11) at the turn!'
+        }
+      }
+    },
+    {
+      number: 10,
+      par: 3,
+      distance: 210,
+      scores: { jeffery: 3, jack: 3 },
+      voiceTranscript:
+        '★ BACK-9 OPENING DOUBLE PAR 3–3! Cotton Candy Star Rollo ("Rollo all day!") + clean 2-shot tap-in Par 3; Jack stayed scorching ("Jack\'s just parring all day!")!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Star Rollo + XT Glow Nova clean Par 3 to spark 34 (+7) Back-9 rally!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          fairwayHit: true,
+          voiceNote: '★ 4th Par of the round ("Jack\'s just parring all day!")!'
+        }
+      }
+    },
+    {
+      number: 11,
+      par: 3,
+      distance: 265,
+      scores: { jeffery: 4, jack: 4 },
+      voiceTranscript:
+        'Right-wrapping H11: Star Rollo + Star Mirage + XT Glow Nova → Double 4–4 ("All of these wraparound right, this is crazy!").',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo right-wrap + Star Mirage + XT Glow Nova → Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-star-mirage' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          voiceNote: 'Steady Bogey 4 w/ Prime Burst Truth'
+        }
+      }
+    },
+    {
+      number: 12,
+      par: 3,
+      distance: 323,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ MONSTER 323 FT PAR 3!! Cotton Candy Star Rollo drifted right past the trees ("That\'s what I wanted it to do!") + Proto Glow Aviar ("Color Glow") → Par 3 to pull back a stroke!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ 323ft Star Rollo tree-dodging right drift + Proto Glow Aviar → Monster Par 3!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-proto-glow-aviar' },
+            { shotType: 'putt', discId: 'innova-proto-glow-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Clean Bogey 4 on long 323ft Pin B w/ Prime Burst Escape'
+        }
+      }
+    },
+    {
+      number: 13,
+      par: 3,
+      distance: 296,
+      scores: { jeffery: 4, jack: 4 },
+      voiceTranscript:
+        '296ft right-tucked Pin A: Star Rollo + XT Glow Nova ("Good one there, stop!") → Double 4–4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-rollo',
+          discUsed: 'Star Rollo',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: 'Star Rollo + XT Glow Nova stop → Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-rollo' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: 'Steady Bogey 4 on 296ft H13 w/ Prime Burst Escape'
+        }
+      }
+    },
+    {
+      number: 14,
+      par: 3,
+      distance: 332,
+      scores: { jeffery: 5, jack: 4 },
+      voiceTranscript:
+        '332ft wooded pin: Halo Wraith bombed pin-high 60–70ft right ("That\'s not where the basket is, Jeffery!") → 5 vs Jack\'s steady 4!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'cross_lr',
+          voiceNote: 'Halo Wraith bombed pin-high 60–70ft right of wooded green → 5',
+          throws: [{ shotType: 'tee', discId: 'innova-halo-wraith' }]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: '★ Solid Bogey 4 on 332ft H14 (extending streak to 12 straight holes without a 5!)'
+        }
+      }
+    },
+    {
+      number: 15,
+      par: 3,
+      distance: 244,
+      scores: { jeffery: 3, jack: 4 },
+      voiceTranscript:
+        '★ STAR ROADRUNNER PAR 3!! Parked right next to the pin ("Right close to the pin — that was a beaut! Three, Par!") vs Jack 4 (orange Escape + purple Truth)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-sugar-star-roadrunner',
+          discUsed: 'Star Roadrunner',
+          scenarioUsed: 'cross_lr',
+          fairwayHit: true,
+          puttDistance: 'C1',
+          voiceNote: '★ Star Roadrunner parked right by the pin ("That was a beaut!") → 5th Par of round!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-sugar-star-roadrunner' },
+            { shotType: 'putt', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          voiceNote: 'Orange Escape + purple Truth by tree → 4 (13th straight hole w/o a 5!)'
+        }
+      }
+    },
+    {
+      number: 16,
+      par: 3,
+      distance: 234,
+      scores: { jeffery: 4, jack: 4 },
+      voiceTranscript:
+        '234ft tight street-side trees: 176g Glow Mako3 + Proto Glow Aviar ("Color Glow — good throw getting it up here!") → Bogey 4; Jack logged steady 4.',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-mako3',
+          discUsed: 'Mako3',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: '176g Glow Mako3 + Proto Glow Aviar tree scramble → Bogey 4',
+          throws: [
+            { shotType: 'tee', discId: 'innova-mako3' },
+            { shotType: 'approach', discId: 'innova-proto-glow-aviar' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          voiceNote: 'Tree-lined H16 → Bogey 4'
+        }
+      }
+    },
+    {
+      number: 17,
+      par: 3,
+      distance: 261,
+      scores: { jeffery: 4, jack: 5 },
+      voiceTranscript:
+        '261ft Red Pin on the hill (tricky nearby white Down Under basket!): Sweetest moment ("Hey, dad, you know, I like you?" / "I like you too.")! Jeffery closed within 1 stroke (4 vs Jack 5)!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-glow-teebird',
+          discUsed: 'Glow Teebird',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: 'Red pin on hill → Bogey 4 to pull within 1 stroke heading to H18!',
+          throws: [
+            { shotType: 'tee', discId: 'innova-glow-teebird' },
+            { shotType: 'approach', discId: 'innova-xt-glow-nova' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-truth',
+          discUsed: 'Prime Burst Truth',
+          voiceNote: 'Tricky Red pin on hill → 5 ("Hey, dad, you know, I like you?" ❤️)'
+        }
+      }
+    },
+    {
+      number: 18,
+      par: 3,
+      distance: 362,
+      scores: { jeffery: 4, jack: 4 },
+      voiceTranscript:
+        '362ft longest closer: Halo Wraith drive + Cotton Candy DX Glow Roc ("Haven\'t thrown that one today!") → "Fours all around!" Jeffery finishes strong 34 (+7) Back 9 (72 / +18); Jack wins Rosedale Debut 71 (+17)!!',
+      meta: {
+        jeffery: {
+          thrownDiscId: 'innova-halo-wraith',
+          discUsed: 'Halo Wraith',
+          scenarioUsed: 'cross_lr',
+          puttDistance: 'C1',
+          voiceNote: 'Halo Wraith + Cotton Candy DX Glow Roc → Bogey 4 (34 / +7 Back 9 · 72 / +18 Debut!)',
+          throws: [
+            { shotType: 'tee', discId: 'innova-halo-wraith' },
+            { shotType: 'approach', discId: 'innova-sugar-glow-roc' }
+          ]
+        },
+        jack: {
+          thrownDiscId: 'dynamic-escape',
+          discUsed: 'Prime Burst Escape',
+          voiceNote: '🏆 Closing Bogey 4 seals JACK\'S 71 (+17) VICTORY in Rosedale Up Top Debut!!'
+        }
+      }
+    }
+  ]
+};
+
 const ROUND_2026_12_29_BLACK_HOOF_18: HistoricalRound = {
   id: 1798583100257,
   courseName: 'Black Hoof Championship (White to White)',
@@ -15351,8 +15873,9 @@ Switched tee disc from Star Rollo to Cotton Candy Proto Glow Mako3 ("Put back my
 export const INITIAL_USER_EXPORT: AppExportPayload = {
   app: typedV65.app || 'Jeffery & Jack Disc Golf Scorecard',
   version: 'v118',
-  exportDate: '2026-12-29T23:59:00.000Z',
+  exportDate: '2026-12-30T23:59:00.000Z',
   history: [
+    ROUND_2026_12_30_ROSEDALE_UPTOP,
     ROUND_2026_12_29_BLACK_HOOF_18,
     ROUND_2026_12_28_SARKO_2,
     ROUND_2026_12_28_SARKO_1,
@@ -15398,6 +15921,7 @@ export const INITIAL_USER_EXPORT: AppExportPayload = {
     ROUND_2026_10_25_MIZE,
     ...(typedV65.history || []).filter(
       (r) =>
+        r.id !== ROUND_2026_12_30_ROSEDALE_UPTOP.id &&
         r.id !== ROUND_2026_12_29_BLACK_HOOF_18.id &&
         r.id !== ROUND_2026_12_28_SARKO_2.id &&
         r.id !== ROUND_2026_12_28_SARKO_1.id &&
