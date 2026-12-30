@@ -3642,6 +3642,35 @@ const RIVERFEST_LONGS_COURSE: CourseTemplate = {
   ]
 };
 
+const ROSEDALE_UPTOP_VETERAN_COURSE: CourseTemplate = {
+  key: 'rosedale_uptop_veteran',
+  name: 'Rosedale Park DGC — Up Top (Veteran Baskets)',
+  location:
+    'Kansas City, KS (4.2★ UDisc · Est. 1985 · Free · Concrete Tees · All White Veteran Baskets · Par 54 · 4,877 ft)',
+  totalHoles: 18,
+  updatedAt: 1798656000000,
+  holes: [
+    { number: 1, par: 3, distance: 299, hint: 'White Veteran Basket (Pin A) · 299 ft Par 3 · Classic wide-open Up Top opener; Halo Wraith, Star Roadrunner, or 152g Star Mamba.' },
+    { number: 2, par: 3, distance: 329, hint: 'White Veteran Basket (Pin A) · 329 ft Par 3 · Long parkland fairway; Halo Wraith, Halo Destroyer, or 152g Star Mamba.' },
+    { number: 3, par: 3, distance: 199, hint: 'White Veteran Basket (Pin A) · 199 ft Par 3 · Shortest hole on Veteran layout! Prime birdie look — 176g Glow Mako3 or Star Rollo.' },
+    { number: 4, par: 3, distance: 253, hint: 'White Veteran Basket (Pin A) · 253 ft Par 3 · Mid-length parkland shot; Glow Leopard3, Glow Teebird, or Star Roadrunner.' },
+    { number: 5, par: 3, distance: 277, hint: 'White Veteran Basket (Pin B) · 277 ft Par 3 · Watch Pin B white Veteran basket; Star Roadrunner, Glow Teebird, or Hot Pink Archangel.' },
+    { number: 6, par: 3, distance: 203, hint: 'White Veteran Basket (Pin A) · 203 ft Par 3 · 2nd shortest hole & birdie chance; 176g Glow Mako3 or DX Glow Roc.' },
+    { number: 7, par: 3, distance: 252, hint: 'White Veteran Basket (Pin A) · 252 ft Par 3 · Controlled fairway line; Glow Leopard3 or Glow Teebird.' },
+    { number: 8, par: 3, distance: 283, hint: 'White Veteran Basket (Pin A) · 283 ft Par 3 · Open fairway drive; Star Roadrunner or Halo Wraith.' },
+    { number: 9, par: 3, distance: 255, hint: 'White Veteran Basket (Pin A) · 255 ft Par 3 · Front-9 closer near park center; Glow Leopard3 or Champion Eagle.' },
+    { number: 10, par: 3, distance: 210, hint: 'White Veteran Basket (Pin A) · 210 ft Par 3 · Scoring Back-9 opener; 176g Glow Mako3 or Star Rollo.' },
+    { number: 11, par: 3, distance: 265, hint: 'White Veteran Basket (Pin A) · 265 ft Par 3 · Parkland fairway drive; Glow Teebird or Star Roadrunner.' },
+    { number: 12, par: 3, distance: 323, hint: 'White Veteran Basket (Pin B) · 323 ft Par 3 · Longer Pin B white Veteran basket; Halo Wraith or 152g Star Mamba.' },
+    { number: 13, par: 3, distance: 296, hint: 'White Veteran Basket (Pin A) · 296 ft Par 3 · Nearly 300-ft drive; Halo Wraith or Star Roadrunner.' },
+    { number: 14, par: 3, distance: 332, hint: 'White Veteran Basket (Pin A) · 332 ft Par 3 · 2nd longest hole on Veteran layout! Halo Destroyer, Halo Wraith, or 152g Star Mamba.' },
+    { number: 15, par: 3, distance: 244, hint: 'White Veteran Basket (Pin A) · 244 ft Par 3 · Mid-length fairway approach; Glow Leopard3 or 176g Glow Mako3.' },
+    { number: 16, par: 3, distance: 234, hint: 'White Veteran Basket (Pin A) · 234 ft Par 3 · Clean straight corridor; 176g Glow Mako3 or Glow Leopard3.' },
+    { number: 17, par: 3, distance: 261, hint: 'White Veteran Basket (Pin Red) · 261 ft Par 3 · Penultimate hole playing to Red pin position; Glow Teebird or Star Roadrunner.' },
+    { number: 18, par: 3, distance: 362, hint: 'White Veteran Basket (Pin B) · 362 ft Par 3 · Longest hole on Veteran layout! Bomb Halo Destroyer, Halo Wraith, or 152g Star Mamba!' }
+  ]
+};
+
 const JACKS_BACKYARD_COURSE: CourseTemplate = {
   key: 'jacks_backyard',
   name: "Jack's Backyard Course",
@@ -3717,14 +3746,16 @@ export const INITIAL_COURSE_TEMPLATES: CourseTemplate[] = [
         c.key !== 'cedar_ridge_short' &&
         c.key !== 'wyandotte_short' &&
         c.key !== 'riverfest_shorts' &&
-        c.key !== 'riverfest_longs'
+        c.key !== 'riverfest_longs' &&
+        c.key !== 'rosedale_uptop_veteran'
     ),
   HERITAGE_PARK_COURSE,
   BLUE_VALLEY_PRAIRIE_PASS_COURSE,
   CEDAR_RIDGE_SHORT_COURSE,
   WYANDOTTE_SHORT_COURSE,
   RIVERFEST_SHORTS_COURSE,
-  RIVERFEST_LONGS_COURSE
+  RIVERFEST_LONGS_COURSE,
+  ROSEDALE_UPTOP_VETERAN_COURSE
 ];
 
 const ROUND_2026_11_01_BLACK_HOOF: HistoricalRound = {

@@ -161,6 +161,7 @@ export function normalizeCourseSignature(courseName?: string): string {
   if (raw.includes('wyandotte')) return 'wyandotte';
   if (raw === 'riverfest_longs' || (raw.includes('riverfest') && (raw.includes('long') || raw.includes('yellow')))) return 'riverfest_longs';
   if (raw === 'riverfest_shorts' || raw.includes('riverfest')) return 'riverfest_shorts';
+  if (raw === 'rosedale_uptop_veteran' || raw.includes('rosedale')) return 'rosedale_uptop_veteran';
   if (raw === 'lexington_lake_red' || raw.includes('lexington')) return 'lexington_lake_red';
   if (raw.includes('heritage')) return 'heritage_park';
   if (raw.includes('backyard') || raw.includes('bray')) return 'jacks_backyard';

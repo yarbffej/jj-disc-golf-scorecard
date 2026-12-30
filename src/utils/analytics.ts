@@ -503,6 +503,7 @@ export function normalizeCourseKeyForPicks(courseKeyOrName?: string): string {
   if (raw === 'wyandotte' || raw.includes('wyandotte')) return 'wyandotte';
   if (raw === 'riverfest_longs' || (raw.includes('riverfest') && (raw.includes('long') || raw.includes('yellow')))) return 'riverfest_longs';
   if (raw === 'riverfest_shorts' || raw.includes('riverfest')) return 'riverfest_shorts';
+  if (raw === 'rosedale_uptop_veteran' || raw.includes('rosedale')) return 'rosedale_uptop_veteran';
   if (raw === 'heritage_park' || raw.includes('heritage')) return 'heritage_park';
   return raw.replace(/[^a-z0-9]/g, '');
 }
@@ -775,7 +776,26 @@ export const DEFAULT_VERIFIED_HOLE_PICKS: Record<string, string> = {
   'riverfest_longs:15': 'innova-sugar-star-roadrunner',
   'riverfest_longs:16': 'innova-mako3',
   'riverfest_longs:17': 'innova-halo-wraith',
-  'riverfest_longs:18': 'innova-halo-wraith'
+  'riverfest_longs:18': 'innova-halo-wraith',
+  // Rosedale Park DGC — Up Top (Veteran Baskets · 18H · Par 54 · 4,877 ft · Kansas City, KS)
+  'rosedale_uptop_veteran:1': 'innova-halo-wraith',
+  'rosedale_uptop_veteran:2': 'innova-halo-wraith',
+  'rosedale_uptop_veteran:3': 'innova-mako3',
+  'rosedale_uptop_veteran:4': 'innova-glow-leopard3',
+  'rosedale_uptop_veteran:5': 'innova-sugar-star-roadrunner',
+  'rosedale_uptop_veteran:6': 'innova-mako3',
+  'rosedale_uptop_veteran:7': 'innova-glow-leopard3',
+  'rosedale_uptop_veteran:8': 'innova-sugar-star-roadrunner',
+  'rosedale_uptop_veteran:9': 'innova-glow-leopard3',
+  'rosedale_uptop_veteran:10': 'innova-mako3',
+  'rosedale_uptop_veteran:11': 'innova-glow-teebird',
+  'rosedale_uptop_veteran:12': 'innova-halo-wraith',
+  'rosedale_uptop_veteran:13': 'innova-halo-wraith',
+  'rosedale_uptop_veteran:14': 'innova-halo-destroyer',
+  'rosedale_uptop_veteran:15': 'innova-glow-leopard3',
+  'rosedale_uptop_veteran:16': 'innova-mako3',
+  'rosedale_uptop_veteran:17': 'innova-glow-teebird',
+  'rosedale_uptop_veteran:18': 'innova-halo-destroyer'
 };
 
 export type CaddieStabilityFilter = 'hole_match' | 'understable' | 'stable' | 'overstable';
@@ -2465,6 +2485,17 @@ export const COURSE_SATELLITE_LAYOUTS: Record<string, CourseSatelliteLayoutInfo>
     overviewNote:
       'Full 5,006-ft Yellow DISCatcher Pro layout at Riverfest Park in De Soto, KS along the Kansas River (Est. Oct 2025 · 4.4★ UDisc · Concrete tees · Free · Closed Sept 4th). Mix of tight forest (H1–H7), open river carries, marked OB, and a signature 410-ft Hole 14!',
     holeGeometry: {}
+  },
+  rosedale_uptop_veteran: {
+    courseKey: 'rosedale_uptop_veteran',
+    courseName: 'Rosedale Park DGC — Up Top (Veteran Baskets)',
+    imageUrl: './assets/course_maps/udisc_rosedale_uptop.jpg',
+    udiscParRating: 177,
+    difficultyLabel: 'Veteran Baskets (All White) · 18 Holes · Par 54 · 4,877 ft · Kansas City, KS',
+    totalFeet: 4877,
+    overviewNote:
+      'Iconic KC disc golf landmark established in 1985 (4.2★ across 4,997 UDisc ratings · Free · Concrete tees · Restrooms & drinking water · Cart-friendly). Longer, more wide-open parkland layout than Rosedale Down Under, throwing to all 18 white Veteran baskets (199–362 ft, global avg +4 / 58)!',
+    holeGeometry: {}
   }
 };
 
@@ -2510,6 +2541,8 @@ export function getCourseHoleLayoutIntel(
     key = 'riverfest_longs';
   } else if (norm === 'riverfest_shorts' || norm.includes('riverfest')) {
     key = 'riverfest_shorts';
+  } else if (norm === 'rosedale_uptop_veteran' || norm.includes('rosedale')) {
+    key = 'rosedale_uptop_veteran';
   } else if (norm === 'wolfden' || norm.includes('wolf den')) {
     key = 'wolfden';
   } else if (norm === 'heritage_park' || norm.includes('heritage')) {
