@@ -15,6 +15,7 @@ import {
 } from '../data/initialData';
 
 export const VALID_BG_THEMES: readonly BgThemeMode[] = [
+  'earthbound',
   'adventure',
   'midnight',
   'sugar',
@@ -87,7 +88,7 @@ export const LEGACY_STORAGE_KEYS = [
   'jj_disc_golf_v69_master_state'
 ];
 export const VERIFIED_PICKS_STORAGE_KEY = 'jj_disc_golf_verified_hole_picks_v10';
-export const THEME_STORAGE_KEY = 'jj_disc_golf_bg_theme_v4';
+export const THEME_STORAGE_KEY = 'jj_disc_golf_bg_theme_v5';
 export const DOSSIER_STORAGE_KEY = 'jj_disc_golf_latest_dossier_v1';
 export const HD_CARDS_STORAGE_KEY = 'jj_disc_golf_hd_cards_v1';
 export const CLOUD_DEVICE_ID_KEY = 'jj_disc_golf_cloud_device_id';

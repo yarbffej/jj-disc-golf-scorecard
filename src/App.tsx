@@ -284,6 +284,12 @@ export const BG_THEME_OPTIONS: ReadonlyArray<{
   swatch: string;
 }> = [
   {
+    id: 'earthbound',
+    label: '🎮 EarthBound SNES (Onett)',
+    surface: 'light',
+    swatch: 'linear-gradient(135deg, #2B8A7E 0%, #D8F1E5 52%, #F4C44E 100%)'
+  },
+  {
     id: 'sugar',
     label: '🍬 Cotton Candy Neon',
     surface: 'dark',
@@ -413,9 +419,12 @@ export default function App() {
   const [bagOwnerFilter, setBagOwnerFilter] = useState<'jeffery' | 'jack' | 'all'>('jeffery');
   const [soundFxEnabled, setSoundFxEnabled] = useState<boolean>(() => isSoundFxEnabled());
   const [showVibePopover, setShowVibePopover] = useState<boolean>(false);
+  const [showToolsPopover, setShowToolsPopover] = useState<boolean>(false);
   const [vibePopoverPos, setVibePopoverPos] = useState<{ top: number; left: number } | null>(null);
   const vibePopoverRef = useRef<HTMLDivElement | null>(null);
   const vibeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const toolsPopoverRef = useRef<HTMLDivElement | null>(null);
+  const toolsBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const updateVibePopoverPos = useCallback(() => {
     const btn = vibeBtnRef.current;
@@ -460,6 +469,29 @@ export default function App() {
     };
   }, [showVibePopover, updateVibePopoverPos]);
 
+  useEffect(() => {
+    if (!showToolsPopover) return;
+    const handleOutside = (ev: MouseEvent) => {
+      const target = ev.target as Node;
+      if (
+        toolsPopoverRef.current &&
+        !toolsPopoverRef.current.contains(target) &&
+        (!toolsBtnRef.current || !toolsBtnRef.current.contains(target))
+      ) {
+        setShowToolsPopover(false);
+      }
+    };
+    const handleEsc = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setShowToolsPopover(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [showToolsPopover]);
+
   const handleToggleSoundFx = () => {
     const next = !soundFxEnabled;
     setSoundFxEnabled(next);
@@ -478,7 +510,7 @@ export default function App() {
     } catch {
       // Fallback
     }
-    return 'sugar';
+    return 'earthbound';
   });
 
   const [tileStyle, setTileStyle] = useState<TileStyleMode>(() => {
@@ -1863,10 +1895,10 @@ export default function App() {
 
   return (
     <div className={`min-h-screen w-full max-w-[100vw] overflow-x-clip flex flex-col pb-10 transition-colors ${themeClass}`}>
-      {/* Global Sticky Masthead — Permanently Rendered Across Every Tab & Active Live Round */}
-      <header className="sticky top-0 z-40 w-full max-w-[100vw] zine-masthead px-2.5 sm:px-6 py-2 sm:py-3">
-        <div className="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4 min-w-0">
-          {/* Zone 1: Comic Disc-Basket Emblem + Bold Masthead Title */}
+      {/* Global Compact RPG Header — Clean Single-Row Controls Across Every Screen */}
+      <header className="sticky top-0 z-40 w-full max-w-[100vw] zine-masthead px-2.5 sm:px-5 py-2">
+        <div className="max-w-6xl w-full mx-auto flex items-center justify-between gap-2 sm:gap-3 min-w-0">
+          {/* Zone 1: Crisp EarthBound Emblem + Short Brand */}
           <a
             href="#home"
             onClick={(e) => {
@@ -1874,309 +1906,265 @@ export default function App() {
               playChainRattleSfx('tap');
               setActiveTab('home');
             }}
-            className="flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink min-w-0 group"
+            className="flex items-center gap-2 whitespace-nowrap shrink min-w-0 group"
           >
             <span
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center font-display text-xs sm:text-[13px] font-black shrink-0 border-2 border-[#0F172A] shadow-[2.5px_2.5px_0_#0F172A] group-hover:-translate-y-0.5 transition-transform"
+              className="w-8 h-8 rounded-lg flex items-center justify-center font-display text-[11px] font-bold shrink-0 border-2 border-[#1C1A2E] shadow-[2px_2px_0_#1C1A2E] group-hover:-translate-y-0.5 transition-transform"
               style={{
-                backgroundColor: 'var(--dg-pink, #E8357D)',
-                color: '#FFFFFF'
+                backgroundColor: 'var(--dg-pink, #D93848)',
+                color: '#FFFDF4'
               }}
               aria-hidden="true"
             >
-              J&amp;J!
+              J&amp;J
             </span>
-            <div className="min-w-0">
-              <div
-                className="font-display text-xs sm:text-[15px] font-extrabold uppercase tracking-tight leading-none truncate"
-                style={{ color: 'var(--dg-ink, #0F172A)' }}
-              >
-                JEFFERY &amp; JACK DISC GOLF
-              </div>
-              <div
-                className="hidden sm:block font-mono-tabular text-[9.5px] font-bold tracking-wider uppercase mt-0.5 truncate"
-                style={{ color: 'var(--dg-muted, #475569)' }}
-              >
-                FIELD CADDIE &amp; COLLECTOR ZINE // {history.length} ROUNDS
-              </div>
-            </div>
+            <span
+              className="font-display text-xs sm:text-sm font-bold uppercase tracking-tight leading-none truncate"
+              style={{ color: 'var(--dg-ink, #1C1A2E)' }}
+            >
+              J&amp;J DISC GOLF
+            </span>
           </a>
 
-          {/* Zone 2: Chunky Comic Pill Navigation Tabs (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-1.5 text-[11px] font-extrabold">
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setActiveTab('home');
-              }}
-              className={`px-3 py-1.5 rounded-full zine-pill-btn transition-all whitespace-nowrap shrink-0 ${
-                activeTab === 'home'
-                  ? 'bg-[#FACC15] text-slate-950'
-                  : 'vibe-nav-idle'
-              }`}
-            >
-              🏠 1. Home Hub
-            </button>
-
-            {!isReadOnlyShare && (
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  setActiveTab('live');
-                }}
-                className={`px-3 py-1.5 rounded-full zine-pill-btn transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                  activeTab === 'live'
-                    ? 'bg-[#39FF14] text-slate-950'
-                    : hasActiveRound
-                    ? 'bg-[#39FF14] text-slate-950'
-                    : 'vibe-nav-idle'
-                }`}
-              >
-                <ClipboardList className="w-3.5 h-3.5 shrink-0" />
-                <span>
-                  {hasActiveRound
-                    ? `⛳ Live (H#${roundState.currentHoleIndex + 1})`
-                    : '⛳ Last Card'}
-                </span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setActiveTab('atlas');
-              }}
-              className={`px-3 py-1.5 rounded-full zine-pill-btn transition-all whitespace-nowrap shrink-0 ${
-                activeTab === 'atlas'
-                  ? 'bg-[#39FF14] text-slate-950'
-                  : 'vibe-nav-idle'
-              }`}
-            >
-              🗺️ Courses
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setActiveTab('courses');
-              }}
-              className={`px-3 py-1.5 rounded-full zine-pill-btn transition-all whitespace-nowrap shrink-0 ${
-                activeTab === 'courses'
-                  ? 'bg-[#00F0FF] text-slate-950'
-                  : 'vibe-nav-idle'
-              }`}
-            >
-              🃏 Disc Cards
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setActiveTab('history');
-              }}
-              className={`px-3 py-1.5 rounded-full zine-pill-btn transition-all whitespace-nowrap shrink-0 ${
-                activeTab === 'history'
-                  ? 'bg-[#FACC15] text-slate-950'
-                  : 'vibe-nav-idle'
-              }`}
-            >
-              📜 History
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setActiveTab('rivalry');
-              }}
-              className={`px-3 py-1.5 rounded-full zine-pill-btn transition-all whitespace-nowrap shrink-0 ${
-                activeTab === 'rivalry'
-                  ? 'bg-[#FF2E93] text-white'
-                  : 'vibe-nav-idle'
-              }`}
-            >
-              📊 Stats
-            </button>
+          {/* Zone 2: Clean Desktop RPG Command Nav (Single-Word Labels + Active ▶ Cursor) */}
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-1 text-[11px] font-extrabold">
+            {(
+              [
+                { id: 'home', label: 'Home' },
+                ...(!isReadOnlyShare
+                  ? [
+                      {
+                        id: 'live',
+                        label: hasActiveRound ? `Hole ${roundState.currentHoleIndex + 1}` : 'Scorecard'
+                      }
+                    ]
+                  : []),
+                { id: 'atlas', label: 'Courses' },
+                { id: 'courses', label: 'Discs' },
+                { id: 'history', label: 'History' },
+                { id: 'rivalry', label: 'Stats' }
+              ] as Array<{ id: NavTab; label: string }>
+            ).map((item) => {
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => {
+                    playChainRattleSfx('tap');
+                    setActiveTab(item.id);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg zine-pill-btn transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                    isActive
+                      ? 'vibe-pill-active eb-nav-active'
+                      : 'vibe-nav-idle'
+                  }`}
+                >
+                  {isActive && (
+                    <span className="eb-cursor-arrow" aria-hidden="true">
+                      ▶
+                    </span>
+                  )}
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </nav>
 
-          {/* Zone 3: Permanent Global UI Vibe Button + RHBH Shot Finder + Chains SFX + Sync Now + Data */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink min-w-0">
+          {/* Zone 3: Minimal Right Utilities (Flavor Switcher + Sync Status + Collapsible Tools Menu) */}
+          <div className="flex items-center gap-1.5 shrink-0 relative">
             <button
               ref={vibeBtnRef}
               type="button"
               onClick={() => {
                 playChainRattleSfx('tap');
+                setShowToolsPopover(false);
                 if (!showVibePopover) updateVibePopoverPos();
                 setShowVibePopover((open) => !open);
               }}
               aria-expanded={showVibePopover}
               aria-haspopup="dialog"
-              title={`UI Vibe: ${selectedThemeMeta.label} — tap to switch between all 7 palettes`}
-              className={`px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full zine-pill-btn text-[10px] sm:text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition-all shrink-0 ${
+              title={`Theme Flavor: ${selectedThemeMeta.label} — tap to switch`}
+              className={`px-2.5 py-1.5 rounded-lg zine-pill-btn text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1.5 transition-all shrink-0 ${
                 showVibePopover ? 'vibe-pill-active' : 'vibe-nav-idle'
               }`}
             >
               <span
-                className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full border border-white/80 shrink-0"
+                className="w-3 h-3 rounded-full border border-current shrink-0"
                 style={{ background: selectedThemeMeta.swatch }}
               />
-              <Palette className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-              <span className="hidden sm:inline">Vibe</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setShowShotFinderModal(true);
-              }}
-              title="Open RHBH Shot Finder — tell me distance + left/right for instant disc recommendation"
-              className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-full zine-pill-btn text-[10px] sm:text-xs font-extrabold whitespace-nowrap flex items-center gap-1 transition-all bg-[#00F0FF] text-slate-950"
-            >
-              <span>🎯</span>
-              <span>Shot</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleToggleSoundFx}
-              title={
-                soundFxEnabled
-                  ? 'Basket Chain SFX Enabled (Tap to mute)'
-                  : 'Enable playful basket-chain chimes on Birdies & card flips'
-              }
-              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-full zine-pill-btn text-[10px] sm:text-xs font-extrabold whitespace-nowrap flex items-center gap-1 transition-all ${
-                soundFxEnabled
-                  ? 'bg-[#FACC15] text-slate-950'
-                  : 'vibe-nav-idle'
-              }`}
-            >
-              {soundFxEnabled ? (
-                <Volume2 className="w-3.5 h-3.5 shrink-0" />
-              ) : (
-                <VolumeX className="w-3.5 h-3.5 shrink-0" />
-              )}
-              <span className="hidden sm:inline">CHAINS SFX</span>
+              <Palette className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
+              <span>Flavor</span>
             </button>
 
             {isReadOnlyShare ? (
               <span
-                title="Read-only shared view — browse all cards, stats, and courses safely without editing"
-                className="px-2.5 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn bg-[#FACC15] text-slate-950 whitespace-nowrap shrink-0 flex items-center gap-1"
+                title="Read-only shared view"
+                className="px-2.5 py-1.5 text-[11px] font-extrabold rounded-lg zine-pill-btn vibe-pill-active whitespace-nowrap shrink-0 flex items-center gap-1"
               >
-                <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <Eye className="w-3.5 h-3.5 shrink-0" />
                 <span>View Only</span>
               </span>
             ) : (
-              <>
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  void handleCloudSyncNow({ forcePush: true });
+                }}
+                title={
+                  cloudSyncStatus === 'offline'
+                    ? 'Saved safely on this device'
+                    : lastCloudSyncTime
+                    ? `Last synced ${lastCloudSyncTime}. Click to sync now.`
+                    : 'Click to sync now'
+                }
+                className={`px-2.5 py-1.5 text-[11px] font-extrabold rounded-lg zine-pill-btn transition-all whitespace-nowrap shrink-0 flex items-center gap-1 ${
+                  cloudSyncStatus === 'syncing'
+                    ? 'bg-[#38BDF8] text-slate-950'
+                    : cloudSyncStatus === 'offline'
+                    ? 'bg-[#F4C44E] text-slate-950'
+                    : 'bg-[#22C55E] text-slate-950'
+                }`}
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    cloudSyncStatus === 'syncing' ? 'animate-spin' : ''
+                  }`}
+                />
+                <span className="hidden sm:inline">
+                  {cloudSyncStatus === 'syncing'
+                    ? 'Syncing'
+                    : cloudSyncStatus === 'offline'
+                    ? 'Local'
+                    : 'Synced'}
+                </span>
+              </button>
+            )}
+
+            {/* Compact Secondary Tools Popover (Shot Finder, SFX, Data) */}
+            <button
+              ref={toolsBtnRef}
+              type="button"
+              onClick={() => {
+                playChainRattleSfx('tap');
+                setShowVibePopover(false);
+                setShowToolsPopover((open) => !open);
+              }}
+              aria-expanded={showToolsPopover}
+              aria-haspopup="menu"
+              title="Tools: Shot Finder, Sound FX, Data & Backup"
+              className={`px-2.5 py-1.5 rounded-lg zine-pill-btn text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1 shrink-0 ${
+                showToolsPopover ? 'vibe-pill-active' : 'vibe-nav-idle'
+              }`}
+            >
+              <span>Tools</span>
+              <span aria-hidden="true">{showToolsPopover ? '▴' : '▾'}</span>
+            </button>
+
+            {showToolsPopover && (
+              <div
+                ref={toolsPopoverRef}
+                role="menu"
+                aria-label="App Tools"
+                className="hud-vibe-popover absolute right-0 top-[calc(100%+8px)] z-[90] w-52 rounded-xl p-2 space-y-1.5"
+              >
                 <button
                   type="button"
+                  role="menuitem"
                   onClick={() => {
                     playChainRattleSfx('tap');
-                    void handleCloudSyncNow({ forcePush: true });
+                    setShowToolsPopover(false);
+                    setShowShotFinderModal(true);
                   }}
-                  title={
-                    cloudSyncStatus === 'offline'
-                      ? 'Saved safely on this device · Cloud relay blocked/offline (use Data → Copy JSON to transfer)'
-                      : lastCloudSyncTime
-                      ? `Last synced ${lastCloudSyncTime}. Click to Sync Now.`
-                      : 'Click to Sync Now'
-                  }
-                  className={`px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn transition-all whitespace-nowrap shrink min-w-0 flex items-center gap-1 ${
-                    cloudSyncStatus === 'syncing'
-                      ? 'bg-[#00F0FF] text-slate-950'
-                      : cloudSyncStatus === 'offline'
-                      ? 'bg-[#FACC15] text-slate-950'
-                      : 'bg-[#39FF14] text-slate-950'
-                  }`}
+                  className="eb-cmd-btn !min-h-[38px] !py-1.5 !px-2.5 text-xs"
                 >
-                  <RefreshCw
-                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                      cloudSyncStatus === 'syncing' ? 'animate-spin' : ''
-                    }`}
-                  />
-                  <span>
-                    {cloudSyncStatus === 'syncing'
-                      ? 'Syncing'
-                      : cloudSyncStatus === 'offline'
-                      ? 'Saved Local'
-                      : 'Synced'}
+                  <span className="flex items-center gap-1.5">
+                    <span className="eb-cursor-arrow">▶</span>
+                    <span>🎯 Shot Finder</span>
                   </span>
                 </button>
-
                 <button
                   type="button"
-                  onClick={() => {
-                    playChainRattleSfx('tap');
-                    setActiveTab('sync');
-                  }}
-                  className={`px-2 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-extrabold rounded-full zine-pill-btn transition-colors whitespace-nowrap shrink-0 ${
-                    activeTab === 'sync'
-                      ? 'bg-[#FACC15] text-slate-950'
-                      : 'bg-[#FF2E93] text-white'
-                  }`}
+                  role="menuitem"
+                  onClick={handleToggleSoundFx}
+                  className="eb-cmd-btn !min-h-[38px] !py-1.5 !px-2.5 text-xs"
                 >
-                  Data
+                  <span className="flex items-center gap-1.5">
+                    <span className="eb-cursor-arrow">▶</span>
+                    {soundFxEnabled ? (
+                      <Volume2 className="w-3.5 h-3.5 shrink-0" />
+                    ) : (
+                      <VolumeX className="w-3.5 h-3.5 shrink-0" />
+                    )}
+                    <span>Sound FX: {soundFxEnabled ? 'ON' : 'OFF'}</span>
+                  </span>
                 </button>
-              </>
+                {!isReadOnlyShare && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      playChainRattleSfx('tap');
+                      setShowToolsPopover(false);
+                      setActiveTab('sync');
+                    }}
+                    className="eb-cmd-btn !min-h-[38px] !py-1.5 !px-2.5 text-xs"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <span className="eb-cursor-arrow">▶</span>
+                      <span>💾 Data &amp; Roster</span>
+                    </span>
+                  </button>
+                )}
+              </div>
             )}
           </div>
         </div>
 
-        {/* Tablet/Mobile Compact Comic Pill Nav Bar */}
+        {/* Mobile Compact RPG Tab Bar */}
         <nav
           aria-label="Mobile Navigation"
-          className={`lg:hidden mt-2 pt-2 border-t-2 border-slate-900/15 grid ${
+          className={`lg:hidden mt-2 pt-2 border-t-2 border-current/15 grid ${
             isReadOnlyShare ? 'grid-cols-5' : 'grid-cols-6'
           } items-center gap-1 w-full min-w-0`}
         >
           {[
-            { id: 'home', label: 'Home', icon: Home, activeBg: 'bg-[#FACC15] text-slate-950' },
+            { id: 'home', label: 'Home', icon: Home },
             ...(!isReadOnlyShare
               ? [
                   {
                     id: 'live',
-                    label: hasActiveRound
-                      ? `H#${roundState.currentHoleIndex + 1}`
-                      : 'Card',
-                    icon: ClipboardList,
-                    activeBg: 'bg-[#39FF14] text-slate-950'
+                    label: hasActiveRound ? `H#${roundState.currentHoleIndex + 1}` : 'Card',
+                    icon: ClipboardList
                   }
                 ]
               : []),
-            { id: 'atlas', label: 'Courses', icon: MapIcon, activeBg: 'bg-[#39FF14] text-slate-950' },
-            { id: 'courses', label: 'Discs', icon: Compass, activeBg: 'bg-[#00F0FF] text-slate-950' },
-            { id: 'history', label: 'History', icon: History, activeBg: 'bg-[#FACC15] text-slate-950' },
-            { id: 'rivalry', label: 'Stats', icon: BarChart3, activeBg: 'bg-[#FF2E93] text-white' }
+            { id: 'atlas', label: 'Courses', icon: MapIcon },
+            { id: 'courses', label: 'Discs', icon: Compass },
+            { id: 'history', label: 'History', icon: History },
+            { id: 'rivalry', label: 'Stats', icon: BarChart3 }
           ].map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
-            const isHighlightedLive = item.id === 'live' && hasActiveRound && !isActive;
             return (
               <button
                 key={item.id}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => {
                   playChainRattleSfx('tap');
                   setActiveTab(item.id as NavTab);
                 }}
-                className={`py-1.5 px-0.5 min-w-0 rounded-xl border-2 flex flex-col items-center justify-center transition-all ${
+                className={`py-1.5 px-0.5 min-w-0 rounded-lg border-2 flex flex-col items-center justify-center transition-all ${
                   isActive
-                    ? `${item.activeBg} zine-pill-btn font-extrabold`
-                    : isHighlightedLive
-                    ? 'bg-[#39FF14]/30 border-[#39FF14] text-white font-extrabold'
-                    : isDarkVibe
-                    ? 'vibe-nav-idle font-bold'
-                    : 'vibe-nav-idle font-bold shadow-[1.5px_1.5px_0_#0F172A]'
+                    ? 'vibe-pill-active zine-pill-btn font-extrabold'
+                    : 'vibe-nav-idle font-bold'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                <span className="text-[9.5px] sm:text-[10.5px] mt-0.5 truncate max-w-full">
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span className="text-[9.5px] mt-0.5 truncate max-w-full">
                   {item.label}
                 </span>
               </button>
@@ -2202,7 +2190,7 @@ export default function App() {
             <div className="flex items-center gap-1.5 min-w-0">
               <Palette className="w-3.5 h-3.5 shrink-0 text-[#FF2E93]" />
               <span className="font-mono-tabular text-[11px] font-extrabold uppercase tracking-wider truncate">
-                UI Vibe Palette ({BG_THEME_OPTIONS.length})
+                Window Flavor ({BG_THEME_OPTIONS.length})
               </span>
             </div>
             <button
@@ -2256,49 +2244,8 @@ export default function App() {
 
       {/* Main Content Container */}
       <main
-        className={`flex-1 max-w-7xl w-full mx-auto px-3 sm:px-8 ${
-          activeTab === 'home' ? 'pt-0 pb-6' : 'py-4 sm:py-5'
-        } space-y-5 overflow-x-hidden`}
+        className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 overflow-x-hidden"
       >
-        {/* Thin Canvas-Integrated Return Strip (Hidden on Home & Live to prevent stacked utility bars) */}
-        {activeTab !== 'live' && activeTab !== 'home' && (
-          <div className="flex items-center justify-between gap-2 pb-2.5 border-b hud-hairline min-w-0">
-            <span className="font-mono-tabular text-[11px] font-bold tracking-tight truncate opacity-85">
-              {hasActiveRound
-                ? `⚡ LIVE · ${roundState.courseName} (H#${roundState.currentHoleIndex + 1})`
-                : `⛳ LAST · ${(history[0]?.courseName || 'Sar-Ko-Par Trails').replace(' Flying Disc', '')} (${history[0]?.date || ''})`}
-            </span>
-            {isReadOnlyShare ? (
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  setActiveTab(activeTab === 'courses' ? 'history' : 'courses');
-                }}
-                className="px-3 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 bg-[#00F0FF] text-slate-950 zine-pill-btn"
-              >
-                <span>{activeTab === 'courses' ? '📜 Round History' : '🃏 Disc Cards'}</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  setActiveTab('live');
-                }}
-                className="px-3 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 bg-[#39FF14] text-slate-950 zine-pill-btn"
-              >
-                <ClipboardList className="w-3 h-3 shrink-0" />
-                <span>
-                  {hasActiveRound
-                    ? `Scorecard (H#${roundState.currentHoleIndex + 1})`
-                    : 'Scorecard'}
-                </span>
-              </button>
-            )}
-          </div>
-        )}
-
         {activeTab === 'home' && (
           <HomeHubView
             courses={courses}
@@ -2419,38 +2366,20 @@ export default function App() {
         )}
 
         {activeTab === 'history' && (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveTab('atlas')}
-                className="px-4 py-2 rounded-full bg-[#39FF14] text-slate-950 text-xs sm:text-sm font-extrabold zine-pill-btn"
-              >
-                🗺️ Explore Course Layouts &amp; Hole Tee-Signs →
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('rivalry')}
-                className="px-4 py-2 rounded-full bg-[#00F0FF] text-slate-950 text-xs sm:text-sm font-extrabold zine-pill-btn"
-              >
-                📊 Personal &amp; Course Stats →
-              </button>
-            </div>
-            <RoundHistoryView
-              history={history}
-              roster={roster}
-              bag={bag}
-              readOnly={isReadOnlyShare}
-              initialCourseName={focusedHistoryCourse}
-              onOpenCourseAtlas={(courseName) => {
-                setFocusedAtlasCourse(courseName);
-                setActiveTab('atlas');
-              }}
-              onDeleteRound={handleDeleteRound}
-              onReplayCourse={handleReplayHistoricalCourse}
-              onSyncSingleRoundToWebhook={syncRoundToWebhook}
-            />
-          </div>
+          <RoundHistoryView
+            history={history}
+            roster={roster}
+            bag={bag}
+            readOnly={isReadOnlyShare}
+            initialCourseName={focusedHistoryCourse}
+            onOpenCourseAtlas={(courseName) => {
+              setFocusedAtlasCourse(courseName);
+              setActiveTab('atlas');
+            }}
+            onDeleteRound={handleDeleteRound}
+            onReplayCourse={handleReplayHistoricalCourse}
+            onSyncSingleRoundToWebhook={syncRoundToWebhook}
+          />
         )}
 
         {activeTab === 'sync' && !isReadOnlyShare && (

@@ -616,8 +616,15 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
         </div>
       </div>
 
-      {/* DISC PERFORMANCE & USAGE TELEMETRY: FAVORITES, MOST USED, LEAST THROWN & WORST FAVORITES */}
-      <div className="neon-card border-2 border-[#39FF14]/50 rounded-2xl p-4 sm:p-5 space-y-4">
+      {/* COLLAPSED BY DEFAULT: MY DISC STATS (4 FLIPPABLE PANELS + LEADERBOARD) — KEEPS 3:4 DISC CARDS FRONT & CENTER! */}
+      <details className="eb-disclosure">
+        <summary>
+          <span className="eb-summary-label">
+            My Disc Stats · Favorites, Most Used &amp; Toughest ({activeGroupingLabel})
+          </span>
+          <span className="font-mono-tabular text-[11px] opacity-70">4 Panels</span>
+        </summary>
+        <div className="eb-disclosure-body space-y-4">
         <div className="flex flex-col gap-3 border-b border-slate-800 pb-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -926,7 +933,8 @@ export const CoursesAndBagView: React.FC<CoursesAndBagViewProps> = ({
             </div>
           </div>
         )}
-      </div>
+        </div>
+      </details>
 
       {/* FULL-WIDTH 3D COLLECTOR CARDS GROUPED BY DRIVERS -> MIDRANGES -> PUTTERS */}
       <div className="neon-card rounded-2xl p-4 sm:p-5 space-y-6">

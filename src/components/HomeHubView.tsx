@@ -314,157 +314,202 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
     : 'READY';
   const latestJack = latestRound?.players.find((p) => p.id === 'jack');
 
+  const renderOdometer = (val: string) => (
+    <span className="eb-odometer" aria-label={val}>
+      {val.split('').map((ch, i) => (
+        <span key={i} className="eb-odometer-digit text-xl sm:text-2xl">
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+
+  const latestJackRel = latestJack ? latestJack.total - latestPar : 0;
+  const latestJackBirdies = latestRound
+    ? latestRound.holes.filter(
+        (h) => (h.scores.jack || 0) > 0 && h.scores.jack < (h.par || 3)
+      ).length
+    : 0;
+
   return (
-    <div className="space-y-6 sm:space-y-8 min-w-0">
-      {/* 0. FULL-BLEED EDITORIAL SPORTS BROADCAST BANNER (LATEST ROUND / LIVE CARD) */}
-      <section className="hud-hero-banner -mx-3 sm:-mx-8 px-4 sm:px-8 py-5 sm:py-7 space-y-4">
-        {/* Top Angled Broadcast Ribbons */}
-        <div className="relative z-10 flex flex-wrap items-center gap-1.5 min-w-0">
-          <span className="hud-diagonal-ribbon text-[10px] sm:text-[11px]">
-            {hasActiveRound ? '⚡ LIVE BROADCAST' : `★ LOG #${history.length}`}
+    <div className="space-y-4 sm:space-y-5 min-w-0 max-w-4xl mx-auto">
+      {/* 1. EARTHBOUND PARTY STATUS & LATEST ROUND DIALOGUE WINDOW */}
+      <section className="eb-window overflow-hidden">
+        {/* Top Onett RPG Banner Strip */}
+        <div className="eb-window-header-band px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="font-mono-tabular text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider opacity-90">
+              {hasActiveRound ? '⚡ ACTIVE ROUND IN PROGRESS' : `★ LOG #${history.length} · ${latestRound?.date || ''}`}
+            </div>
+            <h1 className="font-display text-base sm:text-xl font-bold uppercase leading-tight truncate mt-0.5 zine-keep-color">
+              ⛳ {heroCourseShort}
+            </h1>
+          </div>
+          <span className="px-2.5 py-1 rounded-md bg-black/25 border border-white/30 font-mono-tabular text-[11px] font-extrabold uppercase whitespace-nowrap">
+            Par {latestPar}
           </span>
-          <span className="hud-diagonal-ribbon-alt text-[10px] sm:text-[11px] max-w-full truncate">
-            ⛳ {heroCourseShort}
-            {latestRound?.date ? ` · ${latestRound.date}` : ''}
-          </span>
-          {!hasActiveRound && latestRound && (
-            <span className="font-mono-tabular text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 opacity-90">
-              {latestBirdies} BIRDIE{latestBirdies === 1 ? '' : 'S'}
-              {latestBogeys === 0 ? ' · BOGEY-FREE' : ''}
-            </span>
-          )}
         </div>
 
-        {/* Oversized Editorial Score Stage + Broadcast Headline */}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-end">
-          {/* Oversized Score Typography */}
-          <div className="md:col-span-4 lg:col-span-3 flex items-baseline gap-3 min-w-0">
-            <span className="hud-giant-score text-[3.4rem] sm:text-[4.6rem] lg:text-[5.25rem] zine-keep-color">
-              {latestScoreDisplay}
-            </span>
-            <div className="space-y-0.5 min-w-0">
-              <div className="font-mono-tabular text-lg sm:text-2xl font-black leading-none zine-keep-color">
-                {latestRelDisplay}
+        <div className="p-4 sm:p-5 space-y-4">
+          {/* Iconic EarthBound Rolling HP-Counter Player Status Cards (Ness & Paula style!) */}
+          <div className={`grid grid-cols-1 ${latestJack || hasActiveRound ? 'sm:grid-cols-2' : ''} gap-3`}>
+            {/* JEFFERY BATTLE CARD */}
+            <div className="eb-battle-card">
+              <div className="eb-battle-header" data-player="jeffery">
+                <span className="text-xs sm:text-sm uppercase">JEFFERY</span>
+                <span className="font-mono-tabular text-[10px] opacity-90">
+                  {hasActiveRound ? `HOLE ${roundState.currentHoleIndex + 1}` : `${latestBirdies} BIRDIE${latestBirdies === 1 ? '' : 'S'}`}
+                </span>
               </div>
-              <div className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-widest opacity-85">
-                {hasActiveRound
-                  ? 'IN PROGRESS'
-                  : latestJack
-                  ? `VS JACK ${latestJack.total}`
-                  : `PAR ${latestPar}`}
+              <div className="eb-checker-trim" aria-hidden="true" />
+              <div className="px-3.5 py-3 flex items-center justify-between gap-2">
+                <div className="space-y-0.5">
+                  <div className="font-mono-tabular text-[10px] font-extrabold uppercase opacity-65">
+                    {hasActiveRound ? 'ACTIVE HOLE' : 'SCORE'}
+                  </div>
+                  <div className="font-mono-tabular text-sm sm:text-base font-extrabold">
+                    {latestRelDisplay}
+                  </div>
+                </div>
+                {renderOdometer(latestScoreDisplay)}
               </div>
             </div>
+
+            {/* JACK BATTLE CARD (Shown when duo round) */}
+            {!hasActiveRound && latestJack && (
+              <div className="eb-battle-card">
+                <div className="eb-battle-header" data-player="jack">
+                  <span className="text-xs sm:text-sm uppercase">JACK</span>
+                  <span className="font-mono-tabular text-[10px] opacity-90">
+                    {latestJackBirdies} BIRDIE{latestJackBirdies === 1 ? '' : 'S'}
+                  </span>
+                </div>
+                <div className="eb-checker-trim" aria-hidden="true" />
+                <div className="px-3.5 py-3 flex items-center justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <div className="font-mono-tabular text-[10px] font-extrabold uppercase opacity-65">
+                      SCORE
+                    </div>
+                    <div className="font-mono-tabular text-sm sm:text-base font-extrabold">
+                      {formatRelativePar(latestJackRel)}
+                    </div>
+                  </div>
+                  {renderOdometer(String(latestJack.total))}
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Editorial Headline + Collapsible Round Recap */}
-          <div className="md:col-span-8 lg:col-span-9 space-y-2 min-w-0">
-            <h1 className="font-display text-xl sm:text-3xl lg:text-[2.1rem] font-black uppercase leading-[1.06] tracking-tight break-words zine-keep-color">
-              {heroHeadline}
-            </h1>
-            <div className="space-y-1.5">
+          {/* Primary 1-Tap Actions: Dead Simple for Anyone */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {readOnly ? (
               <button
                 type="button"
                 onClick={() => {
                   playChainRattleSfx('tap');
-                  setShowHeroRecap((open) => !open);
+                  onNavigateTab('courses', 'jeffery');
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-current/35 bg-black/15 text-[11px] font-mono-tabular font-extrabold uppercase tracking-wider hover:bg-black/25 transition-colors zine-keep-color"
+                className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#38BDF8] text-slate-950 font-display text-xs sm:text-sm font-bold uppercase flex items-center justify-center gap-2 zine-pill-btn"
               >
-                <Sparkles className="w-3 h-3 shrink-0" />
-                <span>{showHeroRecap ? 'Hide Recap ▴' : 'Read Recap ▾'}</span>
+                <Disc className="w-4 h-4 shrink-0" />
+                <span>▶ Browse Disc Cards ({jefferyDiscs.length})</span>
               </button>
-              {showHeroRecap && (
-                <p className="text-xs sm:text-sm font-semibold leading-snug opacity-95 max-w-3xl">
-                  {heroRecapLine}
-                </p>
-              )}
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  setShowStartWizard((v) => !v);
+                }}
+                className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#22C55E] text-slate-950 font-display text-xs sm:text-sm font-bold uppercase flex items-center justify-center gap-2 zine-pill-btn"
+              >
+                <Play className="w-4 h-4 fill-current shrink-0" />
+                <span>{showStartWizard ? 'Close Setup' : 'Start New Round'}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                playChainRattleSfx('tap');
+                if (readOnly) {
+                  onNavigateTab('history');
+                } else {
+                  onResumeLiveRound();
+                }
+              }}
+              className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#F4C44E] text-slate-950 font-display text-xs sm:text-sm font-bold uppercase flex items-center justify-center gap-2 zine-pill-btn"
+            >
+              <span>
+                {readOnly
+                  ? 'Round History'
+                  : hasActiveRound
+                  ? `Resume Hole #${roundState.currentHoleIndex + 1}`
+                  : 'Open Last Scorecard'}
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+          </div>
+
+          {/* Collapsed by Default: Round Story & Course Personal Bests */}
+          <details className="eb-disclosure">
+            <summary>
+              <span className="eb-summary-label">Round Story &amp; Course PBs</span>
+              <span className="font-mono-tabular text-[11px] opacity-70">
+                PB: {sarkoPB.bestTotal ?? '—'}
+              </span>
+            </summary>
+            <div className="eb-disclosure-body space-y-2.5 text-xs sm:text-sm">
+              <div className="flex flex-wrap items-center gap-2 font-mono-tabular text-xs font-bold">
+                <Trophy className="w-3.5 h-3.5 shrink-0 text-[#B45309]" />
+                <span>
+                  {heroCourseShort}: Jeffery Best{' '}
+                  {sarkoPB.bestTotal !== null
+                    ? `${sarkoPB.bestTotal} (${formatRelativePar(sarkoPB.bestRelPar || 0)})`
+                    : '—'}
+                  {jackSarkoPB.bestTotal !== null
+                    ? ` · Jack Best ${jackSarkoPB.bestTotal} (${formatRelativePar(
+                        jackSarkoPB.bestRelPar || 0
+                      )})`
+                    : ''}
+                </span>
+              </div>
+              <p className="leading-relaxed opacity-90">{heroRecapLine}</p>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Hairline Broadcast Ticker (Course PBs + Direct Scorecard Action) */}
-        <div className="relative z-10 pt-3 border-t border-current/25 flex flex-wrap items-center justify-between gap-2.5 min-w-0">
-          <div className="flex items-start sm:items-center gap-2 text-[11px] sm:text-xs font-mono-tabular font-bold min-w-0 leading-snug">
-            <Trophy className="w-3.5 h-3.5 shrink-0 mt-0.5 sm:mt-0" />
-            <span>
-              <strong>{heroCourseShort.toUpperCase()} PBs:</strong> Jeffery{' '}
-              {sarkoPB.bestTotal !== null
-                ? `${sarkoPB.bestTotal} (${formatRelativePar(sarkoPB.bestRelPar || 0)})`
-                : '—'}
-              {jackSarkoPB.bestTotal !== null
-                ? ` · Jack ${jackSarkoPB.bestTotal} (${formatRelativePar(
-                    jackSarkoPB.bestRelPar || 0
-                  )})`
-                : ` · Avg ${sarkoPB.avgTotal ?? '—'}`}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              playChainRattleSfx('tap');
-              if (readOnly) {
-                onNavigateTab('history');
-              } else {
-                onResumeLiveRound();
-              }
-            }}
-            className="px-3.5 py-1.5 rounded-full bg-[#39FF14] text-slate-950 zine-pill-btn text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0"
-          >
-            <span>
-              {readOnly
-                ? 'View Round History'
-                : hasActiveRound
-                ? 'Resume Live Card'
-                : 'Open Full Scorecard'}
-            </span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </details>
         </div>
       </section>
 
-      {/* PRE-ROUND TEE-OFF WIZARD (COURSE + NOTES VOICE RECORDING PROMPT) */}
+      {/* PRE-ROUND TEE-OFF WIZARD (EXPANDS CLEANLY WHEN "START NEW ROUND" IS TAPPED) */}
       {showStartWizard && (
-        <div className="border-y hud-hairline py-5 space-y-5">
+        <div className="eb-window p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between gap-4 border-b hud-hairline pb-3">
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold uppercase">
-              ⛳ New Round Setup
+            <h2 className="font-display text-base sm:text-lg font-bold uppercase">
+              ⛳ Pick Course &amp; Players
             </h2>
             <button
               type="button"
               onClick={() => setShowStartWizard(false)}
-              className="px-3.5 py-1.5 rounded-full zine-pill-btn vibe-nav-idle text-xs font-extrabold"
+              className="px-3 py-1 rounded-lg zine-pill-btn vibe-nav-idle text-xs font-extrabold"
             >
               Close
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* STEP 1: CHOOSE COURSE & PLAYERS (SOLO VS DUO) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="space-y-3 min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#FF2E93] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                  1
-                </span>
-                <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-tight">
-                  Course &amp; Players (Most Played First)
-                </h3>
-              </div>
-
               {/* Solo vs Duo Quick Toggle */}
-              <div className="grid grid-cols-2 gap-2 p-1 rounded-xl border hud-hairline">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     playChainRattleSfx('tap');
                     setSoloMode(false);
                   }}
-                  className={`py-2 px-2.5 rounded-lg text-xs font-extrabold transition-colors ${
+                  className={`py-2 px-2.5 rounded-lg text-xs font-extrabold border-2 transition-colors ${
                     !soloMode
-                      ? 'bg-[#00F0FF] text-slate-950'
-                      : isDarkVibe
-                      ? 'text-slate-300 hover:text-white'
-                      : 'text-slate-600 hover:text-slate-950'
+                      ? 'bg-[#38BDF8] text-slate-950 border-[#1C1A2E]'
+                      : 'vibe-nav-idle'
                   }`}
                 >
                   👥 Jeffery &amp; Jack
@@ -475,19 +520,17 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
                     playChainRattleSfx('tap');
                     setSoloMode(true);
                   }}
-                  className={`py-2 px-2.5 rounded-lg text-xs font-extrabold transition-colors ${
+                  className={`py-2 px-2.5 rounded-lg text-xs font-extrabold border-2 transition-colors ${
                     soloMode
-                      ? 'bg-[#FF2E93] text-white'
-                      : isDarkVibe
-                      ? 'text-slate-300 hover:text-white'
-                      : 'text-slate-600 hover:text-slate-950'
+                      ? 'bg-[#D93848] text-white border-[#1C1A2E]'
+                      : 'vibe-nav-idle'
                   }`}
                 >
-                  👤 Solo (Jeffery Only)
+                  👤 Solo (Jeffery)
                 </button>
               </div>
 
-              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+              <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
                 {sortedCourses.map((c) => {
                   const isChosen = c.key === selectedCourseKey;
                   const dist = c.holes.reduce((s, h) => s + h.distance, 0);
@@ -500,25 +543,23 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
                         playChainRattleSfx('tap');
                         setSelectedCourseKey(c.key);
                       }}
-                      className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between ${
+                      className={`w-full text-left p-2.5 rounded-xl border-2 transition-all flex items-center justify-between ${
                         isChosen
-                          ? 'bg-[#FACC15] text-slate-950 border-[#0F172A]'
-                          : isDarkVibe
-                          ? 'vibe-nav-idle hover:opacity-100'
-                          : 'bg-white/80 text-slate-900 border-slate-900/20 hover:border-[#0F172A]'
+                          ? 'bg-[#F4C44E] text-slate-950 border-[#1C1A2E]'
+                          : 'vibe-nav-idle'
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-bold text-sm">{c.name}</span>
+                          <span className="font-extrabold text-sm">{c.name}</span>
                           {playCount > 0 && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono-tabular font-extrabold bg-emerald-100 text-emerald-900">
-                              {playCount} {playCount === 1 ? 'Round' : 'Rounds'}
+                            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono-tabular font-extrabold bg-emerald-100 text-emerald-900">
+                              {playCount}×
                             </span>
                           )}
                         </div>
-                        <div className="text-xs opacity-80">
-                          {c.location} · {c.totalHoles} Holes ({dist.toLocaleString()} ft)
+                        <div className="text-xs opacity-75 font-mono-tabular">
+                          {c.totalHoles} Holes · {dist.toLocaleString()} ft
                         </div>
                       </div>
                       {isChosen && <CheckCircle2 className="w-5 h-5 shrink-0" />}
@@ -528,114 +569,141 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
               </div>
             </div>
 
-            {/* STEP 2: VOICE RECORDING & IPHONE NOTES APP PROMPT */}
-            <div className="flex flex-col justify-between space-y-4 lg:border-l lg:pl-6 hud-hairline min-w-0">
-              <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#39FF14] text-slate-950 font-bold text-xs flex items-center justify-center shrink-0">
-                    2
-                  </span>
-                  <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-tight">
-                    Start Voice / Notes Recording!
-                  </h3>
+            <div className="flex flex-col justify-between space-y-3 min-w-0">
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+                  <Mic className="w-4 h-4 shrink-0 text-[#D93848]" />
+                  <span>Optional: Start Voice Note</span>
                 </div>
-
-                <div className="py-3 border-y hud-hairline">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#FF2E93]">
-                    <Mic className="w-4 h-4 shrink-0" />
-                    <span>Reminder: Record Your Round Commentary!</span>
-                  </div>
-                </div>
-
                 <button
                   type="button"
                   onClick={handleOpenPhoneNotesShare}
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#39FF14] text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 zine-pill-btn"
+                  className="w-full min-h-[42px] px-4 py-2 rounded-xl vibe-nav-idle font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 zine-pill-btn"
                 >
                   <Share2 className="w-4 h-4 shrink-0" />
                   <span>Share Starter Note</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playChainRattleSfx('tap');
+                    setShowStartWizard(false);
+                    onNavigateTab('atlas', undefined, selectedCourseKey);
+                  }}
+                  className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#38BDF8] text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 zine-pill-btn"
+                >
+                  <MapIcon className="w-4 h-4 shrink-0" />
+                  <span>Preview Map &amp; Holes</span>
+                </button>
               </div>
-            </div>
-          </div>
 
-          <div className="pt-3 border-t hud-hairline flex flex-wrap items-center justify-between gap-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                setShowStartWizard(false);
-                onNavigateTab('atlas', undefined, selectedCourseKey);
-              }}
-              className="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-full bg-[#00F0FF] text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 zine-pill-btn"
-            >
-              <MapIcon className="w-4 h-4 shrink-0" />
-              <span>Preview {chosenCourse.name} Layout</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleConfirmTeeOff}
-              className="w-full sm:w-auto min-h-[48px] px-8 py-2.5 rounded-full bg-[#39FF14] text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 zine-pill-btn"
-            >
-              <Play className="w-5 h-5 fill-current" />
-              <span>Tee Off on Hole #1 Now</span>
-            </button>
+              <button
+                type="button"
+                onClick={handleConfirmTeeOff}
+                className="w-full min-h-[50px] px-6 py-3 rounded-xl bg-[#22C55E] text-slate-950 font-display font-bold uppercase text-sm sm:text-base flex items-center justify-center gap-2 zine-pill-btn"
+              >
+                <Play className="w-5 h-5 fill-current" />
+                <span>Tee Off Hole #1</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      {/* 1. ASYMMETRIC ARCADE HUD COMMAND DECK (HERO CTA LEFT + SLANTED NAV STRIPS RIGHT) */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch min-w-0">
-        {/* LEFT ANCHOR (5 COLS): PROMINENT OPEN-CANVAS HERO CTA */}
-        <div className="lg:col-span-5 hud-hero-cta p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
-          <div className="space-y-2.5 min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-tabular text-[11px] font-extrabold uppercase tracking-widest text-[#39FF14]">
-                {readOnly ? '00 // COLLECTOR SHOWCASE' : '00 // NEXT TEE-OFF'}
-              </span>
-              <span className="font-mono-tabular text-[11px] font-bold opacity-75">
-                {courses.length} COURSES · {history.length} LOGS
-              </span>
-            </div>
+      {/* 2. EARTHBOUND RPG COMMAND MENU (CLEAN 2×2 — ZERO TEXT CLUTTER!) */}
+      <section className="eb-window p-4 sm:p-5 space-y-3" aria-label="Main Menu">
+        <div className="flex items-center justify-between gap-2 pb-1">
+          <h2 className="font-display text-xs sm:text-sm font-bold uppercase tracking-wide">
+            COMMAND MENU
+          </h2>
+          <span className="font-mono-tabular text-[11px] font-bold opacity-70">
+            {courses.length} Courses · {history.length} Rounds
+          </span>
+        </div>
 
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-black uppercase leading-[1.04] tracking-tight">
-              {readOnly ? 'Explore the Bag.' : 'Hit the Chains.'}
-            </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              playChainRattleSfx('tap');
+              onNavigateTab('courses', 'jeffery');
+            }}
+            className="eb-cmd-btn"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <span className="eb-cursor-arrow text-[#D93848]" aria-hidden="true">▶</span>
+              <Disc className="w-4 h-4 shrink-0 text-[#D93848]" />
+              <span className="font-display text-xs sm:text-sm uppercase truncate">Disc Cards</span>
+            </span>
+            <span className="font-mono-tabular text-xs font-extrabold px-2 py-0.5 rounded-md bg-black/10 shrink-0">
+              {jefferyDiscs.length} + {jackDiscs.length}
+            </span>
+          </button>
 
-            <p className="text-xs sm:text-sm opacity-80 leading-relaxed max-w-sm">
-              {readOnly
-                ? 'Read-only showcase of Jeffery & Jack’s 3D disc trading cards, course layouts, round logs, and career rivalry stats.'
-                : 'Pick a course, lock in solo or duo with Jack, and launch live hole-by-hole caddie scoring & voice tracking.'}
-            </p>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              playChainRattleSfx('tap');
+              onNavigateTab('atlas');
+            }}
+            className="eb-cmd-btn"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <span className="eb-cursor-arrow text-[#0E6B94]" aria-hidden="true">▶</span>
+              <MapIcon className="w-4 h-4 shrink-0 text-[#0E6B94]" />
+              <span className="font-display text-xs sm:text-sm uppercase truncate">Courses</span>
+            </span>
+            <span className="font-mono-tabular text-xs font-extrabold px-2 py-0.5 rounded-md bg-black/10 shrink-0">
+              {courses.length}
+            </span>
+          </button>
 
-          <div className="space-y-2.5 pt-2 border-t hud-hairline">
-            {readOnly ? (
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  onNavigateTab('courses', 'jeffery');
-                }}
-                className="w-full min-h-[48px] px-5 py-3 rounded-full bg-[#00F0FF] text-slate-950 font-display font-black uppercase tracking-wide text-sm sm:text-base flex items-center justify-center gap-2 zine-pill-btn"
-              >
-                <Disc className="w-4 h-4 shrink-0" />
-                <span>Browse Disc Cards ({jefferyDiscs.length})</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  setShowStartWizard(true);
-                }}
-                className="w-full min-h-[48px] px-5 py-3 rounded-full bg-[#39FF14] text-slate-950 font-display font-black uppercase tracking-wide text-sm sm:text-base flex items-center justify-center gap-2 zine-pill-btn"
-              >
-                <Play className="w-4 h-4 fill-current shrink-0" />
-                <span>Start New Round</span>
-              </button>
-            )}
+          <button
+            type="button"
+            onClick={() => {
+              playChainRattleSfx('tap');
+              onNavigateTab('history');
+            }}
+            className="eb-cmd-btn"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <span className="eb-cursor-arrow text-[#B45309]" aria-hidden="true">▶</span>
+              <History className="w-4 h-4 shrink-0 text-[#B45309]" />
+              <span className="font-display text-xs sm:text-sm uppercase truncate">History</span>
+            </span>
+            <span className="font-mono-tabular text-xs font-extrabold px-2 py-0.5 rounded-md bg-black/10 shrink-0">
+              {history.length}
+            </span>
+          </button>
 
+          <button
+            type="button"
+            onClick={() => {
+              playChainRattleSfx('tap');
+              onNavigateTab('rivalry');
+            }}
+            className="eb-cmd-btn"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <span className="eb-cursor-arrow text-[#15803D]" aria-hidden="true">▶</span>
+              <BarChart3 className="w-4 h-4 shrink-0 text-[#15803D]" />
+              <span className="font-display text-xs sm:text-sm uppercase truncate">Stats &amp; H2H</span>
+            </span>
+            <span className="font-mono-tabular text-xs font-extrabold px-2 py-0.5 rounded-md bg-black/10 shrink-0">
+              VIEW
+            </span>
+          </button>
+        </div>
+      </section>
+
+      {/* 3. COLLAPSED BY DEFAULT: TOOLS, SHARE LINK & FULL REPORT EXPORT */}
+      <details className="eb-disclosure">
+        <summary>
+          <span className="eb-summary-label">Tools, Share Link &amp; Export Report</span>
+          <span className="font-mono-tabular text-[11px] opacity-65">Tap to open</span>
+        </summary>
+        <div className="eb-disclosure-body space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
             {onOpenShotFinder && (
               <button
                 type="button"
@@ -643,217 +711,21 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
                   playChainRattleSfx('tap');
                   onOpenShotFinder();
                 }}
-                className="w-full py-2 px-3 rounded-full border hud-hairline text-xs font-extrabold flex items-center justify-between gap-2 hover:opacity-100 opacity-90 transition-opacity"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#38BDF8] text-slate-950 font-extrabold text-xs flex items-center gap-1.5 zine-pill-btn"
               >
-                <span className="truncate">🎯 RHBH Shot Finder (Distance + Left / Right)</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#00F0FF]" />
+                <span>🎯 Shot Finder</span>
               </button>
             )}
-          </div>
-        </div>
-
-        {/* RIGHT STACK (7 COLS): 4 SLANTED HIGH-CONTRAST ARCADE NAVIGATION STRIPS */}
-        <div className="lg:col-span-7 flex flex-col justify-between gap-2.5 min-w-0">
-          {/* STRIP 01: DISC CARDS (With Direct Jeffery / Jack Bag Hits) */}
-          <div
-            style={{ '--strip-accent': 'var(--dg-pink, #FF2E93)' } as React.CSSProperties}
-            className="hud-slant-strip pl-6 sm:pl-8 pr-4 sm:pr-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                onNavigateTab('courses', 'jeffery');
-              }}
-              className="flex items-center gap-3 min-w-0 text-left flex-1"
-            >
-              <span className="font-mono-tabular text-xs font-black text-[#FF2E93] shrink-0">
-                01
-              </span>
-              <Disc className="w-4 h-4 text-[#FF2E93] shrink-0" />
-              <div className="min-w-0">
-                <div className="font-display text-sm sm:text-base font-black uppercase tracking-tight leading-tight">
-                  Disc Cards &amp; Bag Armory
-                </div>
-                <div className="font-mono-tabular text-[10.5px] opacity-75 truncate">
-                  3D Collector Cards · Flight Paths · Vault
-                </div>
-              </div>
-            </button>
-
-            <div className="flex items-center gap-2 shrink-0 pl-7 sm:pl-0">
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  onNavigateTab('courses', 'jeffery');
-                }}
-                className="px-3 py-1 rounded-full bg-[#FF2E93] text-white text-[11px] font-mono-tabular font-extrabold whitespace-nowrap"
-              >
-                Jeffery ({jefferyDiscs.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  onNavigateTab('courses', 'jack');
-                }}
-                className="px-3 py-1 rounded-full bg-[#00F0FF] text-slate-950 text-[11px] font-mono-tabular font-extrabold whitespace-nowrap"
-              >
-                Jack ({jackDiscs.length})
-              </button>
-            </div>
-          </div>
-
-          {/* STRIP 02: COURSE LAYOUTS & UDISC MAPS */}
-          <button
-            type="button"
-            onClick={() => {
-              playChainRattleSfx('tap');
-              onNavigateTab('atlas');
-            }}
-            style={{ '--strip-accent': 'var(--dg-cyan, #00F0FF)' } as React.CSSProperties}
-            className="hud-slant-strip pl-6 sm:pl-8 pr-4 sm:pr-6 py-3.5 flex items-center justify-between gap-3 text-left"
-          >
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <span className="font-mono-tabular text-xs font-black text-[#00F0FF] shrink-0">
-                02
-              </span>
-              <MapIcon className="w-4 h-4 text-[#00F0FF] shrink-0" />
-              <div className="min-w-0">
-                <div className="font-display text-sm sm:text-base font-black uppercase tracking-tight leading-tight">
-                  Course Layouts &amp; Maps
-                </div>
-                <div className="font-mono-tabular text-[10.5px] opacity-75 truncate">
-                  UDisc Maps · Tee Signs · Hole Avgs
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="font-mono-tabular text-xs sm:text-sm font-black text-[#00F0FF]">
-                {courses.length}
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#00F0FF]" />
-            </div>
-          </button>
-
-          {/* STRIP 03: ROUND HISTORY & SCORECARDS */}
-          <button
-            type="button"
-            onClick={() => {
-              playChainRattleSfx('tap');
-              onNavigateTab('history');
-            }}
-            style={{ '--strip-accent': 'var(--dg-yellow, #FACC15)' } as React.CSSProperties}
-            className="hud-slant-strip pl-6 sm:pl-8 pr-4 sm:pr-6 py-3.5 flex items-center justify-between gap-3 text-left"
-          >
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <span className="font-mono-tabular text-xs font-black text-[#FACC15] shrink-0">
-                03
-              </span>
-              <History className="w-4 h-4 text-[#FACC15] shrink-0" />
-              <div className="min-w-0">
-                <div className="font-display text-sm sm:text-base font-black uppercase tracking-tight leading-tight">
-                  Round History &amp; Cards
-                </div>
-                <div className="font-mono-tabular text-[10.5px] opacity-75 truncate">
-                  Shot Logs · Voice Notes · Weather
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="font-mono-tabular text-xs sm:text-sm font-black text-[#FACC15]">
-                {history.length}
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#FACC15]" />
-            </div>
-          </button>
-
-          {/* STRIP 04: STATS, RIVALRY & DATA SYNC */}
-          <div
-            style={{ '--strip-accent': 'var(--dg-lime, #39FF14)' } as React.CSSProperties}
-            className="hud-slant-strip pl-6 sm:pl-8 pr-4 sm:pr-6 py-3.5 flex items-center justify-between gap-2.5"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                playChainRattleSfx('tap');
-                onNavigateTab('rivalry');
-              }}
-              className="flex items-center gap-3 min-w-0 text-left flex-1"
-            >
-              <span className="font-mono-tabular text-xs font-black text-[#39FF14] shrink-0">
-                04
-              </span>
-              <BarChart3 className="w-4 h-4 text-[#39FF14] shrink-0" />
-              <div className="min-w-0">
-                <div className="font-display text-sm sm:text-base font-black uppercase tracking-tight leading-tight truncate">
-                  Stats, Trends &amp; H2H Rivalry
-                </div>
-                <div className="font-mono-tabular text-[10.5px] opacity-75 truncate">
-                  Trajectory · Radial Gauges · Skins Leaderboard
-                </div>
-              </div>
-            </button>
-
-            <div className="flex items-center gap-1.5 shrink-0">
-              {!readOnly && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playChainRattleSfx('tap');
-                    onNavigateTab('sync');
-                  }}
-                  title="Data Sync & Backup"
-                  className="px-2.5 py-1 rounded-full border hud-hairline text-[11px] font-mono-tabular font-extrabold flex items-center gap-1 opacity-85 hover:opacity-100"
-                >
-                  <Database className="w-3 h-3 shrink-0" />
-                  <span>Data</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  playChainRattleSfx('tap');
-                  onNavigateTab('rivalry');
-                }}
-                aria-label="Open Stats"
-                className="p-1 text-[#39FF14]"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. CANVAS-INTEGRATED HAIRLINE REPORT EXPORT FOOTER (NO BOXED CARD) */}
-      <footer className="pt-4 border-t hud-hairline space-y-3 min-w-0">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
-            <span className="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-widest text-[#39FF14]">
-              EXPORT DOSSIER //
-            </span>
-            <span className="font-display text-sm font-extrabold uppercase tracking-tight">
-              Full Stats &amp; Round Report
-            </span>
-            <span className="text-[11px] font-mono-tabular opacity-75">
-              {history.length} Rounds · {bag.length} Discs · {courses.length} Courses
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {!readOnly && (
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                title="Copy a safe Read-Only Share Link so friends can view your cards & stats without editing"
-                className="min-h-[34px] px-3 py-1 rounded-full bg-[#FACC15] text-slate-950 font-extrabold text-xs flex items-center gap-1.5 whitespace-nowrap zine-pill-btn"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#F4C44E] text-slate-950 font-extrabold text-xs flex items-center gap-1.5 zine-pill-btn"
               >
                 {shareLinkCopied ? (
                   <>
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                    <span>Share Link Copied!</span>
+                    <span>Copied!</span>
                   </>
                 ) : (
                   <>
@@ -866,12 +738,12 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
             <button
               type="button"
               onClick={handleCopyFullReport}
-              className="min-h-[34px] px-3 py-1 rounded-full bg-[#39FF14] text-slate-950 font-extrabold text-xs flex items-center gap-1.5 whitespace-nowrap zine-pill-btn"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#22C55E] text-slate-950 font-extrabold text-xs flex items-center gap-1.5 zine-pill-btn"
             >
               {reportCopied ? (
                 <>
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>Copied!</span>
+                  <span>Report Copied!</span>
                 </>
               ) : (
                 <>
@@ -880,46 +752,57 @@ Players: ${soloMode ? 'Jeffery (Solo)' : 'Jeffery & Jack'}
                 </>
               )}
             </button>
-
             <button
               type="button"
               onClick={handleDownloadFullReport}
-              className="min-h-[34px] px-3 py-1 rounded-full bg-[#00F0FF] text-slate-950 font-extrabold text-xs flex items-center gap-1.5 whitespace-nowrap zine-pill-btn"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-lg vibe-nav-idle font-extrabold text-xs flex items-center gap-1.5 zine-pill-btn"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span>.TXT</span>
             </button>
-
             <button
               type="button"
               onClick={() => {
                 playChainRattleSfx('tap');
                 setShowReportPreview((v) => !v);
               }}
-              className="min-h-[34px] px-3 py-1 rounded-full border hud-hairline font-extrabold text-xs flex items-center gap-1.5 whitespace-nowrap"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-lg vibe-nav-idle font-extrabold text-xs flex items-center gap-1.5 zine-pill-btn"
             >
               <FileText className="w-3.5 h-3.5 shrink-0" />
               <span>{showReportPreview ? 'Hide Text' : 'View Text'}</span>
             </button>
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={() => {
+                  playChainRattleSfx('tap');
+                  onNavigateTab('sync');
+                }}
+                className="min-h-[38px] px-3.5 py-1.5 rounded-lg vibe-nav-idle font-extrabold text-xs flex items-center gap-1.5 zine-pill-btn"
+              >
+                <Database className="w-3.5 h-3.5 shrink-0" />
+                <span>Data &amp; Backup</span>
+              </button>
+            )}
           </div>
-        </div>
 
-        {showReportPreview && (
-          <div className="space-y-2 pt-2 border-t hud-hairline">
-            <div className="flex items-center justify-between text-xs opacity-80">
-              <span>Full Structured Report ({fullChatGptReport.length.toLocaleString()} characters):</span>
-              <span className="font-bold hidden sm:inline">Click inside box and press Cmd+A / Ctrl+A</span>
+          {showReportPreview && (
+            <div className="space-y-2 pt-2 border-t hud-hairline">
+              <div className="flex items-center justify-between text-xs opacity-80">
+                <span>Full Report ({fullChatGptReport.length.toLocaleString()} chars)</span>
+                <span className="font-bold hidden sm:inline">Click box + Cmd/Ctrl+A</span>
+              </div>
+              <textarea
+                readOnly
+                value={fullChatGptReport}
+                onClick={(e) => (e.target as HTMLTextAreaElement).select()}
+                rows={12}
+                className="w-full rounded-xl bg-white p-3 text-xs font-mono text-slate-900 border-2 border-[#1C1A2E] focus:outline-none"
+              />
             </div>
-            <textarea
-              readOnly
-              value={fullChatGptReport}
-              onClick={(e) => (e.target as HTMLTextAreaElement).select()}
-              rows={14}
-              className="w-full rounded-xl bg-white p-3 text-xs font-mono text-slate-900 focus:outline-none"
-            />
-          </div>
-        )}
-      </footer>
+          )}
+        </div>
+      </details>
     </div>
   );
 };

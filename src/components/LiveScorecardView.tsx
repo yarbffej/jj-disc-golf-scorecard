@@ -757,15 +757,15 @@ Players: ${playersLabel}
           }}
         />
 
-        {/* Full 9-Hole Final Scorecard Table for Last Round */}
-        <div className="neon-card border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <h2 className="text-base sm:text-lg font-extrabold text-white">
-              Final Hole-by-Hole Scorecard · {lastFinalRound.courseName} ({lastFinalRound.date})
-            </h2>
-          </div>
-
-          <div className="overflow-x-auto">
+        {/* Collapsed by Default: Full Hole-by-Hole Scorecard & Disc Notes */}
+        <details className="eb-disclosure">
+          <summary>
+            <span className="eb-summary-label">
+              Hole-by-Hole Discs &amp; Voice Notes ({lastFinalRound.holes.length} Holes)
+            </span>
+            <span className="font-mono-tabular text-[11px] opacity-65">Tap to expand</span>
+          </summary>
+          <div className="eb-disclosure-body overflow-x-auto">
             <table className="w-full text-left border-collapse font-mono-tabular text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-700 text-[#00F0FF] bg-[#080B14]">
@@ -867,7 +867,7 @@ Players: ${playersLabel}
               </tfoot>
             </table>
           </div>
-        </div>
+        </details>
       </div>
     );
   }
@@ -1061,14 +1061,26 @@ Players: ${playersLabel}
               </div>
             </div>
 
-            {/* 1B. BASIC HOLE LAYOUT & FAIRWAY OUTLINE MAP (UDISC-STYLE TEE SIGN) */}
-            <HoleLayoutOutlineWidget
-              courseKey={roundState.courseKey || roundState.courseName}
-              holeNumber={currentHole.number}
-              par={currentHole.par}
-              distanceFeet={currentHole.distance}
-              spec={holeOutlineSpec}
-            />
+            {/* 1B. COLLAPSED BY DEFAULT: HOLE MAP & FAIRWAY SIGN (keeps scoring controls instant at top!) */}
+            <details className="eb-disclosure">
+              <summary>
+                <span className="eb-summary-label">
+                  Hole #{currentHole.number} Map &amp; Fairway Outline
+                </span>
+                <span className="font-mono-tabular text-[11px] opacity-70">
+                  {currentHole.distance} ft · Par {currentHole.par}
+                </span>
+              </summary>
+              <div className="eb-disclosure-body">
+                <HoleLayoutOutlineWidget
+                  courseKey={roundState.courseKey || roundState.courseName}
+                  holeNumber={currentHole.number}
+                  par={currentHole.par}
+                  distanceFeet={currentHole.distance}
+                  spec={holeOutlineSpec}
+                />
+              </div>
+            </details>
 
             {/* 2. PLAYER TOUCH SCORE CONTROLS AT VERY TOP (ZERO SCROLLING REQUIRED) */}
             <div className="space-y-3">
@@ -1244,8 +1256,18 @@ Players: ${playersLabel}
               })}
             </div>
 
-            {/* 2B. "WHAT I THREW LAST TIME ON THIS HOLE" COLLECTOR CARD SPOTLIGHT */}
+            {/* 2B. COLLAPSED BY DEFAULT: "WHAT I THREW LAST TIME ON THIS HOLE" */}
             {lastThrownHoleDisc && jefferyHoleStats && (
+              <details className="eb-disclosure">
+                <summary>
+                  <span className="eb-summary-label">
+                    Last Time on Hole #{currentHole.number}: {lastThrownHoleDisc.name}
+                  </span>
+                  <span className="font-mono-tabular text-[11px] opacity-70">
+                    {jefferyHoleStats.lastScore !== null ? `Score ${jefferyHoleStats.lastScore}` : 'Log'}
+                  </span>
+                </summary>
+                <div className="eb-disclosure-body">
               <div className="rangefinder-keep-dark rounded-2xl border-2 border-[#FACC15]/70 bg-gradient-to-br from-[#141106] via-[#0B0F1A] to-[#080B14] p-3.5 sm:p-4 space-y-2.5 shadow-lg">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -1395,6 +1417,8 @@ Players: ${playersLabel}
                   </div>
                 </div>
               </div>
+                </div>
+              </details>
             )}
 
             {/* 2B. INTERACTIVE RHBH SHOT FINDER (DISTANCE + LEFT / STRAIGHT / RIGHT BACKHAND CADDIE) */}
@@ -1439,9 +1463,16 @@ Players: ${playersLabel}
               )}
             </div>
 
-            {/* 3. TEE-BOX CARD RECOMMENDATIONS BELOW SCORING (FLIPPABLE 3D COLLECTOR CARDS: 1. DRIVER -> 2. MID-RANGE -> 3. PUTTER) */}
+            {/* 3. COLLAPSED BY DEFAULT: CADDIE DISC PICKS & SWING CUES (Top Pick shown on bar!) */}
             {caddieDecision.primary && (
-              <div className="pt-3 border-t border-slate-800 space-y-3">
+              <details className="eb-disclosure">
+                <summary>
+                  <span className="eb-summary-label">
+                    Caddie Picks · Top: {caddieDecision.primary.name}
+                  </span>
+                  <span className="font-mono-tabular text-[11px] opacity-70">3 Cards</span>
+                </summary>
+                <div className="eb-disclosure-body space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Disc
@@ -1949,7 +1980,8 @@ Players: ${playersLabel}
                     );
                   })}
                 </div>
-              </div>
+                </div>
+              </details>
             )}
           </div>
         </div>
@@ -2058,14 +2090,15 @@ Players: ${playersLabel}
             })}
           </div>
 
-          {/* Full Scorecard Grid */}
-          <div className="neon-card border border-slate-800 rounded-2xl p-5">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm sm:text-base font-extrabold text-white">
-                Full Card — <span className="text-[#00F0FF]">{roundState.courseName}</span>
-              </h3>
-              <span className="text-xs text-slate-400">Tap any row to jump</span>
-            </div>
+          {/* Collapsed by Default: Full 9/18-Hole Scorecard Table */}
+          <details className="eb-disclosure">
+            <summary>
+              <span className="eb-summary-label">
+                Full Scorecard Grid ({totalHolesScoredAllPlayers}/{roundState.holes.length} Scored)
+              </span>
+              <span className="font-mono-tabular text-[11px] opacity-70">Tap row to jump</span>
+            </summary>
+            <div className="eb-disclosure-body">
 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse font-mono-tabular text-xs sm:text-sm">
@@ -2182,7 +2215,8 @@ Players: ${playersLabel}
                 </button>
               </div>
             </div>
-          </div>
+            </div>
+          </details>
         </div>
       </div>
     </div>

@@ -355,24 +355,6 @@ export const RoundHistoryView: React.FC<RoundHistoryViewProps> = ({
                       </div>
                     </div>
                   </div>
-
-                  {/* Course Summary & Conditions Preview */}
-                  {(() => {
-                    const summaryPreview = buildCourseSummary(courseName, history, bag);
-                    return (
-                      <div className="p-2.5 rounded-xl bg-[#080B14] border border-slate-800 space-y-1 text-xs">
-                        <div className="font-extrabold text-[#39FF14]">
-                          📋 Course Summary &amp; Conditions Recap
-                        </div>
-                        <p className="text-slate-300 leading-snug line-clamp-2">
-                          {summaryPreview.courseVibe}
-                        </p>
-                        <p className="text-[11px] text-[#FACC15] font-medium line-clamp-1">
-                          🌤️ {summaryPreview.conditionsAndWindRecap}
-                        </p>
-                      </div>
-                    );
-                  })()}
                 </div>
 
                 <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
@@ -490,9 +472,18 @@ export const RoundHistoryView: React.FC<RoundHistoryViewProps> = ({
         </div>
       </div>
 
-      {/* Course Summary, Commentary Takeaways & Conditions/Wind Recap */}
+      {/* Collapsed by Default: Course Summary, Commentary Takeaways & Conditions/Wind Recap */}
       {activeCourseSummary && (
-        <div className="neon-card border-2 border-[#39FF14]/50 rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <details className="eb-disclosure">
+          <summary>
+            <span className="eb-summary-label">
+              Course Dossier, Takeaways &amp; Wind Recap
+            </span>
+            <span className="font-mono-tabular text-[11px] opacity-70">
+              Par {activeCourseSummary.par} · {activeCourseSummary.totalFeet.toLocaleString()} ft
+            </span>
+          </summary>
+          <div className="eb-disclosure-body space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div>
               <span className="text-[11px] font-mono-tabular font-extrabold uppercase text-[#39FF14]">
@@ -574,19 +565,21 @@ export const RoundHistoryView: React.FC<RoundHistoryViewProps> = ({
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </details>
       )}
 
-      {/* Hole-by-Hole Summary Table for This Course */}
+      {/* Collapsed by Default: Hole-by-Hole Summary Ledger for This Course */}
       {filteredRounds.length > 0 && (
-        <div className="neon-card border border-[#00F0FF]/50 rounded-2xl p-4 sm:p-5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-            <h3 className="text-base sm:text-lg font-extrabold text-white">
-              Hole-by-Hole Ledger ({filteredRounds.length}{' '}
+        <details className="eb-disclosure">
+          <summary>
+            <span className="eb-summary-label">
+              All-Time Hole-by-Hole Ledger ({filteredRounds.length}{' '}
               {filteredRounds.length === 1 ? 'Round' : 'Rounds'})
-            </h3>
-          </div>
-
+            </span>
+            <span className="font-mono-tabular text-[11px] opacity-70">Table</span>
+          </summary>
+          <div className="eb-disclosure-body">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs font-mono-tabular">
               <thead>
@@ -681,7 +674,8 @@ export const RoundHistoryView: React.FC<RoundHistoryViewProps> = ({
               </tbody>
             </table>
           </div>
-        </div>
+          </div>
+        </details>
       )}
 
       {/* Expandable Individual Round Cards & Voice Transcripts */}

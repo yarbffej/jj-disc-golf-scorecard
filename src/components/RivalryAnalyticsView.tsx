@@ -2147,18 +2147,20 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
             </div>
           </div>
 
-          {/* Highest-Priority Stroke-Saving Leak Holes Table */}
+          {/* Collapsed by Default: Highest-Priority Stroke-Saving Leak Holes Table */}
           {topLeakHoles.length > 0 && (
-            <div className="neon-card border border-[#FF2E93]/50 rounded-2xl p-5 space-y-3">
-              <div>
-                <h3 className="text-base sm:text-lg font-extrabold text-white">
-                  Highest-ROI Stroke-Saving Holes Across Active Courses ({focusPlayer.name})
-                </h3>
-                <p className="text-xs text-slate-400">
+            <details className="eb-disclosure">
+              <summary>
+                <span className="eb-summary-label">
+                  Stroke-Saving Leak Holes ({topLeakHoles.length} Holes · {focusPlayer.name})
+                </span>
+                <span className="font-mono-tabular text-[11px] opacity-70">Gameplan</span>
+              </summary>
+              <div className="eb-disclosure-body space-y-3">
+                <p className="text-xs opacity-80">
                   Holes with 2+ logged plays where {focusPlayer.name} averages the most strokes over
                   par, paired with the verified disc fix.
                 </p>
-              </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs font-mono-tabular">
@@ -2194,7 +2196,8 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                   </tbody>
                 </table>
               </div>
-            </div>
+              </div>
+            </details>
           )}
         </div>
       )}
@@ -2625,8 +2628,15 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
               </div>
             </div>
 
-            {/* Full All-Discs Leaderboard Table */}
-            <div className="overflow-x-auto pt-2 border-t border-slate-800">
+            {/* Collapsed by Default: Full All-Discs Leaderboard Table */}
+            <details className="eb-disclosure">
+              <summary>
+                <span className="eb-summary-label">
+                  Full All-Discs Performance Table ({discTelemetry.allRows.length} Discs)
+                </span>
+                <span className="font-mono-tabular text-[11px] opacity-70">Leaderboard</span>
+              </summary>
+              <div className="eb-disclosure-body overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs font-mono-tabular">
                 <thead>
                   <tr className="border-b border-slate-700 text-[#00F0FF] bg-[#080B14]">
@@ -2716,11 +2726,19 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                     ))}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </details>
           </div>
 
-          {/* Interactive 9-Disc Adventure Pack & Jack Dynamic Discs Loadout Simulator */}
-          <div className="neon-card border-2 border-[#39FF14]/60 rounded-2xl p-5 space-y-4">
+          {/* Collapsed by Default: Interactive 9-Disc Adventure Pack & Jack Dynamic Discs Loadout Simulator */}
+          <details className="eb-disclosure">
+            <summary>
+              <span className="eb-summary-label">
+                Course Loadout Presets &amp; Jack’s Dynamic Trio
+              </span>
+              <span className="font-mono-tabular text-[11px] opacity-70">Builder</span>
+            </summary>
+            <div className="eb-disclosure-body space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-800">
               <div>
                 <span className="text-[11px] font-mono-tabular uppercase text-[#39FF14] font-extrabold">
@@ -2860,7 +2878,8 @@ export const RivalryAnalyticsView: React.FC<RivalryAnalyticsViewProps> = ({
                 </>
               );
             })()}
-          </div>
+            </div>
+          </details>
 
           {/* 2D Flight Matrix Scatter Plot (Speed Y vs Net Stability X) */}
           <div className="neon-card border border-[#00F0FF]/50 rounded-2xl p-5 space-y-4">
