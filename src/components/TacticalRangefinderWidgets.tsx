@@ -341,7 +341,7 @@ export const LiveRangefinderFlightHud: React.FC<LiveRangefinderFlightHudProps> =
       {/* Main 2-Column Rangefinder Radar & Controls */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
         {/* Left 7 Cols: Animated SVG Bezier Flight Path Over Tactical Yardage Grid */}
-        <div className="rangefinder-keep-dark lg:col-span-7 relative rounded-2xl bg-[#060A08] border border-emerald-500/25 p-3 overflow-hidden shadow-inner">
+        <div className="eb-keep-radar lg:col-span-7 relative rounded-2xl bg-[#060A08] border-2 border-[#1C1A2E] p-3 overflow-hidden shadow-inner">
           {/* Top Radar Readouts */}
           <div className="flex items-center justify-between text-[11px] font-mono-tabular mb-1 px-1">
             <span className="text-amber-400 font-bold">
@@ -1124,7 +1124,7 @@ export const HoleLayoutOutlineWidget: React.FC<HoleLayoutOutlineWidgetProps> = (
 
       {expanded && showSatelliteMap && activeMapUrl && (
         <div className="space-y-2 pt-0.5">
-          <div className="relative rounded-xl overflow-hidden border border-[#00F0FF]/40 bg-[#040B08]">
+          <div className="relative eb-keep-radar rounded-xl overflow-hidden border-2 border-[#1C1A2E] bg-[#040B08]">
             <img
               src={activeMapUrl}
               alt={`Hole ${holeNumber} UDisc satellite map`}
@@ -1158,7 +1158,7 @@ export const HoleLayoutOutlineWidget: React.FC<HoleLayoutOutlineWidgetProps> = (
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center pt-0.5">
           {/* LEFT: Top-Down Tee-Sign Fairway SVG */}
           <div className="sm:col-span-5 flex justify-center">
-            <div className="w-full max-w-[210px] sm:max-w-none rounded-xl border border-emerald-500/30 bg-[#040B08] p-1.5 shadow-inner">
+            <div className="eb-keep-radar w-full max-w-[210px] sm:max-w-none rounded-xl border-2 border-[#1C1A2E] bg-[#040B08] p-1.5 shadow-inner">
               <svg
                 viewBox="0 0 180 200"
                 className="w-full h-[148px] sm:h-[162px] block select-none"

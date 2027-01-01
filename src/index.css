@@ -2,10 +2,18 @@
 
 @layer base {
   /* ==========================================================================
-     VIBE 0 (FLAGSHIP DEFAULT): EARTHBOUND SNES (Onett Mint RPG Flavor)
-     Crisp Double-Bezel SNES Dialogue Windows + Rolling HP Score Counters
+     EARTHBOUND SNES (MOTHER 2) — 5 AUTHENTIC WINDOW FLAVORS
+     1. 🌿 Mint (Onett Default)      — .theme-earthbound
+     2. 🍓 Strawberry (Twoson)       — .theme-eb_strawberry
+     3. 🍌 Banana (Fourside)         — .theme-eb_banana
+     4. 🥜 Peanut (Dusty Dunes)      — .theme-eb_peanut
+     5. ☁️ Plain (Classic SNES)      — .theme-eb_plain
+     Every flavor delivers WCAG-AA+ (>= 4.5:1) dark ink on warm cream surfaces,
+     pixel-checker RPG canvases, and distinct SNES double-bezel window rims!
      ========================================================================== */
+  :root,
   .theme-earthbound {
+    color-scheme: light;
     --dg-font-display: 'Silkscreen', 'Chakra Petch', monospace;
     --font-display: var(--dg-font-display);
     --font-sans: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -13,35 +21,36 @@
     --dg-display-tracking: -0.02em;
     --dg-paper: #D8F1E5;
     --dg-bg-image:
-      linear-gradient(45deg, rgba(43, 138, 126, 0.075) 25%, transparent 25%, transparent 75%, rgba(43, 138, 126, 0.075) 75%),
-      linear-gradient(45deg, rgba(43, 138, 126, 0.075) 25%, transparent 25%, transparent 75%, rgba(43, 138, 126, 0.075) 75%);
+      linear-gradient(45deg, rgba(43, 138, 126, 0.085) 25%, transparent 25%, transparent 75%, rgba(43, 138, 126, 0.085) 75%),
+      linear-gradient(45deg, rgba(43, 138, 126, 0.085) 25%, transparent 25%, transparent 75%, rgba(43, 138, 126, 0.085) 75%);
     --dg-bg-size: 32px 32px;
     --dg-card: #FFFDF4;
     --dg-card-backdrop: none;
-    --dg-card-shadow: inset 0 0 0 3px #FFFDF4, inset 0 0 0 5.5px #38A394, 4px 4px 0px #1C1A2E;
+    --eb-frame-rim: #2F9E8F;
+    --dg-card-shadow: inset 0 0 0 3px #FFFDF4, inset 0 0 0 5.5px var(--eb-frame-rim), 4px 4px 0px #1C1A2E;
     --dg-card-radius: 0.9rem;
-    --dg-well: #F2FAF5;
-    --dg-well-alt: #E2F3EA;
+    --dg-well: #F1FAF5;
+    --dg-well-alt: #E0F2E8;
     --dg-well-border: #2B8A7E;
     --dg-ink: #1C1A2E;
-    --dg-muted: #465466;
+    --dg-muted: #445364;
     --dg-shadow: #1C1A2E;
     --dg-border: #1C1A2E;
     --dg-border-width: 3px;
-    --dg-hero-bg: linear-gradient(135deg, #217A70 0%, #31998A 58%, #E5A93B 100%);
+    --dg-hero-bg: linear-gradient(135deg, #1E756B 0%, #2F9E8F 62%, #E5A93B 100%);
     --dg-hero-ink: #FFFDF4;
     --dg-hero-shadow: inset 0 0 0 3px rgba(255, 253, 244, 0.3), 5px 5px 0px #1C1A2E;
     --dg-hero-circle: #F4C44E;
-    --dg-hero-text-shadow: 2px 2px 0px rgba(28, 26, 46, 0.55);
-    --dg-lime: #22C55E;
+    --dg-hero-text-shadow: 2px 2px 0px rgba(28, 26, 46, 0.45);
+    --dg-lime: #3ED16E;
     --dg-yellow: #F4C44E;
-    --dg-cyan: #38BDF8;
+    --dg-cyan: #59CCF5;
     --dg-pink: #D93848;
-    --dg-orange: #EA7336;
+    --dg-orange: #E56A2E;
     --dg-header-bg: #FFFDF4;
     --dg-header-border: #1C1A2E;
     --dg-header-shadow: 0 3px 0px #1C1A2E;
-    --dg-nav-idle-bg: #F2FAF5;
+    --dg-nav-idle-bg: #F1FAF5;
     --dg-nav-idle-ink: #1C1A2E;
     --dg-nav-idle-border: #1C1A2E;
     --dg-vibe-active-bg: #F4C44E;
@@ -50,393 +59,230 @@
     --dg-btn-shadow-hover: 3.5px 3.5px 0px #1C1A2E;
     --dg-btn-shadow-active: 1px 1px 0px #1C1A2E;
     --dg-sticker-shadow: 2px 2px 0px #1C1A2E;
-    --dg-accent-lime-text: #15803D;
-    --dg-accent-cyan-text: #0E6B94;
-    --dg-accent-yellow-text: #B45309;
-    --dg-accent-pink-text: #C81E4B;
-    --eb-frame-rim: #38A394;
+    --dg-accent-lime-text: #146C34;
+    --dg-accent-cyan-text: #0B5D84;
+    --dg-accent-yellow-text: #9A4A06;
+    --dg-accent-pink-text: #B81D46;
     --eb-ness-red: #D93848;
     --eb-paula-blue: #2570C4;
     --eb-gold: #F4C44E;
-    --eb-mint: #38A394;
+    --eb-mint: #2F9E8F;
   }
 
-  /* ==========================================================================
-     VIBE 1 (DAYLIGHT): SUNBURST COMIC ZINE (High-Contrast Outdoor Pop-Art)
-     ========================================================================== */
-  :root,
-  .theme-turf {
-    --dg-font-display: 'Barlow Condensed', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* FLAVOR 2: 🍓 STRAWBERRY (Twoson Berry Cream RPG Flavor) */
+  .theme-eb_strawberry {
+    color-scheme: light;
+    --dg-font-display: 'Silkscreen', 'Chakra Petch', monospace;
     --font-display: var(--dg-font-display);
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    --dg-display-tracking: 0.01em;
-    --dg-paper: #FFFBE6;
-    --dg-bg-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.6px, transparent 1.6px);
-    --dg-bg-size: 16px 16px;
-    --dg-card: #FFFFFF;
+    --dg-display-tracking: -0.02em;
+    --dg-paper: #FADEE7;
+    --dg-bg-image:
+      linear-gradient(45deg, rgba(198, 59, 108, 0.09) 25%, transparent 25%, transparent 75%, rgba(198, 59, 108, 0.09) 75%),
+      linear-gradient(45deg, rgba(198, 59, 108, 0.09) 25%, transparent 25%, transparent 75%, rgba(198, 59, 108, 0.09) 75%);
+    --dg-bg-size: 32px 32px;
+    --dg-card: #FFFBF8;
     --dg-card-backdrop: none;
-    --dg-card-shadow: 5px 5px 0px #0F172A;
-    --dg-card-radius: 1rem;
-    --dg-well: #FEFDF5;
-    --dg-well-alt: #F8FAFC;
-    --dg-well-border: #0F172A;
-    --dg-ink: #0F172A;
-    --dg-muted: #475569;
-    --dg-shadow: #0F172A;
-    --dg-border: #0F172A;
-    --dg-border-width: 2.5px;
-    --dg-hero-bg: linear-gradient(135deg, #FFE600 0%, #FFD000 100%);
-    --dg-hero-ink: #0F172A;
-    --dg-hero-shadow: 6px 6px 0px #0F172A;
-    --dg-hero-circle: #FF4D94;
-    --dg-hero-text-shadow: none;
-    --dg-lime: #82ED1F;
-    --dg-yellow: #FFE600;
-    --dg-cyan: #3CE6FF;
-    --dg-pink: #E8357D;
-    --dg-orange: #FF6B2C;
-    --dg-header-bg: #FFFDF2;
-    --dg-header-border: #0F172A;
-    --dg-header-shadow: 0 3px 0 rgba(15, 23, 42, 0.12);
-    --dg-nav-idle-bg: #FFFFFF;
-    --dg-nav-idle-ink: #0F172A;
-    --dg-nav-idle-border: #0F172A;
-    --dg-vibe-active-bg: #FFE600;
-    --dg-vibe-active-ink: #0F172A;
-    --dg-btn-shadow: 3px 3px 0px #0F172A;
-    --dg-btn-shadow-hover: 4px 4px 0px #0F172A;
-    --dg-btn-shadow-active: 1px 1px 0px #0F172A;
-    --dg-sticker-shadow: 2.5px 2.5px 0px #0F172A;
-    --dg-accent-lime-text: #15803D;
-    --dg-accent-cyan-text: #0369A1;
-    --dg-accent-yellow-text: #B45309;
-    --dg-accent-pink-text: #C81E68;
-  }
-
-  /* ==========================================================================
-     VIBE 2 (DAYLIGHT): EMERALD FAIRWAY PRO (Mowed Turf + Augusta Pine & Gold)
-     ========================================================================== */
-  .theme-adventure {
-    --dg-font-display: 'Barlow Condensed', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: var(--dg-font-display);
-    --dg-display-tracking: 0.01em;
-    --dg-paper: #D8F3E2;
-    --dg-bg-image: repeating-linear-gradient(
-      -45deg,
-      rgba(6, 78, 59, 0.055) 0px,
-      rgba(6, 78, 59, 0.055) 26px,
-      transparent 26px,
-      transparent 52px
-    );
-    --dg-bg-size: 74px 74px;
-    --dg-card: #F8FFFA;
-    --dg-card-backdrop: none;
-    --dg-card-shadow: 5px 5px 0px #064E3B;
-    --dg-card-radius: 1.1rem;
-    --dg-well: #ECFDF5;
-    --dg-well-alt: #D1FAE5;
-    --dg-well-border: #065F46;
-    --dg-ink: #052E22;
-    --dg-muted: #1E5A46;
-    --dg-shadow: #064E3B;
-    --dg-border: #064E3B;
-    --dg-border-width: 2.5px;
-    --dg-hero-bg: linear-gradient(135deg, #064E3B 0%, #047857 58%, #10B981 100%);
-    --dg-hero-ink: #FFFFFF;
-    --dg-hero-shadow: 6px 6px 0px #022C22;
-    --dg-hero-circle: #FACC15;
-    --dg-hero-text-shadow: 0 2px 10px rgba(2, 44, 34, 0.45);
-    --dg-lime: #34D399;
-    --dg-yellow: #FACC15;
-    --dg-cyan: #22D3EE;
-    --dg-pink: #E11D48;
-    --dg-orange: #EA580C;
-    --dg-header-bg: #ECFDF5;
-    --dg-header-border: #064E3B;
-    --dg-header-shadow: 0 3px 0 rgba(6, 78, 59, 0.18);
-    --dg-nav-idle-bg: #FFFFFF;
-    --dg-nav-idle-ink: #064E3B;
-    --dg-nav-idle-border: #064E3B;
-    --dg-vibe-active-bg: #065F46;
-    --dg-vibe-active-ink: #FACC15;
-    --dg-btn-shadow: 3px 3px 0px #064E3B;
-    --dg-btn-shadow-hover: 4px 4px 0px #064E3B;
-    --dg-btn-shadow-active: 1px 1px 0px #064E3B;
-    --dg-sticker-shadow: 2.5px 2.5px 0px #064E3B;
-    --dg-accent-lime-text: #047857;
-    --dg-accent-cyan-text: #0E7490;
-    --dg-accent-yellow-text: #B45309;
-    --dg-accent-pink-text: #BE123C;
-  }
-
-  /* ==========================================================================
-     VIBE 3 (NEON DARK): COTTON CANDY NEON (Hot Pink + Aqua Holo Glass)
-     Built to match the 17-Disc Cotton Candy + Halloween Sync + Pink Archangel Bag!
-     ========================================================================== */
-  .theme-sugar {
-    --dg-font-display: 'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: var(--dg-font-display);
-    --dg-display-tracking: 0.015em;
-    --dg-paper: #0F051D;
-    --dg-bg-image:
-      radial-gradient(circle at 12% 10%, rgba(255, 46, 147, 0.28) 0%, transparent 42%),
-      radial-gradient(circle at 88% 18%, rgba(0, 240, 255, 0.24) 0%, transparent 40%),
-      radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.22) 0%, transparent 48%),
-      radial-gradient(rgba(255, 119, 200, 0.2) 1.3px, transparent 1.3px);
-    --dg-bg-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
-    --dg-card: rgba(27, 11, 48, 0.90);
-    --dg-card-backdrop: blur(14px);
-    --dg-card-shadow: 0 0 24px rgba(255, 46, 147, 0.26), 0 0 42px rgba(0, 240, 255, 0.12), 4px 4px 0px #FF2E93;
-    --dg-card-radius: 1.15rem;
-    --dg-well: rgba(16, 6, 30, 0.92);
-    --dg-well-alt: rgba(38, 16, 66, 0.92);
-    --dg-well-border: rgba(255, 46, 147, 0.48);
-    --dg-ink: #FDF4FF;
-    --dg-muted: #E9D5FF;
-    --dg-shadow: #FF2E93;
-    --dg-border: #FF4DA6;
-    --dg-border-width: 2px;
-    --dg-hero-bg: linear-gradient(135deg, #FF1F8F 0%, #9333EA 52%, #06B6D4 100%);
-    --dg-hero-ink: #FFFFFF;
-    --dg-hero-shadow: 0 0 32px rgba(255, 46, 147, 0.45), 5px 5px 0px #00F0FF;
-    --dg-hero-circle: linear-gradient(135deg, #00F0FF 0%, #FFE600 100%);
-    --dg-hero-text-shadow: 0 2px 14px rgba(15, 5, 29, 0.55);
-    --dg-lime: #CCFF00;
-    --dg-yellow: #FFE600;
-    --dg-cyan: #00F0FF;
-    --dg-pink: #FF2E93;
-    --dg-orange: #FF6EC7;
-    --dg-header-bg: rgba(18, 6, 34, 0.90);
-    --dg-header-border: #FF2E93;
-    --dg-header-shadow: 0 4px 22px rgba(255, 46, 147, 0.28);
-    --dg-nav-idle-bg: rgba(42, 17, 72, 0.9);
-    --dg-nav-idle-ink: #FDF4FF;
-    --dg-nav-idle-border: rgba(255, 77, 166, 0.6);
-    --dg-vibe-active-bg: linear-gradient(135deg, #FF2E93 0%, #00F0FF 100%);
-    --dg-vibe-active-ink: #0F051D;
-    --dg-btn-shadow: 0 0 14px rgba(255, 46, 147, 0.35), 2.5px 2.5px 0px #00F0FF;
-    --dg-btn-shadow-hover: 0 0 20px rgba(0, 240, 255, 0.48), 3.5px 3.5px 0px #00F0FF;
-    --dg-btn-shadow-active: 0 0 8px rgba(255, 46, 147, 0.4), 1px 1px 0px #00F0FF;
-    --dg-sticker-shadow: 0 0 10px rgba(255, 46, 147, 0.35), 2px 2px 0px #0F051D;
-    --dg-accent-lime-text: #D9FF3B;
-    --dg-accent-cyan-text: #38F6FF;
-    --dg-accent-yellow-text: #FFE94A;
-    --dg-accent-pink-text: #FF62B5;
-  }
-
-  /* ==========================================================================
-     VIBE 4 (NEON DARK): GLOW-DISC NIGHT (UV Phosphor Blacklight + Toxic Lime)
-     ========================================================================== */
-  .theme-midnight {
-    --dg-font-display: 'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: var(--dg-font-display);
-    --dg-display-tracking: 0.015em;
-    --dg-paper: #060A14;
-    --dg-bg-image:
-      radial-gradient(circle at 18% 8%, rgba(57, 255, 20, 0.16) 0%, transparent 40%),
-      radial-gradient(circle at 86% 85%, rgba(99, 102, 241, 0.2) 0%, transparent 45%),
-      radial-gradient(rgba(57, 255, 20, 0.22) 1.5px, transparent 1.5px);
-    --dg-bg-size: 100% 100%, 100% 100%, 18px 18px;
-    --dg-card: rgba(14, 22, 40, 0.94);
-    --dg-card-backdrop: blur(10px);
-    --dg-card-shadow: 0 0 22px rgba(57, 255, 20, 0.22), 5px 5px 0px #39FF14;
-    --dg-card-radius: 1rem;
-    --dg-well: #09101F;
-    --dg-well-alt: #13203A;
-    --dg-well-border: rgba(57, 255, 20, 0.42);
-    --dg-ink: #F8FAFC;
-    --dg-muted: #CBD5E1;
-    --dg-shadow: #39FF14;
-    --dg-border: #39FF14;
-    --dg-border-width: 2.5px;
-    --dg-hero-bg: linear-gradient(135deg, #1E1B4B 0%, #0F172A 62%, #064E3B 100%);
-    --dg-hero-ink: #F8FAFC;
-    --dg-hero-shadow: 0 0 28px rgba(57, 255, 20, 0.35), 6px 6px 0px #39FF14;
-    --dg-hero-circle: #39FF14;
-    --dg-hero-text-shadow: 0 0 18px rgba(57, 255, 20, 0.35);
-    --dg-lime: #39FF14;
-    --dg-yellow: #FACC15;
-    --dg-cyan: #22D3EE;
-    --dg-pink: #EC4899;
-    --dg-orange: #FF6B2C;
-    --dg-header-bg: rgba(9, 14, 28, 0.92);
-    --dg-header-border: #39FF14;
-    --dg-header-shadow: 0 4px 20px rgba(57, 255, 20, 0.2);
-    --dg-nav-idle-bg: #121D34;
-    --dg-nav-idle-ink: #F1F5F9;
-    --dg-nav-idle-border: rgba(57, 255, 20, 0.55);
-    --dg-vibe-active-bg: #39FF14;
-    --dg-vibe-active-ink: #050914;
-    --dg-btn-shadow: 0 0 12px rgba(57, 255, 20, 0.3), 2.5px 2.5px 0px #39FF14;
-    --dg-btn-shadow-hover: 0 0 18px rgba(57, 255, 20, 0.45), 3.5px 3.5px 0px #39FF14;
-    --dg-btn-shadow-active: 1px 1px 0px #39FF14;
-    --dg-sticker-shadow: 2px 2px 0px #39FF14;
-    --dg-accent-lime-text: #4DFF2B;
-    --dg-accent-cyan-text: #22D3EE;
-    --dg-accent-yellow-text: #FDE047;
-    --dg-accent-pink-text: #F472B6;
-  }
-
-  /* ==========================================================================
-     VIBE 5 (NEON DARK): OUTRUN ARCADE 80s (Synthwave Laser Grid + Solar Sunset)
-     ========================================================================== */
-  .theme-sunset {
-    --dg-font-display: 'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: var(--dg-font-display);
-    --dg-display-tracking: 0.015em;
-    --dg-paper: #13061D;
-    --dg-bg-image:
-      linear-gradient(180deg, rgba(255, 107, 44, 0.20) 0%, rgba(255, 46, 147, 0.10) 28%, transparent 58%),
-      linear-gradient(rgba(255, 46, 147, 0.16) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 107, 44, 0.15) 1px, transparent 1px);
-    --dg-bg-size: 100% 100%, 28px 28px, 28px 28px;
-    --dg-card: rgba(29, 12, 44, 0.92);
-    --dg-card-backdrop: blur(12px);
-    --dg-card-shadow: 0 0 24px rgba(255, 107, 44, 0.25), 4px 4px 0px #FF2E93;
+    --eb-frame-rim: #D94E7A;
+    --dg-card-shadow: inset 0 0 0 3px #FFFBF8, inset 0 0 0 5.5px var(--eb-frame-rim), 4px 4px 0px #2D1426;
     --dg-card-radius: 0.9rem;
-    --dg-well: rgba(18, 7, 30, 0.94);
-    --dg-well-alt: rgba(42, 16, 58, 0.92);
-    --dg-well-border: rgba(255, 107, 44, 0.5);
-    --dg-ink: #FFF7ED;
-    --dg-muted: #FED7AA;
-    --dg-shadow: #FF2E93;
-    --dg-border: #FF7A2F;
-    --dg-border-width: 2px;
-    --dg-hero-bg: linear-gradient(135deg, #D91A7A 0%, #FF5E1A 56%, #FACC15 100%);
-    --dg-hero-ink: #FFFFFF;
-    --dg-hero-shadow: 0 0 34px rgba(255, 94, 26, 0.45), 5px 5px 0px #FACC15;
-    --dg-hero-circle: linear-gradient(180deg, #FFE600 0%, #FF4D00 100%);
-    --dg-hero-text-shadow: 0 2px 12px rgba(19, 6, 29, 0.55);
-    --dg-lime: #FACC15;
-    --dg-yellow: #FFE600;
-    --dg-cyan: #22D3EE;
-    --dg-pink: #FF2E93;
-    --dg-orange: #FF6B2C;
-    --dg-header-bg: rgba(22, 8, 34, 0.92);
-    --dg-header-border: #FF6B2C;
-    --dg-header-shadow: 0 4px 22px rgba(255, 107, 44, 0.28);
-    --dg-nav-idle-bg: #26103A;
-    --dg-nav-idle-ink: #FFF7ED;
-    --dg-nav-idle-border: rgba(255, 122, 47, 0.6);
-    --dg-vibe-active-bg: linear-gradient(135deg, #FF6B2C 0%, #FACC15 100%);
-    --dg-vibe-active-ink: #13061D;
-    --dg-btn-shadow: 0 0 14px rgba(255, 107, 44, 0.35), 2.5px 2.5px 0px #FF2E93;
-    --dg-btn-shadow-hover: 0 0 22px rgba(255, 46, 147, 0.5), 3.5px 3.5px 0px #FACC15;
-    --dg-btn-shadow-active: 1px 1px 0px #FF2E93;
-    --dg-sticker-shadow: 2px 2px 0px #FF2E93;
-    --dg-accent-lime-text: #FDE047;
-    --dg-accent-cyan-text: #38F6FF;
-    --dg-accent-yellow-text: #FDBA74;
-    --dg-accent-pink-text: #FF62B5;
+    --dg-well: #FFF1F6;
+    --dg-well-alt: #FBE0EA;
+    --dg-well-border: #C4456F;
+    --dg-ink: #2D1426;
+    --dg-muted: #644058;
+    --dg-shadow: #2D1426;
+    --dg-border: #2D1426;
+    --dg-border-width: 3px;
+    --dg-hero-bg: linear-gradient(135deg, #B92B5D 0%, #DC4B7C 58%, #F4A642 100%);
+    --dg-hero-ink: #FFFDF8;
+    --dg-hero-shadow: inset 0 0 0 3px rgba(255, 251, 248, 0.3), 5px 5px 0px #2D1426;
+    --dg-hero-circle: #FFD166;
+    --dg-hero-text-shadow: 2px 2px 0px rgba(45, 20, 38, 0.45);
+    --dg-lime: #44D17A;
+    --dg-yellow: #FFD166;
+    --dg-cyan: #5CC8F2;
+    --dg-pink: #C92A5B;
+    --dg-orange: #E56A2E;
+    --dg-header-bg: #FFFBF8;
+    --dg-header-border: #2D1426;
+    --dg-header-shadow: 0 3px 0px #2D1426;
+    --dg-nav-idle-bg: #FFF1F6;
+    --dg-nav-idle-ink: #2D1426;
+    --dg-nav-idle-border: #2D1426;
+    --dg-vibe-active-bg: #FFD166;
+    --dg-vibe-active-ink: #2D1426;
+    --dg-btn-shadow: 2.5px 2.5px 0px #2D1426;
+    --dg-btn-shadow-hover: 3.5px 3.5px 0px #2D1426;
+    --dg-btn-shadow-active: 1px 1px 0px #2D1426;
+    --dg-sticker-shadow: 2px 2px 0px #2D1426;
+    --dg-accent-lime-text: #15703A;
+    --dg-accent-cyan-text: #0D5D87;
+    --dg-accent-yellow-text: #9E4704;
+    --dg-accent-pink-text: #AE194E;
   }
 
-  /* ==========================================================================
-     VIBE 6 (NEON DARK): CYBER RANGEFINDER HUD (Stealth Obsidian + Plasma Cyan)
-     Sharp Laser-Precision Tactical Telemetry (Zero Comic Offset — Pure Glow!)
-     ========================================================================== */
-  .theme-glow {
-    --dg-font-display: 'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* FLAVOR 3: 🍌 BANANA (Fourside Goldenrod RPG Flavor) */
+  .theme-eb_banana {
+    color-scheme: light;
+    --dg-font-display: 'Silkscreen', 'Chakra Petch', monospace;
     --font-display: var(--dg-font-display);
-    --dg-display-tracking: 0.02em;
-    --dg-paper: #020A0E;
+    --font-sans: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --dg-display-tracking: -0.02em;
+    --dg-paper: #FCF0B8;
     --dg-bg-image:
-      radial-gradient(circle at 82% 8%, rgba(0, 240, 255, 0.18) 0%, transparent 42%),
-      radial-gradient(circle at 12% 85%, rgba(204, 255, 0, 0.12) 0%, transparent 42%),
-      linear-gradient(rgba(0, 240, 255, 0.085) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 240, 255, 0.085) 1px, transparent 1px);
-    --dg-bg-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px;
-    --dg-card: rgba(5, 22, 31, 0.92);
-    --dg-card-backdrop: blur(14px);
-    --dg-card-shadow: 0 0 24px rgba(0, 240, 255, 0.22), inset 0 1px 0 rgba(0, 240, 255, 0.35);
-    --dg-card-radius: 0.65rem;
-    --dg-well: rgba(3, 14, 21, 0.96);
-    --dg-well-alt: rgba(8, 33, 46, 0.94);
-    --dg-well-border: rgba(0, 240, 255, 0.42);
-    --dg-ink: #ECFEFF;
-    --dg-muted: #A5F3FC;
-    --dg-shadow: #00F0FF;
-    --dg-border: #00E5FF;
-    --dg-border-width: 1.5px;
-    --dg-hero-bg: linear-gradient(135deg, #041E2B 0%, #0A4D68 58%, #0E7490 100%);
-    --dg-hero-ink: #ECFEFF;
-    --dg-hero-shadow: 0 0 32px rgba(0, 240, 255, 0.36), inset 0 1px 0 rgba(204, 255, 0, 0.5);
-    --dg-hero-circle: linear-gradient(135deg, #CCFF00 0%, #00F0FF 100%);
-    --dg-hero-text-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
-    --dg-lime: #CCFF00;
-    --dg-yellow: #FDE047;
-    --dg-cyan: #00F0FF;
-    --dg-pink: #F43F5E;
-    --dg-orange: #FF5722;
-    --dg-header-bg: rgba(3, 14, 21, 0.92);
-    --dg-header-border: #00F0FF;
-    --dg-header-shadow: 0 4px 24px rgba(0, 240, 255, 0.22);
-    --dg-nav-idle-bg: rgba(7, 29, 41, 0.95);
-    --dg-nav-idle-ink: #CFFAFE;
-    --dg-nav-idle-border: rgba(0, 240, 255, 0.45);
-    --dg-vibe-active-bg: #00F0FF;
-    --dg-vibe-active-ink: #020A0E;
-    --dg-btn-shadow: 0 0 16px rgba(0, 240, 255, 0.34);
-    --dg-btn-shadow-hover: 0 0 24px rgba(204, 255, 0, 0.48);
-    --dg-btn-shadow-active: 0 0 8px rgba(0, 240, 255, 0.4);
-    --dg-sticker-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-    --dg-accent-lime-text: #CCFF00;
-    --dg-accent-cyan-text: #00F0FF;
-    --dg-accent-yellow-text: #FDE047;
-    --dg-accent-pink-text: #FB7185;
+      linear-gradient(45deg, rgba(194, 128, 12, 0.095) 25%, transparent 25%, transparent 75%, rgba(194, 128, 12, 0.095) 75%),
+      linear-gradient(45deg, rgba(194, 128, 12, 0.095) 25%, transparent 25%, transparent 75%, rgba(194, 128, 12, 0.095) 75%);
+    --dg-bg-size: 32px 32px;
+    --dg-card: #FFFDF5;
+    --dg-card-backdrop: none;
+    --eb-frame-rim: #D99B16;
+    --dg-card-shadow: inset 0 0 0 3px #FFFDF5, inset 0 0 0 5.5px var(--eb-frame-rim), 4px 4px 0px #261C0E;
+    --dg-card-radius: 0.9rem;
+    --dg-well: #FEF9E2;
+    --dg-well-alt: #FAF0C5;
+    --dg-well-border: #BD830E;
+    --dg-ink: #261C0E;
+    --dg-muted: #5E4D34;
+    --dg-shadow: #261C0E;
+    --dg-border: #261C0E;
+    --dg-border-width: 3px;
+    --dg-hero-bg: linear-gradient(135deg, #B86B0A 0%, #D99212 58%, #2E8B7D 100%);
+    --dg-hero-ink: #FFFDF5;
+    --dg-hero-shadow: inset 0 0 0 3px rgba(255, 253, 245, 0.3), 5px 5px 0px #261C0E;
+    --dg-hero-circle: #F7C948;
+    --dg-hero-text-shadow: 2px 2px 0px rgba(38, 28, 14, 0.45);
+    --dg-lime: #44CF72;
+    --dg-yellow: #F7C948;
+    --dg-cyan: #57C4EE;
+    --dg-pink: #D4364A;
+    --dg-orange: #DF6626;
+    --dg-header-bg: #FFFDF5;
+    --dg-header-border: #261C0E;
+    --dg-header-shadow: 0 3px 0px #261C0E;
+    --dg-nav-idle-bg: #FEF9E2;
+    --dg-nav-idle-ink: #261C0E;
+    --dg-nav-idle-border: #261C0E;
+    --dg-vibe-active-bg: #F7C948;
+    --dg-vibe-active-ink: #261C0E;
+    --dg-btn-shadow: 2.5px 2.5px 0px #261C0E;
+    --dg-btn-shadow-hover: 3.5px 3.5px 0px #261C0E;
+    --dg-btn-shadow-active: 1px 1px 0px #261C0E;
+    --dg-sticker-shadow: 2px 2px 0px #261C0E;
+    --dg-accent-lime-text: #146C34;
+    --dg-accent-cyan-text: #0B5C85;
+    --dg-accent-yellow-text: #924505;
+    --dg-accent-pink-text: #B91C47;
   }
 
-  /* ==========================================================================
-     VIBE 7 (NEON DARK): COBALT PRO TOUR (Night Stadium Broadcast Glass)
-     ========================================================================== */
-  .theme-championship {
-    --dg-font-display: 'Barlow Condensed', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* FLAVOR 4: 🥜 PEANUT (Dusty Dunes Warm Caramel RPG Flavor) */
+  .theme-eb_peanut {
+    color-scheme: light;
+    --dg-font-display: 'Silkscreen', 'Chakra Petch', monospace;
     --font-display: var(--dg-font-display);
-    --dg-display-tracking: 0.015em;
-    --dg-paper: #050C22;
+    --font-sans: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --dg-display-tracking: -0.02em;
+    --dg-paper: #F0DEC6;
     --dg-bg-image:
-      radial-gradient(ellipse at 20% 0%, rgba(37, 99, 235, 0.35) 0%, transparent 48%),
-      radial-gradient(ellipse at 85% 5%, rgba(14, 165, 233, 0.28) 0%, transparent 45%),
-      radial-gradient(circle at 50% 95%, rgba(250, 204, 21, 0.12) 0%, transparent 45%);
-    --dg-bg-size: 100% 100%, 100% 100%, 100% 100%;
-    --dg-card: rgba(11, 23, 54, 0.90);
-    --dg-card-backdrop: blur(14px);
-    --dg-card-shadow: 0 12px 30px rgba(2, 6, 23, 0.55), 0 0 22px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    --dg-card-radius: 1rem;
-    --dg-well: rgba(7, 15, 38, 0.94);
-    --dg-well-alt: rgba(18, 36, 80, 0.92);
-    --dg-well-border: rgba(56, 189, 248, 0.42);
-    --dg-ink: #F0F9FF;
-    --dg-muted: #BAE6FD;
-    --dg-shadow: #0EA5E9;
-    --dg-border: #38BDF8;
-    --dg-border-width: 1.75px;
-    --dg-hero-bg: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 48%, #0284C7 100%);
-    --dg-hero-ink: #FFFFFF;
-    --dg-hero-shadow: 0 12px 32px rgba(2, 132, 199, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    --dg-hero-circle: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
-    --dg-hero-text-shadow: 0 2px 14px rgba(5, 12, 34, 0.5);
-    --dg-lime: #34D399;
-    --dg-yellow: #FACC15;
-    --dg-cyan: #38BDF8;
-    --dg-pink: #F43F5E;
-    --dg-orange: #FB923C;
-    --dg-header-bg: rgba(7, 15, 38, 0.92);
-    --dg-header-border: #38BDF8;
-    --dg-header-shadow: 0 4px 24px rgba(14, 165, 233, 0.24);
-    --dg-nav-idle-bg: rgba(16, 33, 74, 0.94);
-    --dg-nav-idle-ink: #E0F2FE;
-    --dg-nav-idle-border: rgba(56, 189, 248, 0.48);
-    --dg-vibe-active-bg: linear-gradient(135deg, #38BDF8 0%, #FACC15 100%);
-    --dg-vibe-active-ink: #050C22;
-    --dg-btn-shadow: 0 6px 16px rgba(2, 132, 199, 0.34);
-    --dg-btn-shadow-hover: 0 8px 22px rgba(56, 189, 248, 0.45);
-    --dg-btn-shadow-active: 0 2px 8px rgba(2, 132, 199, 0.4);
-    --dg-sticker-shadow: 0 4px 12px rgba(2, 6, 23, 0.45);
-    --dg-accent-lime-text: #4ADE80;
-    --dg-accent-cyan-text: #38BDF8;
-    --dg-accent-yellow-text: #FDE047;
-    --dg-accent-pink-text: #FB7185;
+      linear-gradient(45deg, rgba(156, 94, 42, 0.095) 25%, transparent 25%, transparent 75%, rgba(156, 94, 42, 0.095) 75%),
+      linear-gradient(45deg, rgba(156, 94, 42, 0.095) 25%, transparent 25%, transparent 75%, rgba(156, 94, 42, 0.095) 75%);
+    --dg-bg-size: 32px 32px;
+    --dg-card: #FFFBF2;
+    --dg-card-backdrop: none;
+    --eb-frame-rim: #B97236;
+    --dg-card-shadow: inset 0 0 0 3px #FFFBF2, inset 0 0 0 5.5px var(--eb-frame-rim), 4px 4px 0px #2B1B10;
+    --dg-card-radius: 0.9rem;
+    --dg-well: #FAF2E4;
+    --dg-well-alt: #F2E4CC;
+    --dg-well-border: #A4622B;
+    --dg-ink: #2B1B10;
+    --dg-muted: #624A38;
+    --dg-shadow: #2B1B10;
+    --dg-border: #2B1B10;
+    --dg-border-width: 3px;
+    --dg-hero-bg: linear-gradient(135deg, #8B4A1B 0%, #B86C31 58%, #E5A93B 100%);
+    --dg-hero-ink: #FFFBF2;
+    --dg-hero-shadow: inset 0 0 0 3px rgba(255, 251, 242, 0.3), 5px 5px 0px #2B1B10;
+    --dg-hero-circle: #F2B866;
+    --dg-hero-text-shadow: 2px 2px 0px rgba(43, 27, 16, 0.45);
+    --dg-lime: #44C970;
+    --dg-yellow: #F2B866;
+    --dg-cyan: #57BFE8;
+    --dg-pink: #C9324B;
+    --dg-orange: #D96226;
+    --dg-header-bg: #FFFBF2;
+    --dg-header-border: #2B1B10;
+    --dg-header-shadow: 0 3px 0px #2B1B10;
+    --dg-nav-idle-bg: #FAF2E4;
+    --dg-nav-idle-ink: #2B1B10;
+    --dg-nav-idle-border: #2B1B10;
+    --dg-vibe-active-bg: #F2B866;
+    --dg-vibe-active-ink: #2B1B10;
+    --dg-btn-shadow: 2.5px 2.5px 0px #2B1B10;
+    --dg-btn-shadow-hover: 3.5px 3.5px 0px #2B1B10;
+    --dg-btn-shadow-active: 1px 1px 0px #2B1B10;
+    --dg-sticker-shadow: 2px 2px 0px #2B1B10;
+    --dg-accent-lime-text: #146C34;
+    --dg-accent-cyan-text: #0B5C85;
+    --dg-accent-yellow-text: #8F4204;
+    --dg-accent-pink-text: #B31D46;
+  }
+
+  /* FLAVOR 5: ☁️ PLAIN (Classic Mother 2 SNES Cobalt-Sky Flavor) */
+  .theme-eb_plain {
+    color-scheme: light;
+    --dg-font-display: 'Silkscreen', 'Chakra Petch', monospace;
+    --font-display: var(--dg-font-display);
+    --font-sans: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --dg-display-tracking: -0.02em;
+    --dg-paper: #DCE7FA;
+    --dg-bg-image:
+      linear-gradient(45deg, rgba(49, 92, 184, 0.085) 25%, transparent 25%, transparent 75%, rgba(49, 92, 184, 0.085) 75%),
+      linear-gradient(45deg, rgba(49, 92, 184, 0.085) 25%, transparent 25%, transparent 75%, rgba(49, 92, 184, 0.085) 75%);
+    --dg-bg-size: 32px 32px;
+    --dg-card: #FCFDFE;
+    --dg-card-backdrop: none;
+    --eb-frame-rim: #3B6FD4;
+    --dg-card-shadow: inset 0 0 0 3px #FCFDFE, inset 0 0 0 5.5px var(--eb-frame-rim), 4px 4px 0px #141D36;
+    --dg-card-radius: 0.9rem;
+    --dg-well: #F0F5FE;
+    --dg-well-alt: #E1ECFD;
+    --dg-well-border: #3262BF;
+    --dg-ink: #141D36;
+    --dg-muted: #475573;
+    --dg-shadow: #141D36;
+    --dg-border: #141D36;
+    --dg-border-width: 3px;
+    --dg-hero-bg: linear-gradient(135deg, #24489E 0%, #3B6FD4 60%, #E05365 100%);
+    --dg-hero-ink: #FCFDFE;
+    --dg-hero-shadow: inset 0 0 0 3px rgba(252, 253, 254, 0.3), 5px 5px 0px #141D36;
+    --dg-hero-circle: #F4C44E;
+    --dg-hero-text-shadow: 2px 2px 0px rgba(20, 29, 54, 0.45);
+    --dg-lime: #3ED16E;
+    --dg-yellow: #F4C44E;
+    --dg-cyan: #59C4F5;
+    --dg-pink: #D93848;
+    --dg-orange: #E56A2E;
+    --dg-header-bg: #FCFDFE;
+    --dg-header-border: #141D36;
+    --dg-header-shadow: 0 3px 0px #141D36;
+    --dg-nav-idle-bg: #F0F5FE;
+    --dg-nav-idle-ink: #141D36;
+    --dg-nav-idle-border: #141D36;
+    --dg-vibe-active-bg: #F4C44E;
+    --dg-vibe-active-ink: #141D36;
+    --dg-btn-shadow: 2.5px 2.5px 0px #141D36;
+    --dg-btn-shadow-hover: 3.5px 3.5px 0px #141D36;
+    --dg-btn-shadow-active: 1px 1px 0px #141D36;
+    --dg-sticker-shadow: 2px 2px 0px #141D36;
+    --dg-accent-lime-text: #146C34;
+    --dg-accent-cyan-text: #0B5B8A;
+    --dg-accent-yellow-text: #964705;
+    --dg-accent-pink-text: #BE1E49;
   }
 
   html, body, #root {
@@ -518,27 +364,20 @@
 }
 
 /* ============================================================================
-   1. FULL-APP ATMOSPHERIC VIBE CANVAS (PATTERN + AMBIENT NEON LAYERS)
+   1. FULL-APP EARTHBOUND PIXEL-CHECKER CANVAS (ALL 5 SNES FLAVORS)
    ============================================================================ */
+.eb-theme,
 .theme-earthbound,
-.theme-turf,
-.theme-adventure,
-.theme-midnight,
-.theme-glow,
-.theme-sunset,
-.theme-synthwave,
-.theme-sugar,
-.theme-championship,
-.theme-white {
+.theme-eb_strawberry,
+.theme-eb_banana,
+.theme-eb_peanut,
+.theme-eb_plain {
   background-color: var(--dg-paper) !important;
   background-image: var(--dg-bg-image) !important;
-  background-size: var(--dg-bg-size, 18px 18px) !important;
+  background-size: var(--dg-bg-size, 32px 32px) !important;
+  background-position: 0 0, 16px 16px !important;
   background-attachment: fixed;
   color: var(--dg-ink) !important;
-}
-
-.theme-earthbound {
-  background-position: 0 0, 16px 16px !important;
 }
 
 /* ============================================================================
@@ -643,119 +482,284 @@
 }
 
 /* ============================================================================
-   4A. DAYLIGHT VIBE SURFACE CONVERSIONS (.vibe-light: Sunburst & Emerald)
+   4A. EARTHBOUND LIGHT SURFACE & CONTRAST ENGINE (.vibe-light)
+   Eliminates ALL stray black/dark tiles & neon-on-cream contrast issues across
+   every screen while strictly preserving:
+   - .collector-3d-front (3:4 Disc Cards Gallery Lockout)
+   - .eb-odometer (SNES HP rolling score counter drums)
+   - .eb-keep-radar (compact SVG RHBH radar & green fairway diagrams)
+   - .eb-window-header-band & .eb-battle-header (rich RPG title banners)
    ============================================================================ */
-.vibe-light > main .bg-\[\#080B14\]:not(.rangefinder-keep-dark):not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#080B14\]\/60:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#080B14\]\/50:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#090D0B\]\/85:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#090D0B\]\/90:not(.rangefinder-keep-dark *) {
-  background-color: var(--dg-well, #FEFDF5) !important;
-  border-color: var(--dg-well-border, #0F172A) !important;
-  color: var(--dg-ink, #0F172A) !important;
-}
 
+/* Flatten nested cards/wells so inner panels never stack heavy 6px double bezels */
+.vibe-light > main .neon-card .neon-card,
+.vibe-light > main .eb-window .neon-card,
+.vibe-light > main .neon-card .eb-window,
+.vibe-light > main details.eb-disclosure .neon-card,
 .vibe-light > main .rangefinder-keep-dark {
-  border: 2.5px solid var(--dg-border, #0F172A) !important;
-  box-shadow: var(--dg-card-shadow, 4px 4px 0px #0F172A) !important;
+  background: var(--dg-well, #F1FAF5) !important;
+  color: var(--dg-ink, #1C1A2E) !important;
+  border: 2px solid color-mix(in srgb, var(--eb-frame-rim, #2F9E8F) 65%, var(--dg-border, #1C1A2E)) !important;
+  box-shadow: none !important;
 }
 
-.vibe-light > main .bg-\[\#090D0B\]:not(.rangefinder-keep-dark):not(.rangefinder-keep-dark *) {
-  background-color: var(--dg-well-alt, #F8FAFC) !important;
-  border-color: var(--dg-well-border, #0F172A) !important;
-  color: var(--dg-ink, #0F172A) !important;
+/* Top-level .rangefinder-keep-dark (directly inside <main> / CourseAtlasView) gets clean EarthBound window frame */
+.vibe-light > main > div > .rangefinder-keep-dark {
+  background: var(--dg-card, #FFFDF4) !important;
+  border: var(--dg-border-width, 3px) solid var(--dg-border, #1C1A2E) !important;
+  box-shadow: var(--dg-card-shadow) !important;
 }
 
-.vibe-light > main .bg-\[\#111629\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#0B0F1E\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#0B1020\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#0D1120\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#0D1222\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#0E1424\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#0B1422\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#09111E\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#080D18\]:not(.rangefinder-keep-dark *),
-.vibe-light > main .bg-\[\#070A14\]:not(.collector-3d-front):not(.rangefinder-keep-dark *) {
-  background-color: var(--dg-well-alt, #F4F6FA) !important;
-  border-color: var(--dg-well-border, #0F172A) !important;
-  color: var(--dg-ink, #0F172A) !important;
+/* Convert EVERY legacy dark surface hex / dark slate / dark gradient to clean themed RPG wells */
+.vibe-light > main :is(
+  .bg-\[\#04060C\],
+  .bg-\[\#040914\],
+  .bg-\[\#040B08\],
+  .bg-\[\#040C09\],
+  .bg-\[\#05070E\],
+  .bg-\[\#050807\],
+  .bg-\[\#050812\],
+  .bg-\[\#050A12\],
+  .bg-\[\#050B08\],
+  .bg-\[\#050C09\],
+  .bg-\[\#060A08\],
+  .bg-\[\#070A14\],
+  .bg-\[\#07110D\],
+  .bg-\[\#080B14\],
+  .bg-\[\#080B14\]\/50,
+  .bg-\[\#080B14\]\/60,
+  .bg-\[\#080D18\],
+  .bg-\[\#08120E\],
+  .bg-\[\#090D0B\],
+  .bg-\[\#090D0B\]\/85,
+  .bg-\[\#090D0B\]\/90,
+  .bg-\[\#09111E\],
+  .bg-\[\#091812\],
+  .bg-\[\#0B0F1E\],
+  .bg-\[\#0B1020\],
+  .bg-\[\#0B1422\],
+  .bg-\[\#0B1712\],
+  .bg-\[\#0B1B14\],
+  .bg-\[\#0C1B15\],
+  .bg-\[\#0D1120\],
+  .bg-\[\#0D1222\],
+  .bg-\[\#0D1424\],
+  .bg-\[\#0D1511\],
+  .bg-\[\#0D1B14\],
+  .bg-\[\#0E1424\],
+  .bg-\[\#0E1628\],
+  .bg-\[\#0F2419\],
+  .bg-\[\#111629\],
+  .bg-\[\#111915\]\/85,
+  .bg-\[\#132038\],
+  .bg-slate-700,
+  .bg-slate-800,
+  .bg-slate-800\/90,
+  .bg-slate-900,
+  .bg-slate-900\/90,
+  .bg-slate-950,
+  .bg-slate-950\/75,
+  .bg-slate-950\/85,
+  .bg-slate-950\/90,
+  .bg-emerald-950,
+  .bg-rose-950\/60,
+  .bg-rose-950\/70,
+  .bg-rose-900,
+  .from-\[\#141106\]
+):not(.collector-3d-front):not(.collector-3d-front *):not(.eb-keep-radar):not(.eb-keep-radar *):not(.eb-odometer):not(.eb-odometer *):not(.fixed):not(.mini-flip-thumb) {
+  background-color: var(--dg-well, #F1FAF5) !important;
+  background-image: none !important;
+  border-color: color-mix(in srgb, var(--dg-well-border, #2B8A7E) 62%, var(--dg-border, #1C1A2E)) !important;
+  color: var(--dg-ink, #1C1A2E) !important;
 }
 
-.vibe-light > main .border-slate-800:not(.rangefinder-keep-dark *),
-.vibe-light > main .border-slate-700:not(.rangefinder-keep-dark *),
-.vibe-light > main .border-white\/10:not(.rangefinder-keep-dark *),
-.vibe-light > main .border-white\/15:not(.rangefinder-keep-dark *) {
-  border-color: rgba(15, 23, 42, 0.26) !important;
+/* Give secondary inner sub-cards & pills gentle well contrast so stacked rows separate cleanly */
+.vibe-light > main :is(
+  .bg-\[\#111629\],
+  .bg-\[\#0D1222\],
+  .bg-\[\#0B1422\],
+  .bg-\[\#0B1712\],
+  .bg-\[\#0C1B15\],
+  .bg-\[\#0E1628\],
+  .bg-\[\#0D1B14\],
+  .bg-slate-800,
+  .bg-slate-800\/90,
+  .bg-slate-900,
+  .bg-slate-900\/90
+):not(.collector-3d-front):not(.collector-3d-front *):not(.eb-keep-radar):not(.eb-keep-radar *):not(.eb-odometer):not(.eb-odometer *):not(.fixed) {
+  background-color: var(--dg-card, #FFFDF4) !important;
 }
 
-.vibe-light > main h1:not(.zine-keep-color):not(.rangefinder-keep-dark *),
-.vibe-light > main h2:not(.zine-keep-color):not(.rangefinder-keep-dark *),
-.vibe-light > main h3:not(.zine-keep-color):not(.rangefinder-keep-dark *),
-.vibe-light > main h4:not(.zine-keep-color):not(.rangefinder-keep-dark *),
-.vibe-light > main .text-white:not(button):not(button *):not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(span[class*="bg-"]):not(.zine-keep-white) {
-  color: var(--dg-ink, #0F172A) !important;
+.vibe-light > main :is(.bg-\[\#091812\], .bg-\[\#050C09\], .bg-\[\#050A12\]):not(.collector-3d-front *):not(.eb-keep-radar):not(.eb-keep-radar *) {
+  background-color: var(--dg-card, #FFFDF4) !important;
 }
 
-.vibe-light > main .text-slate-200:not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(button *),
-.vibe-light > main .text-slate-300:not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(button *) {
-  color: var(--dg-ink, #1E293B) !important;
+/* Tinted status highlights on Course Loop hole tiles stay softly colored & legible on cream */
+.vibe-light > main .bg-\[\#39FF14\]\/10:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#39FF14\]\/15:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#39FF14\]\/20:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#39FF14\]\/25:not(.eb-keep-radar *):not(.collector-3d-front *) {
+  background-color: rgba(20, 108, 52, 0.13) !important;
 }
 
-.vibe-light > main .text-slate-400:not(.collector-3d-front *):not(.rangefinder-keep-dark *),
-.vibe-light > main .text-slate-500:not(.collector-3d-front *):not(.rangefinder-keep-dark *) {
-  color: var(--dg-muted, #475569) !important;
+.vibe-light > main .bg-\[\#00F0FF\]\/10:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#00F0FF\]\/15:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#00F0FF\]\/20:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#00F0FF\]\/25:not(.eb-keep-radar *):not(.collector-3d-front *) {
+  background-color: rgba(11, 93, 132, 0.13) !important;
 }
 
-.vibe-light > main button.bg-\[\#080B14\]:not(.rangefinder-keep-dark *),
-.vibe-light > main button.bg-\[\#111629\]:not(.rangefinder-keep-dark *),
-.vibe-light > main button.bg-\[\#0B0F1E\]:not(.rangefinder-keep-dark *),
-.vibe-light > main button.bg-\[\#0D1120\]:not(.rangefinder-keep-dark *),
-.vibe-light > main button.bg-\[\#080B14\]:not(.rangefinder-keep-dark *) *:not(.hud-status-pill-bucket):not(.hud-status-pill-selected-dark):not(.bg-slate-950),
-.vibe-light > main button.bg-\[\#111629\]:not(.rangefinder-keep-dark *) *:not(.hud-status-pill-bucket):not(.hud-status-pill-selected-dark):not(.bg-slate-950) {
-  color: var(--dg-ink, #0F172A) !important;
+.vibe-light > main .bg-\[\#FACC15\]\/10:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#FACC15\]\/15:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#FACC15\]\/20:not(.eb-keep-radar *):not(.collector-3d-front *) {
+  background-color: rgba(180, 83, 9, 0.14) !important;
 }
 
-/* High-contrast status pills across ALL 7 light & dark vibes (e.g. BUCKET LIST, selected course badges) */
+.vibe-light > main .bg-\[\#FF2E93\]\/10:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#FF2E93\]\/15:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#FF2E93\]\/20:not(.eb-keep-radar *):not(.collector-3d-front *),
+.vibe-light > main .bg-\[\#FF2E93\]\/30:not(.eb-keep-radar *):not(.collector-3d-front *) {
+  background-color: rgba(184, 29, 70, 0.13) !important;
+}
+
+/* Soft EarthBound Chronological Score Progression Tiles (Zero Black Boxes!) */
+.eb-progress-tile {
+  background-color: var(--dg-card, #FFFDF4) !important;
+  color: var(--dg-ink, #1C1A2E) !important;
+  border-color: color-mix(in srgb, var(--dg-well-border, #2B8A7E) 65%, var(--dg-border, #1C1A2E)) !important;
+}
+
+.eb-progress-tile:hover {
+  border-color: var(--dg-border, #1C1A2E) !important;
+  background-color: var(--dg-well-alt, #E0F2E8) !important;
+}
+
+.eb-progress-tile-pb {
+  background-color: color-mix(in srgb, var(--dg-well-alt, #E0F2E8) 85%, #DCFCE7) !important;
+  border-color: var(--dg-accent-lime-text, #146C34) !important;
+}
+
+.eb-progress-tile-selected {
+  background-color: var(--dg-vibe-active-bg, #F4C44E) !important;
+  color: var(--dg-vibe-active-ink, #1C1A2E) !important;
+  border-color: var(--dg-border, #1C1A2E) !important;
+  box-shadow: 2.5px 2.5px 0px var(--dg-shadow, #1C1A2E) !important;
+}
+
+/* Keep crisp borders on converted light wells */
+.vibe-light > main :is(
+  .border-slate-800,
+  .border-slate-700,
+  .border-slate-600,
+  .border-white\/10,
+  .border-white\/15,
+  .border-emerald-500\/20,
+  .border-emerald-500\/25,
+  .border-emerald-500\/30,
+  .border-emerald-500\/35,
+  .border-emerald-500\/40
+):not(.collector-3d-front *):not(.eb-keep-radar):not(.eb-keep-radar *):not(.eb-window-header-band *) {
+  border-color: color-mix(in srgb, var(--dg-well-border, #2B8A7E) 42%, transparent) !important;
+}
+
+/* High-Contrast Headings, Body & Secondary Text across ALL EarthBound Flavors */
+.vibe-light > main :is(h1, h2, h3, h4):not(.zine-keep-color):not(.collector-3d-front *):not(.eb-keep-radar *):not(.eb-window-header-band *):not(.eb-battle-header *) {
+  color: var(--dg-ink, #1C1A2E) !important;
+}
+
+.vibe-light > main .text-white:not(.collector-3d-front *):not(.eb-keep-radar *):not(.eb-odometer *):not(.eb-window-header-band *):not(.eb-battle-header *):not(.zine-keep-white):not(.bg-\[\#FF2E93\]):not(.bg-\[\#FF2E93\] *):not(.bg-\[\#D93848\]):not(.bg-\[\#D93848\] *):not(.bg-\[\#FF5722\]):not(.bg-\[\#FF5722\] *):not(.bg-rose-600):not(.bg-rose-600 *):not(.bg-emerald-600):not(.bg-emerald-600 *):not(.bg-pink-600):not(.bg-pink-600 *):not(.bg-sky-600):not(.bg-sky-600 *) {
+  color: var(--dg-ink, #1C1A2E) !important;
+}
+
+.vibe-light > main :is(.text-slate-200, .text-slate-300):not(.collector-3d-front *):not(.eb-keep-radar *):not(.eb-odometer *):not(.eb-window-header-band *) {
+  color: var(--dg-ink, #1C1A2E) !important;
+}
+
+.vibe-light > main :is(.text-slate-400, .text-slate-500):not(.collector-3d-front *):not(.eb-keep-radar *):not(.eb-odometer *):not(.eb-window-header-band *) {
+  color: var(--dg-muted, #445364) !important;
+}
+
+/* High-contrast status pills across ALL EarthBound Flavors (ZERO harsh black badges!) */
 .vibe-light .hud-status-pill-bucket {
-  background-color: var(--dg-well-alt, #E2E8F0) !important;
-  color: var(--dg-ink, #0F172A) !important;
-  border-color: var(--dg-border, #0F172A) !important;
+  background-color: var(--dg-well-alt, #E0F2E8) !important;
+  color: var(--dg-ink, #1C1A2E) !important;
+  border-color: var(--dg-border, #1C1A2E) !important;
 }
-.vibe-dark .hud-status-pill-bucket {
-  background-color: rgba(255, 255, 255, 0.14) !important;
-  color: #F8FAFC !important;
-  border-color: rgba(255, 255, 255, 0.38) !important;
-}
+
 .hud-status-pill-selected-dark {
-  background-color: #0F172A !important;
-  color: #FFE600 !important;
-  border-color: #0F172A !important;
+  background-color: var(--dg-card, #FFFDF4) !important;
+  color: var(--dg-ink, #1C1A2E) !important;
+  border-color: var(--dg-border, #1C1A2E) !important;
 }
-.vibe-dark .hud-status-pill-selected-dark {
-  background-color: #070B14 !important;
+
+/* Replace EVERY bright neon / pastel text color on light surfaces with WCAG-AA+ (>= 4.5:1) dark accents */
+.vibe-light > main :is(
+  .text-\[\#39FF14\],
+  .text-\[\#00FF9D\],
+  .text-\[\#CCFF00\],
+  .text-emerald-200,
+  .text-emerald-300,
+  .text-emerald-300\/90,
+  .text-emerald-300\/95,
+  .text-emerald-400\/70
+):not(.collector-3d-front *):not(.eb-keep-radar *):not(.eb-window-header-band *) {
+  color: var(--dg-accent-lime-text, #146C34) !important;
+}
+
+.vibe-light > main :is(
+  .text-\[\#00F0FF\],
+  .text-\[\#00E5FF\],
+  .text-\[\#38BDF8\],
+  .text-sky-200,
+  .text-sky-300
+):not(.collector-3d-front *):not(.eb-keep-radar *):not(.eb-window-header-band *) {
+  color: var(--dg-accent-cyan-text, #0B5D84) !important;
+}
+
+.vibe-light > main :is(
+  .text-\[\#FACC15\],
+  .text-\[\#FFE600\],
+  .text-\[\#FF9E00\],
+  .text-amber-200\/90,
+  .text-amber-300,
+  .text-amber-400
+):not(.collector-3d-front *):not(.eb-keep-radar *):not(.eb-window-header-band *) {
+  color: var(--dg-accent-yellow-text, #9A4A06) !important;
+}
+
+.vibe-light > main :is(
+  .text-\[\#FF2E93\],
+  .text-\[\#FF5722\],
+  .text-rose-200,
+  .text-rose-300
+):not(.collector-3d-front *):not(.eb-keep-radar *):not(.eb-window-header-band *) {
+  color: var(--dg-accent-pink-text, #B81D46) !important;
+}
+
+/* Ensure solid bright neon badge backgrounds always keep crisp dark ink */
+.vibe-light > main :is(.bg-\[\#39FF14\], .bg-\[\#CCFF00\], .bg-\[\#00F0FF\], .bg-\[\#FACC15\], .bg-\[\#F4C44E\]):not(.eb-keep-radar *) {
+  color: var(--dg-ink, #1C1A2E) !important;
+}
+.vibe-light > main :is(.bg-\[\#FF2E93\], .bg-\[\#D93848\], .bg-\[\#FF5722\]):not(.eb-keep-radar *) {
+  color: #FFFDF4 !important;
+}
+
+/* Protect compact SVG radar & satellite-photo frame (.eb-keep-radar) so flight lines pop */
+.vibe-light > main .eb-keep-radar {
+  color: #F8FAFC !important;
+}
+.vibe-light > main .eb-keep-radar .text-\[\#39FF14\],
+.vibe-light > main .eb-keep-radar .text-\[\#CCFF00\] {
   color: #39FF14 !important;
-  border-color: #070B14 !important;
 }
-
-.vibe-light > main .text-\[\#39FF14\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(span[class*="bg-"]),
-.vibe-light > main .text-\[\#00FF9D\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *),
-.vibe-light > main .text-\[\#CCFF00\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *) {
-  color: var(--dg-accent-lime-text, #15803D) !important;
+.vibe-light > main .eb-keep-radar .text-\[\#00F0FF\] {
+  color: #00F0FF !important;
 }
-
-.vibe-light > main .text-\[\#00F0FF\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(span[class*="bg-"]),
-.vibe-light > main .text-\[\#00E5FF\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *),
-.vibe-light > main .text-\[\#38BDF8\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *) {
-  color: var(--dg-accent-cyan-text, #0369A1) !important;
+.vibe-light > main .eb-keep-radar .text-amber-400 {
+  color: #FBBF24 !important;
 }
-
-.vibe-light > main .text-\[\#FACC15\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(span[class*="bg-"]) {
-  color: var(--dg-accent-yellow-text, #B45309) !important;
-}
-
-.vibe-light > main .text-\[\#FF2E93\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(span[class*="bg-"]),
-.vibe-light > main .text-\[\#FF5722\]:not(.collector-3d-front *):not(.rangefinder-keep-dark *):not(span[class*="bg-"]) {
-  color: var(--dg-accent-pink-text, #C81E68) !important;
+.vibe-light > main .eb-keep-radar .text-\[\#FF5722\] {
+  color: #FF7043 !important;
 }
 
 /* ============================================================================
@@ -1653,8 +1657,8 @@ button.bg-\[\#FF5722\] {
   box-shadow: var(--dg-card-shadow, inset 0 0 0 3px #FFFDF4, inset 0 0 0 5.5px #38A394, 4px 4px 0px #1C1A2E);
 }
 
-.theme-earthbound .eb-window-header-band {
-  background:
+.eb-theme .eb-window-header-band {
+  background-image:
     repeating-linear-gradient(
       90deg,
       rgba(255, 253, 244, 0.14) 0px,
@@ -1662,9 +1666,9 @@ button.bg-\[\#FF5722\] {
       transparent 8px,
       transparent 16px
     ),
-    linear-gradient(135deg, #217A70 0%, #31998A 62%, #E5A93B 100%);
-  color: #FFFDF4;
-  border-bottom: 3px solid #1C1A2E;
+    var(--dg-hero-bg);
+  color: var(--dg-hero-ink, #FFFDF4);
+  border-bottom: 3px solid var(--dg-border, #1C1A2E);
 }
 
 .eb-window-header-band {
@@ -1886,25 +1890,26 @@ details.eb-disclosure:not([open])::details-content {
   min-width: 0;
 }
 
-/* EarthBound Light-Mode Text Polish inside Disc Cards (Preserving 3:4 Cards Lockout!) */
-.theme-earthbound .collector-3d-front {
-  background: #141726 !important;
-  color: #FFFDF4 !important;
-}
-
-.theme-earthbound .collector-3d-front h3,
-.theme-earthbound .collector-3d-front .text-white {
-  color: #FFFDF4 !important;
-}
-
-/* Keep EarthBound Silkscreen headers crisp & well-proportioned, while keeping Disc Card titles compact & untruncated */
-.theme-earthbound .font-display {
+/* Keep EarthBound Silkscreen headers crisp across all 5 flavors, while keeping Disc Card titles compact & untruncated (Strict Lockout: 3:4 Card images, Flip/Enlarge & flight badges preserved!) */
+.eb-theme .font-display {
   font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
   letter-spacing: -0.025em;
 }
 
-.theme-earthbound .collector-3d-front .font-display,
-.theme-earthbound .collector-3d-front h3 {
+.eb-theme .collector-3d-front .font-display,
+.eb-theme .collector-3d-front h3 {
   font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif !important;
   letter-spacing: 0.01em;
+}
+
+/* Forced Colors Mode accessibility fallback (WCAG / Modern Web Guidance) */
+@media (forced-colors: active) {
+  .eb-window,
+  .neon-card,
+  details.eb-disclosure,
+  .eb-cmd-btn,
+  .eb-battle-card {
+    border: 2px solid CanvasText !important;
+    box-shadow: none !important;
+  }
 }

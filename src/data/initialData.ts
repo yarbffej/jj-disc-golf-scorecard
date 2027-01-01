@@ -146,14 +146,10 @@ export interface PackGearItem {
 
 export type BgThemeMode =
   | 'earthbound'
-  | 'adventure'
-  | 'midnight'
-  | 'sugar'
-  | 'glow'
-  | 'turf'
-  | 'sunset'
-  | 'synthwave'
-  | 'championship';
+  | 'eb_strawberry'
+  | 'eb_banana'
+  | 'eb_peanut'
+  | 'eb_plain';
 
 export interface AppExportPayload {
   app: string;

@@ -770,7 +770,7 @@ export const RhbhShotFinder: React.FC<RhbhShotFinderProps> = ({
 
           {/* LIVE RHBH FLIGHT RADAR SVG */}
           {topFlight && (
-            <div className="lg:col-span-4 rangefinder-keep-dark rounded-2xl bg-[#040914] p-3 flex flex-col justify-between">
+            <div className="lg:col-span-4 eb-keep-radar rounded-2xl bg-[#040914] border-2 border-[#1C1A2E] p-3 flex flex-col justify-between">
               <div className="flex items-center justify-between text-[10px] font-mono-tabular font-extrabold uppercase text-[#00F0FF] pb-1">
                 <span>RHBH Flight Preview</span>
                 <span className="text-[#39FF14]">{topPick.releaseAngle.toUpperCase()}</span>

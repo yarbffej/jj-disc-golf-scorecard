@@ -131,7 +131,7 @@ const LEGACY_STORAGE_KEYS = [
   'jj_disc_golf_v70_master_state',
   'jj_disc_golf_v69_master_state'
 ];
-const THEME_STORAGE_KEY = 'jj_disc_golf_bg_theme_v4';
+const THEME_STORAGE_KEY = 'jj_disc_golf_bg_theme_v6';
 
 function normalizeCourseSignature(courseName?: string): string {
   const raw = (courseName || '').toLowerCase();
@@ -285,51 +285,33 @@ export const BG_THEME_OPTIONS: ReadonlyArray<{
 }> = [
   {
     id: 'earthbound',
-    label: '🎮 EarthBound SNES (Onett)',
+    label: '🌿 Mint (Onett)',
     surface: 'light',
-    swatch: 'linear-gradient(135deg, #2B8A7E 0%, #D8F1E5 52%, #F4C44E 100%)'
+    swatch: 'linear-gradient(135deg, #1E756B 0%, #D8F1E5 52%, #F4C44E 100%)'
   },
   {
-    id: 'sugar',
-    label: '🍬 Cotton Candy Neon',
-    surface: 'dark',
-    swatch: 'linear-gradient(135deg, #FF2E93 0%, #9333EA 50%, #00F0FF 100%)'
-  },
-  {
-    id: 'midnight',
-    label: '🌙 Glow-Disc Night',
-    surface: 'dark',
-    swatch: 'linear-gradient(135deg, #1E1B4B 0%, #39FF14 100%)'
-  },
-  {
-    id: 'sunset',
-    label: '🕹️ Outrun Arcade 80s',
-    surface: 'dark',
-    swatch: 'linear-gradient(135deg, #FF2E93 0%, #FF6B2C 55%, #FFE600 100%)'
-  },
-  {
-    id: 'glow',
-    label: '☢️ Cyber Rangefinder',
-    surface: 'dark',
-    swatch: 'linear-gradient(135deg, #041E2B 0%, #00F0FF 55%, #CCFF00 100%)'
-  },
-  {
-    id: 'championship',
-    label: '💎 Cobalt Pro Tour',
-    surface: 'dark',
-    swatch: 'linear-gradient(135deg, #1E3A8A 0%, #38BDF8 60%, #FACC15 100%)'
-  },
-  {
-    id: 'turf',
-    label: '☀️ Sunburst Comic',
+    id: 'eb_strawberry',
+    label: '🍓 Strawberry (Twoson)',
     surface: 'light',
-    swatch: 'linear-gradient(135deg, #FFE600 0%, #FF4D94 100%)'
+    swatch: 'linear-gradient(135deg, #B92B5D 0%, #FADEE7 52%, #FFD166 100%)'
   },
   {
-    id: 'adventure',
-    label: '🌲 Emerald Fairway',
+    id: 'eb_banana',
+    label: '🍌 Banana (Fourside)',
     surface: 'light',
-    swatch: 'linear-gradient(135deg, #064E3B 0%, #10B981 60%, #FACC15 100%)'
+    swatch: 'linear-gradient(135deg, #B86B0A 0%, #FCF0B8 52%, #2F9E8F 100%)'
+  },
+  {
+    id: 'eb_peanut',
+    label: '🥜 Peanut (Dusty Dunes)',
+    surface: 'light',
+    swatch: 'linear-gradient(135deg, #8B4A1B 0%, #F0DEC6 52%, #F2B866 100%)'
+  },
+  {
+    id: 'eb_plain',
+    label: '☁️ Plain (Classic SNES)',
+    surface: 'light',
+    swatch: 'linear-gradient(135deg, #24489E 0%, #DCE7FA 52%, #F4C44E 100%)'
   }
 ];
 
@@ -533,16 +515,14 @@ export default function App() {
         // Ignore
       }
     }
-    const paperColorByTheme: Record<string, string> = {
-      sugar: '#0F051D',
-      midnight: '#060A14',
-      sunset: '#13061D',
-      glow: '#020A0E',
-      championship: '#050C22',
-      turf: '#FFFBE6',
-      adventure: '#D8F3E2'
+    const paperColorByTheme: Record<BgThemeMode, string> = {
+      earthbound: '#D8F1E5',
+      eb_strawberry: '#FADEE7',
+      eb_banana: '#FCF0B8',
+      eb_peanut: '#F0DEC6',
+      eb_plain: '#DCE7FA'
     };
-    const nextColor = paperColorByTheme[bgTheme] || '#0F051D';
+    const nextColor = paperColorByTheme[bgTheme] || '#D8F1E5';
     if (typeof document !== 'undefined') {
       document.body.style.backgroundColor = nextColor;
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -1020,7 +1000,7 @@ export default function App() {
         overrideHistory !== undefined ? overrideHistory : history;
       return {
         app: 'Jeffery & Jack Disc Golf Scorecard',
-        version: 'v46',
+        version: 'v47',
         exportDate: new Date().toISOString(),
         updatedAt: Date.now(),
         history: effectiveHistory.filter((r) => !isRoundDeleted(r, delSet)),
@@ -1815,7 +1795,7 @@ export default function App() {
   const handleExportJsonPayload = (): AppExportPayload => {
     return {
       app: 'Jeffery & Jack Disc Golf Scorecard',
-      version: 'v46',
+      version: 'v47',
       exportDate: new Date().toISOString(),
       history,
       roster,
@@ -1889,7 +1869,7 @@ export default function App() {
   const selectedTileMeta =
     TILE_STYLE_OPTIONS.find((t) => t.id === tileStyle) || TILE_STYLE_OPTIONS[0];
   const isDarkVibe = selectedThemeMeta.surface === 'dark';
-  const themeClass = `theme-${selectedThemeMeta.id} tile-${selectedTileMeta.id} ${
+  const themeClass = `eb-theme theme-${selectedThemeMeta.id} tile-${selectedTileMeta.id} ${
     isDarkVibe ? 'vibe-dark theme-dark-tiles' : 'vibe-light theme-light-tiles'
   }`;
 
@@ -2230,9 +2210,6 @@ export default function App() {
                     <span className="truncate">{opt.label}</span>
                   </span>
                   <span className="flex items-center gap-1.5 shrink-0">
-                    <span className="font-mono-tabular text-[9.5px] uppercase opacity-70">
-                      {opt.surface}
-                    </span>
                     {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
                   </span>
                 </button>

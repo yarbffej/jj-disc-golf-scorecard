@@ -16,14 +16,10 @@ import {
 
 export const VALID_BG_THEMES: readonly BgThemeMode[] = [
   'earthbound',
-  'adventure',
-  'midnight',
-  'sugar',
-  'glow',
-  'turf',
-  'sunset',
-  'synthwave',
-  'championship'
+  'eb_strawberry',
+  'eb_banana',
+  'eb_peanut',
+  'eb_plain'
 ] as const;
 
 export function isValidBgTheme(val: unknown): val is BgThemeMode {
@@ -88,7 +84,7 @@ export const LEGACY_STORAGE_KEYS = [
   'jj_disc_golf_v69_master_state'
 ];
 export const VERIFIED_PICKS_STORAGE_KEY = 'jj_disc_golf_verified_hole_picks_v10';
-export const THEME_STORAGE_KEY = 'jj_disc_golf_bg_theme_v5';
+export const THEME_STORAGE_KEY = 'jj_disc_golf_bg_theme_v6';
 export const DOSSIER_STORAGE_KEY = 'jj_disc_golf_latest_dossier_v1';
 export const HD_CARDS_STORAGE_KEY = 'jj_disc_golf_hd_cards_v1';
 export const CLOUD_DEVICE_ID_KEY = 'jj_disc_golf_cloud_device_id';
@@ -992,9 +988,11 @@ export function mergeCloudPayloads(
         : countScoredHoles(mergedRoundState) > 0,
     verifiedHolePicks: mergedVerifiedPicks,
     bgTheme:
-      local.bgTheme ||
-      (remoteTime > localTime ? remote.bgTheme : local.bgTheme) ||
-      'turf',
+      (isValidBgTheme(local.bgTheme) ? local.bgTheme : undefined) ||
+      (remoteTime > localTime && isValidBgTheme(remote.bgTheme)
+        ? remote.bgTheme
+        : undefined) ||
+      'earthbound',
     deletedIds: combinedDeletedIds,
     forceOverwrite: false
   };
@@ -1048,7 +1046,7 @@ export function readLocalStorageSnapshot(): AppExportPayload {
     // Ignore
   }
 
-  let bgTheme: BgThemeMode = 'turf';
+  let bgTheme: BgThemeMode = 'earthbound';
   try {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     if (isValidBgTheme(savedTheme)) {

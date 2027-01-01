@@ -1440,11 +1440,11 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
               : '🧭 UNPLAYED KC COURSE'}
           </span>
           {satelliteLayout?.udiscParRating ? (
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-950 text-[#FFE600] font-mono-tabular text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider zine-sticker">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FFFDF4] text-[#1C1A2E] font-mono-tabular text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider zine-sticker">
               ✦ UDISC RATING {satelliteLayout.udiscParRating} · AVG {avgHoleDist} FT/HOLE
             </span>
           ) : (
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-950 text-[#FFE600] font-mono-tabular text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider zine-sticker">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FFFDF4] text-[#1C1A2E] font-mono-tabular text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider zine-sticker">
               AVG {avgHoleDist} FT / HOLE
             </span>
           )}
@@ -1702,7 +1702,7 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
         {/* SATELLITE MAP VIEW + MINI INTERACTIVE HOLE JUMP RIBBON */}
         {mapMode === 'satellite' && activeSatelliteMapUrl && (
           <div className="space-y-3">
-            <div className="relative rounded-2xl overflow-hidden border-2 border-[#00F0FF]/50 bg-black">
+            <div className="eb-keep-radar relative rounded-2xl overflow-hidden border-2 border-[#00F0FF]/50 bg-black">
               <img
                 src={activeSatelliteMapUrl}
                 alt={`${activeCourse.name} UDisc Satellite Course Layout`}
@@ -2094,7 +2094,7 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
                 {/* Top-Down SVG Tee-Sign + Landmarks / Stats Split */}
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
                   <div className="sm:col-span-5">
-                    <div className="rounded-xl border border-emerald-500/35 bg-[#040B08] p-1.5 overflow-hidden">
+                    <div className="eb-keep-radar rounded-xl border-2 border-[#1C1A2E] bg-[#040B08] p-1.5 overflow-hidden">
                       {h.customHolePhoto ? (
                         <img
                           src={h.customHolePhoto}
@@ -2404,28 +2404,28 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
                       playChainRattleSfx('tap');
                       setExpandedRoundId(r.id);
                     }}
-                    className={`p-2.5 rounded-xl border text-left font-mono-tabular transition-all ${
+                    className={`eb-progress-tile p-2.5 rounded-xl border-2 text-left font-mono-tabular transition-all ${
                       isSelectedRound
-                        ? 'bg-[#132038] border-[#00F0FF] ring-2 ring-[#00F0FF]/50'
+                        ? 'eb-progress-tile-selected'
                         : isPB
-                        ? 'bg-[#0F2419] border-[#39FF14]'
-                        : 'bg-[#0D1424] border-slate-700 hover:border-white/40'
+                        ? 'eb-progress-tile-pb'
+                        : 'eb-progress-tile-idle'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                    <div className="flex items-center justify-between text-[10px] opacity-75 font-bold">
                       <span>#{idx + 1}</span>
                       <span>{r.date.slice(5)}</span>
                     </div>
-                    <div className="text-sm font-black text-white mt-1 flex items-center gap-1">
+                    <div className="text-sm font-black mt-1 flex items-center gap-1">
                       <span>
                         {jEntry
                           ? `${jEntry.total} (${formatRelativePar(jRel || 0)})`
                           : '—'}
                       </span>
-                      {isPB && <Trophy className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />}
+                      {isPB && <Trophy className="w-3.5 h-3.5 text-[#B45309] shrink-0" />}
                     </div>
                     {kEntry && kEntry.total > 0 && (
-                      <div className="text-[10px] font-bold text-[#00F0FF] mt-0.5 truncate">
+                      <div className="text-[10px] font-extrabold text-[#00F0FF] mt-0.5 truncate">
                         Jack: {kEntry.total} ({formatRelativePar(kEntry.total - rPar)})
                       </div>
                     )}
@@ -2535,7 +2535,7 @@ export const CourseAtlasView: React.FC<CourseAtlasViewProps> = ({
                       </div>
                     </div>
 
-                    <span className="px-3 py-1 rounded-lg bg-slate-800 border border-slate-600 text-xs font-mono-tabular font-bold text-slate-200 flex items-center gap-1">
+                    <span className="px-3 py-1 rounded-lg vibe-nav-idle border-2 text-xs font-mono-tabular font-extrabold flex items-center gap-1 shrink-0">
                       <span>{isOpen ? 'Hide Card' : 'Scorecard'}</span>
                       {isOpen ? (
                         <ChevronUp className="w-3.5 h-3.5" />
