@@ -1000,7 +1000,7 @@ export default function App() {
         overrideHistory !== undefined ? overrideHistory : history;
       return {
         app: 'Jeffery & Jack Disc Golf Scorecard',
-        version: 'v47',
+        version: 'v48',
         exportDate: new Date().toISOString(),
         updatedAt: Date.now(),
         history: effectiveHistory.filter((r) => !isRoundDeleted(r, delSet)),
@@ -1795,7 +1795,7 @@ export default function App() {
   const handleExportJsonPayload = (): AppExportPayload => {
     return {
       app: 'Jeffery & Jack Disc Golf Scorecard',
-      version: 'v47',
+      version: 'v48',
       exportDate: new Date().toISOString(),
       history,
       roster,
